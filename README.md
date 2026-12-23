@@ -14,6 +14,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 
 | Family | Folder | Version | License | Upstream | pyrandyos had |
 | --- | --- | --- | --- | --- | --- |
+| Brandico | [brandico](brandico/) | untagged, 97e82db | SIL OFL font, icons CC BY or CC BY-SA 3.0 (as stated); brand logos are trademarks | [`fontello/brandico.font`](https://github.com/fontello/brandico.font) | none |
 | Codicons | [codicons](codicons/) | 0.0.46-24 | CC BY 4.0 (code MIT) | [`microsoft/vscode-codicons`](https://github.com/microsoft/vscode-codicons) | Codicons, the font of an older VS Code |
 | Elusive Icons | [elusive-icons](elusive-icons/) | 2.0.0 (untagged, 5ddd916) | SIL OFL 1.1 (code MIT) | [`dovy/elusive-icons`](https://github.com/dovy/elusive-icons) | `ElusiveIcons`, the same font |
 | Fluent System Icons | [fluent-system-icons](fluent-system-icons/) | 1.1.348 | MIT | [`microsoft/fluentui-system-icons`](https://github.com/microsoft/fluentui-system-icons) | `FluentUI`, `FluentUI_Filled`, `FluentUI_Light`, `FluentUI_Resize` at 1.1.305 |
