@@ -28,6 +28,12 @@ enc() {
   echo "${s//\//%2F}"
 }
 
+# blob_hash SOURCE BRANCH PATH: the git blob hash of PATH, from a googlesource.com server
+blob_hash() {
+  curl -gsfL --retry 3 "$1/+/refs/heads/$2/$(dirname "$3")?format=JSON" | tr -d ' \n' |
+    grep -oE '"id":"[0-9a-f]{40}","name":"[^"]*"' | grep -F "\"name\":\"$(basename "$3")\"" | cut -d'"' -f4
+}
+
 # latest KIND SOURCE SELECTOR: the newest tag (or commit) of the folder's line
 latest() {
   case $1 in
@@ -41,6 +47,8 @@ latest() {
         *:*) gh api "repos/$2/commits?sha=$(enc "${3%%:*}")&path=${3#*:}&per_page=1" --jq '.[0].sha' ;;
         *) gh api "repos/$2/commits/$(enc "$3")" --jq .sha ;;
       esac ;;
+    # BRANCH:PATH; the blob hash of PATH stands for its release
+    blob) blob_hash "$2" "${3%%:*}" "${3#*:}" ;;
   esac
 }
 
@@ -72,14 +80,18 @@ release_asset() {
 
 # fetch NAME TAG PATH DEST: one upstream file of NAME at TAG, checked
 fetch() {
-  local kind src sel cur
+  local kind src sel cur want
   read -r kind src sel cur <<<"$(track "$1")"
   mkdir -p "$(dirname "$4")"
   case $kind in
     tags | commit)
-      local u=${3// /%20} want
+      local u=${3// /%20}
       curl -gsfL --retry 3 "https://raw.githubusercontent.com/$src/$2/$u" >"$4" || return 1
       want=$(gh api "repos/$src/contents/$u?ref=$(enc "$2")" --jq .sha) || return 1
+      [ "$want" = "$(git hash-object --no-filters "$4")" ] || { echo "  $3: git blob hash differs" >&2; return 1; } ;;
+    blob)
+      curl -gsfL --retry 3 "$src/+/refs/heads/${sel%%:*}/$3?format=TEXT" | base64 -d >"$4" || return 1
+      if [ "$3" = "${sel#*:}" ]; then want=$2; else want=$(blob_hash "$src" "${sel%%:*}" "$3") || return 1; fi
       [ "$want" = "$(git hash-object --no-filters "$4")" ] || { echo "  $3: git blob hash differs" >&2; return 1; } ;;
     npm) npm_pkg "$src" "$2" && cp "$tmp/npm-$2/package/$3" "$4" ;;
     release) release_asset "$src" "$2" "$sel" && cp "$tmp/rel-$2-$sel/$3" "$4" ;;
@@ -151,6 +163,10 @@ release_lines() {
         echo "- Release: none tagged; commit $2 of \`${sel%%:*}\`, the last to change \`${sel#*:}\` ($date)."
       fi
       echo "- Downloaded from: https://raw.githubusercontent.com/$src/$2/ followed by the path of each file (each checked against the git blob hash upstream gives it)." ;;
+    blob)
+      sha=$(curl -gsfL --retry 3 "$src/+/refs/heads/${sel%%:*}?format=JSON" | grep -m1 '"commit"' | cut -d'"' -f4)
+      echo "- Release: none tagged for the font; \`${sel#*:}\` as git blob $2, in \`${sel%%:*}\` at commit $sha."
+      echo "- Downloaded from: $src/+/$sha/ followed by the path of each file and \`?format=TEXT\` (each checked against the git blob hash upstream gives it)." ;;
   esac
 }
 
