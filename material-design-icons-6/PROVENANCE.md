@@ -1,7 +1,7 @@
 # Material Design Icons 6
 
 - Upstream: https://github.com/Templarian/MaterialDesign-Webfont (Pictogrammers; the webfont of https://pictogrammers.com/library/mdi/)
-- Release: 6.9.96 (tag `v6.9.96`), the last of version 6. Version 7 (7.4.47) is not taken: see the readme's "Not included".
+- Release: 6.9.96 (tag `v6.9.96`), the last of version 6. Version 7 is in [material-design-icons-7](../material-design-icons-7/).
 - Downloaded from: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/v6.9.96/ followed by each file's path (each checked against upstream's git blob hash).
 - Fetched: 2026-12-22
 - License: Pictogrammers Free License (`LICENSE`): Apache 2.0 for the web and desktop fonts and for the icons, MIT for the other files
