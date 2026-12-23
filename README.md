@@ -26,6 +26,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Font Awesome 7 | [font-awesome-7](font-awesome-7/) | 7.3.1 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | none |
 | Fontelico | [fontelico](fontelico/) | untagged, 8d06593 | SIL OFL font, icons CC BY or CC BY-SA 3.0 (as stated) | [`fontello/fontelico.font`](https://github.com/fontello/fontelico.font) | none |
 | Iconic | [iconic](iconic/) | untagged, 3a11360 | CC BY-SA 3.0 US | [`somerandomdude/Iconic`](https://github.com/somerandomdude/Iconic) | none |
+| Maki (SVG) | [maki](maki/) | 8.0.1 | CC0 1.0 | [`mapbox/maki`](https://github.com/mapbox/maki) | none |
 | Material Design Icons 5 | [material-design-icons-5](material-design-icons-5/) | 5.9.55 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | `Material5`: 5.9.55 through QtAwesome, changed |
 | Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | `Material6`: 6.9.96 through QtAwesome, changed |
 | Material Design Icons 7 | [material-design-icons-7](material-design-icons-7/) | 7.4.47 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | none |
