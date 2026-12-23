@@ -6,7 +6,7 @@ Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instea
 
 Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
 
-Some fonts hold brand logos, which are their owners' trademarks: Font Awesome's brand fonts, Font Awesome 4's font, and glyphs the Nerd Fonts patch in. They are kept as upstream ships them, with the trademark notices upstream gives; using a logo is each project's own responsibility (emanspeaks, 2026-12-22).
+Some fonts hold brand logos, which are their owners' trademarks: Font Awesome's brand fonts, Font Awesome 4's font, Brandico, Zocial, Entypo Social and the Social Extension of Entypo+, and glyphs the Nerd Fonts patch in. They are kept as upstream ships them, with the trademark notices upstream gives; using a logo is each project's own responsibility (emanspeaks, 2026-12-22).
 
 ## Fonts
 
@@ -46,6 +46,30 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Ubuntu Nerd Font (Regular) | [`nerd-fonts/Ubuntu`](nerd-fonts/Ubuntu/) | Nerd Fonts 3.5.1 (Ubuntu 0.83) | Ubuntu Font Licence 1.0 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 | Nerd Fonts glyph names (no font) | [`nerd-fonts/glyphnames`](nerd-fonts/glyphnames/) | 3.5.1 | MIT | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none |
 
+Two folders hold SVG images, not fonts, as their upstreams publish no font: [entypo-plus](entypo-plus/) and [maki](maki/). A project that wants a font of them builds its own from the SVG files.
+
+### Finding a glyph by name
+
+Each icon set has the map of upstream from names to code points (or, for the SVG sets, one file per name), so that a build step can take glyphs by name:
+
+| Folder | Map |
+| --- | --- |
+| [brandico](brandico/), [fontelico](fontelico/) | `config.yml` (`css` is the name, `code` the code point) |
+| [codicons](codicons/) | `dist/codicon.css`, `dist/codicon.csv` |
+| [elusive-icons](elusive-icons/) | `css/elusive-icons.css` |
+| [entypo-2](entypo-2/) | `Entypo/Glyph guide.rtf` |
+| [entypo-plus](entypo-plus/), [maki](maki/) | the SVG files' names |
+| [fluent-system-icons](fluent-system-icons/) | the `.json` beside each font in `fonts/` |
+| [font-awesome-4](font-awesome-4/), [font-awesome-5](font-awesome-5/), [font-awesome-6](font-awesome-6/), [font-awesome-7](font-awesome-7/) | the stylesheets in `css/` |
+| [iconic](iconic/) | `iconic_fill.json` and `iconic_stroke.json` (and their CSS) beside each font in `font/` |
+| [material-design-icons-5](material-design-icons-5/), [material-design-icons-6](material-design-icons-6/), [material-design-icons-7](material-design-icons-7/) | `css/materialdesignicons.css` |
+| [mfglabs-iconset](mfglabs-iconset/) | `css/mfglabs_iconset.css` |
+| [phosphor](phosphor/) | `style.css` beside each weight's font in `src/` |
+| [remix-icon](remix-icon/) | `fonts/remixicon.css` |
+| [typicons](typicons/) | `src/font/typicons.json`, `src/font/typicons.css` |
+| [zocial](zocial/) | `css/zocial.css` |
+| the folders under `nerd-fonts/` | [`nerd-fonts/glyphnames/glyphnames.json`](nerd-fonts/glyphnames/glyphnames.json) |
+
 ## Not included
 
 The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/issues/3).
@@ -55,6 +79,10 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 | Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
 | Entypo+ from others (the npm package `entypo` of `hypermodules/entypo`, `@icon/entypo`, Fontello's `fontello/entypo`) | Repackaged copies, not the author's files: [entypo-plus](entypo-plus/) and [entypo-2](entypo-2/) hold the archives the author's own site served, taken from the Internet Archive as the site's download links are dead. `danielbruce/entypo`, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0. |
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
+| Meteocons (Alessio Atzeni) | The `License.txt` in its own archive says "You must not resell any icons or distribute them in any other way", though Fontello lists it as SIL OFL. |
+| Modern Pictograms (John Caserta) | Version 2 and later ("Pro") is sold, and its license forbids redistributing the font; version 1, which Fontello lists as SIL OFL, was published through Font Squirrel, which could not be read to confirm it. |
+| Linecons (Designmodo) | Its page (designmodo.com) could not be read to confirm the license; Fontello lists it as CC BY. |
+| Web Symbols (the studio Just Be Nice) | The site of upstream is gone (only copies of 2011 in the Internet Archive); Fontello lists it as SIL OFL. |
 | Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
 | The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
 | The other IBM Plex families | Sans Condensed, Sans Arabic, Sans Devanagari, Sans Hebrew, Sans Thai, Sans Thai Looped, Sans JP, Sans KR, Sans SC, Sans TC, Math, and the variable fonts: added from the same repository when a project asks. The CJK families are large (the release archive of Sans SC alone is 499 MB). |
