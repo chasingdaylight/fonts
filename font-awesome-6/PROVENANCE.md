@@ -1,7 +1,7 @@
 # Font Awesome 6
 
 - Upstream: https://github.com/FortAwesome/Font-Awesome (Fonticons, Inc.)
-- Release: 6.7.2 (tag and release `6.7.2`, 2024-12-16), the last of version 6. Version 7 (7.3.1) is not taken: see the readme's "Not included".
+- Release: 6.7.2 (tag and release `6.7.2`, 2024-12-16), the last of version 6. Version 7 is in [font-awesome-7](../font-awesome-7/).
 - Downloaded from: https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/ followed by each file's path (each checked against upstream's git blob hash).
 - Fetched: 2026-12-22
 - License: Font Awesome Free License: SIL OFL 1.1 for the fonts (reserved font name "Font Awesome"), CC BY 4.0 for the icons as SVG and JS, MIT for the other files (`LICENSE.txt`, with the full texts)
