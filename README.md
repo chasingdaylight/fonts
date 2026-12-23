@@ -27,6 +27,8 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 
 ## Not included
 
+The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/issues/3).
+
 | Font | Why |
 | --- | --- |
 | Ubuntu Nerd Font (named by rgui and rstd) | The Ubuntu Font Licence 1.0, which is not among the licenses this repository takes as they are (SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC); emanspeaks decides. |
@@ -72,4 +74,4 @@ git submodule add https://github.com/chasingdaylight/fonts.git fonts
 
 ## Checks
 
-`bash tools/check.sh` checks every font folder: its `PROVENANCE.md`, its license files, and every file's SHA-256. CI (`.github/workflows/check.yml`) runs it for every pull request and every push to `main`, with `zig build` (Zig 0.17.1), markdownlint and cspell; cspell reports without failing until the dictionary (`.vscode/ltex.dictionary.en-US.txt`) has emanspeaks's words.
+`bash tools/check.sh` checks every font folder: its `PROVENANCE.md`, its license files, and every file's SHA-256. CI (`.github/workflows/check.yml`) runs it for every pull request and every push to `main`, with `zig build` (Zig 0.17.1), markdownlint and cspell; cspell reports without failing until the dictionary (`.vscode/ltex.dictionary.en-US.txt`) has emanspeaks's words ([#2](https://github.com/chasingdaylight/fonts/issues/2)). A script that checks the upstreams for newer releases is [#1](https://github.com/chasingdaylight/fonts/issues/1).
