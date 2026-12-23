@@ -1,2 +1,61 @@
 # fonts
-Fonts shared by Chasing Daylight's and RandyOS's projects: each as its upstream publishes it, with its license and where it came from
+
+Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instead of copied into each project: each font as its upstream publishes it, unchanged, with its license and where it came from. Zig projects take it through `build.zig.zon`, pinned by hash; Python projects as a git submodule.
+
+Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
+
+## Fonts
+
+Each folder has a `PROVENANCE.md`: the upstream, the release, where the files were downloaded from and when, the license, and the SHA-256 of every file. "pyrandyos had" is what `pyrandyos/gui/icons/assets` of emanspeaks/pyrandyos carried, where it differs.
+
+| Family | Folder | Version | License | Upstream | pyrandyos had |
+| --- | --- | --- | --- | --- | --- |
+
+## Not included
+
+| Font | Why |
+| --- | --- |
+| Ubuntu Nerd Font (named by rgui and rstd) | The Ubuntu Font Licence 1.0, which is not among the licenses this repository takes as they are (SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC); emanspeaks decides. |
+| Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
+| Entypo (Daniel Bruce) | No release to take: the site (entypo.com) offers only Entypo+ as SVG files, and danielbruce/entypo, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0; its icons are under CC BY-SA 3.0 and its font under "SIL" with no version. |
+| The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
+| Font Awesome 7, Material Design Icons 7, Phosphor 1 | Other major versions than the ones pyrandyos uses (Font Awesome 5 and 6, Material Design Icons 5 and 6); Phosphor is taken at its latest, 2.1.2. Added when a project asks. |
+| The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
+
+## Using it from Zig
+
+Add the repository to `build.zig.zon` at a tag or commit; `zig fetch` writes the hash:
+
+```sh
+zig fetch --save=fonts git+https://github.com/chasingdaylight/fonts#<tag or commit>
+```
+
+Then in `build.zig`, take a file by its path in this repository:
+
+```zig
+const fonts = b.dependency("fonts", .{});
+const codicon = fonts.path("codicons/dist/codicon.ttf");
+// install it, or embed it: mod.addAnonymousImport("codicon.ttf", .{ .root_source_file = codicon });
+b.getInstallStep().dependOn(&b.addInstallFileWithDir(codicon, .{ .custom = "fonts" }, "codicon.ttf").step);
+```
+
+Ship the font's license files (named in its `PROVENANCE.md`) with whatever carries the font.
+
+## Using it from Python
+
+Add it as a submodule and read the files from there:
+
+```sh
+git submodule add https://github.com/chasingdaylight/fonts.git fonts
+```
+
+## Adding or updating a font
+
+1. Find the font's real upstream (the project's own repository or release page, not a mirror) and check its license: SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0 and ISC are taken as they are; anything else goes to "Not included" for emanspeaks to decide.
+2. Download the latest tagged release's files from the upstream into a scratch folder, and put them in the font's folder unchanged, at the paths upstream gives them: the `.ttf` or `.otf`, upstream's codepoint map or CSS where it has one, and its license. Where upstream names a license without its text, add the license's text from its steward beside it.
+3. Write the folder's `PROVENANCE.md` as the others are; `bash tools/sums.sh FOLDER` prints its SHA-256 block.
+4. Add or change the folder's row in the table above, run `bash tools/check.sh`, and commit that family alone.
+
+## Checks
+
+`bash tools/check.sh` checks every font folder: its `PROVENANCE.md`, its license files, and every file's SHA-256. CI (`.github/workflows/check.yml`) runs it for every pull request and every push to `main`, with `zig build` (Zig 0.17.1), markdownlint and cspell; cspell reports without failing until the dictionary (`.vscode/ltex.dictionary.en-US.txt`) has emanspeaks's words.

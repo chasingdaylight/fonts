@@ -1,0 +1,9 @@
+{
+  "ignores": [
+    // upstream's own Markdown in the font folders, as published
+    "*/**/README.md",
+    "zig-pkg/**",
+    ".zig-cache/**",
+    "zig-out/**"
+  ]
+}

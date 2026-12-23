@@ -1,0 +1,11 @@
+.{
+    .name = .fonts,
+    .fingerprint = 0x7303e8fb52f12419, // Changing this has security and trust implications.
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+
+    // package hash is computed from files in .paths: every file, the fonts and
+    // their licenses and provenance included
+    .paths = .{""},
+}

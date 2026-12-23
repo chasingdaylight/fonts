@@ -1,0 +1,52 @@
+name: Check
+
+# Every pull request and every push to main checks the font folders (each
+# file's SHA-256 against its PROVENANCE.md, the licenses there), that the
+# package builds with Zig, and the Markdown. The repository is public, so the
+# runs cost nothing.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  ZIG_VERSION: 0.17.1
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fonts
+        run: bash tools/check.sh
+
+      - uses: randyos-org/setup-zig@bd9719185e5350e25dfaed832f37f7e869f47469  # node24: v2.2.1 on Node.js 24, until upstream releases it
+        with:
+          version: ${{ env.ZIG_VERSION }}
+
+      - name: Zig package
+        run: zig build && zig fmt --check build.zig build.zig.zon
+
+      - name: Markdown
+        run: source .github/workflows/linters.sh && npx --yes "markdownlint-cli2@$MARKDOWNLINT_CLI2_VERSION" "**/*.md"
+
+      # reports only, until the dictionary has emanspeaks's words (see the readme)
+      - name: Spelling
+        continue-on-error: true
+        run: bash .github/workflows/spelling.sh

@@ -1,0 +1,34 @@
+{
+  "version": "0.2",
+  "ignorePaths": [
+    ".cspell.json*",
+    ".git/**",
+    ".gitignore",
+    "zig-pkg/**",
+    ".zig-cache*/**",
+    "zig-out/**",
+    // the font folders hold other projects' files as they published them, of
+    // these kinds; PROVENANCE.md in each is ours and checked (cspell has no
+    // negated globs, so the kinds are listed)
+    "*/**/*.css",
+    "*/**/*.csv",
+    "*/**/*.json",
+    "*/**/README.md",
+    "*/**/LICENSE*",
+    "*/**/License",
+    "*/**/OFL*"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": ".vscode/ltex.dictionary.en-US.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "bash",
+    "zig",
+    "project-words"
+  ],
+  "allowCompoundWords": true
+}

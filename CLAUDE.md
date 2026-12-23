@@ -1,0 +1,29 @@
+# Notes for coding agents
+
+What a coding agent working on this repository needs to know besides the [readme](README.md). Its setup follows RIPTIDE (chasingdaylight/riptide): when something here is missing, do it as RIPTIDE's `CLAUDE.md` says.
+
+## What this is
+
+The fonts that Chasing Daylight's and RandyOS's projects use, kept once here instead of copied into each project (emanspeaks, 2026-12-22; chasingdaylight/riptide#395). Zig projects take it through `build.zig.zon`, pinned by hash; Python projects (pyrandyos) as a submodule.
+
+## Rules for the fonts
+
+- One folder per font family, and per major version where both stay in use (`font-awesome-5`, `font-awesome-6`); Nerd Fonts under `nerd-fonts/`, one folder per family archive.
+- A folder holds upstream's own files unchanged, at the paths upstream gives them, from a tagged release (or a commit, where upstream tags none). Never rename, subset, convert or regenerate a font: several are under the SIL OFL with a reserved font name.
+- Each folder has the license as upstream gives it and a `PROVENANCE.md`: upstream, release, where the files were downloaded from, the date, the license, the license files, what pyrandyos had where it differs, and the SHA-256 of every file (`bash tools/sums.sh FOLDER` prints that block). Where upstream names a license without its text, the license's text from its steward is added beside it and `PROVENANCE.md` says so.
+- Licenses accepted as they are: SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC. Anything else, anything unclear, or a font whose upstream cannot be identified, is not added: it goes in the readme's "Not included" with the reason, and emanspeaks decides. Never a proprietary font (Segoe, anything from Windows or macOS).
+- A font with trademarked logos (Font Awesome's brands) is added only where upstream's license lets the font file be redistributed as is, with upstream's trademark notice beside it; flag it for emanspeaks.
+- Downloads come from the upstreams themselves, into a scratch folder first; nothing downloaded is run. Delete archives once their files are in place.
+- The readme's table lists every folder; adding or updating a font changes it in the same commit.
+
+## Git
+
+- `main` and `dev`, as RIPTIDE: work goes on a branch from `dev` and reaches `dev` through a pull request; `main` only takes releases, through the standing `dev` to `main` pull request, which emanspeaks merges. Tags are his.
+- On GitHub, agents act as the GitHub App Chasing Daylight Agent, as RIPTIDE's `CLAUDE.md` says (`app-token.sh chasingdaylight`, `app-git.sh chasingdaylight`). Commits are the agent's own: one short line, the harness's AI attribution trailer, one font family per commit.
+- The owner is written `emanspeaks`; `@emanspeaks` only to ask for his input.
+
+## Style and checks
+
+- `.editorconfig` is authoritative for the repository's own files; it leaves the font folders' files alone, and `.gitattributes` keeps every file's bytes as committed.
+- No Python, Node or Java in the repository; scripts are bash. Comments sparse, no em dashes, American English, Markdown one line per paragraph.
+- Before a pull request: `bash tools/check.sh`, `zig build` and `zig fmt --check build.zig build.zig.zon` with Zig 0.17.1, `npx markdownlint-cli2@VERSION "**/*.md"` (the version is in `.github/workflows/linters.sh`) and `bash .github/workflows/spelling.sh`. Don't add dictionary words yourself; list new ones in your report. Say in the pull request which checks were run.

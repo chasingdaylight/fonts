@@ -1,0 +1,3 @@
+# Bytes as committed, everywhere: the fonts' files are checked against their
+# SHA-256, so git converts no line ending in them (or in anything else).
+* -text
