@@ -19,6 +19,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Font Awesome 7 | [font-awesome-7](font-awesome-7/) | 7.3.1 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | none |
 | Material Design Icons 5 | [material-design-icons-5](material-design-icons-5/) | 5.9.55 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material5: 5.9.55 through QtAwesome, changed |
 | Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material6: 6.9.96 through QtAwesome, changed |
+| Material Design Icons 7 | [material-design-icons-7](material-design-icons-7/) | 7.4.47 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | none |
 | Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [phosphor-icons/web](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
 | Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [Remix-Design/RemixIcon](https://github.com/Remix-Design/RemixIcon) | RemixIcon: 2.5.0 through QtAwesome |
 | JetBrains Mono Nerd Font (Mono, Regular) | [nerd-fonts/JetBrainsMono](nerd-fonts/JetBrainsMono/) | Nerd Fonts 3.5.1 (JetBrains Mono 2.304) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
@@ -36,7 +37,7 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 | Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
 | Entypo (Daniel Bruce) | No release to take: the site (entypo.com) offers only Entypo+ as SVG files, and danielbruce/entypo, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0; its icons are under CC BY-SA 3.0 and its font under "SIL" with no version. |
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
-| Material Design Icons 7, Phosphor 1 | Other major versions than the ones pyrandyos uses (Material Design Icons 5 and 6); Phosphor is taken at its latest, 2.1.2. Added when a project asks. |
+| Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
 | The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
 
 ## Using it from Zig
