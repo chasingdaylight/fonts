@@ -15,6 +15,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Fluent System Icons | [fluent-system-icons](fluent-system-icons/) | 1.1.348 | MIT | [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons) | FluentUI, FluentUI_Filled, FluentUI_Light, FluentUI_Resize at 1.1.305 |
 | Font Awesome 4 | [font-awesome-4](font-awesome-4/) | 4.7.0 | SIL OFL 1.1 (code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | none (the RAD Debugger's icons come from it) |
 | Font Awesome 5 | [font-awesome-5](font-awesome-5/) | 5.15.4 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | Fa5, Fa5_Solid, Fa5_Brands: 5.15.4 through QtAwesome, changed |
+| Font Awesome 6 | [font-awesome-6](font-awesome-6/) | 6.7.2 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | Fa6, Fa6_Solid, Fa6_Brands: 6.7.2 through QtAwesome, changed |
 
 ## Not included
 
