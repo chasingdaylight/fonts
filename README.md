@@ -27,6 +27,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Arimo | [arimo](arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 | [`googlefonts/Arimo`](https://github.com/googlefonts/Arimo) | none (RandyOS's site uses its WOFF2) |
 | IBM Plex Mono | [ibm-plex-mono](ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
 | IBM Plex Sans | [ibm-plex-sans](ibm-plex-sans/) | 2.0.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
+| IBM Plex Serif | [ibm-plex-serif](ibm-plex-serif/) | 2.0.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none (RandyOS's site uses its WOFF2) |
 | JetBrains Mono Nerd Font (Mono, Regular) | [`nerd-fonts/JetBrainsMono`](nerd-fonts/JetBrainsMono/) | Nerd Fonts 3.5.1 (JetBrains Mono 2.304) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 | Arimo Nerd Font (Regular) | [`nerd-fonts/Arimo`](nerd-fonts/Arimo/) | Nerd Fonts 3.5.1 (Arimo 1.33) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 | Atkinson Hyperlegible Mono Nerd Font, named Atkynson Mono (Mono, Regular) | [`nerd-fonts/AtkinsonHyperlegibleMono`](nerd-fonts/AtkinsonHyperlegibleMono/) | Nerd Fonts 3.5.1 (Atkinson Hyperlegible Mono 2.001) | SIL OFL 1.1, reserved font names | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
@@ -44,6 +45,7 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
 | Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
 | The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
+| The other IBM Plex families | Sans Condensed, Sans Arabic, Sans Devanagari, Sans Hebrew, Sans Thai, Sans Thai Looped, Sans JP, Sans KR, Sans SC, Sans TC, Math, and the variable fonts: added from the same repository when a project asks. The CJK families are large (the release archive of Sans SC alone is 499 MB). |
 
 ## Using it from Zig
 
