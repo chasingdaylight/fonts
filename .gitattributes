@@ -1,3 +1,10 @@
-# Bytes as committed, everywhere: the fonts' files are checked against their
-# SHA-256, so git converts no line ending in them (or in anything else).
-* -text
+# LF for the repository's own files, as in RIPTIDE
+* text=auto eol=lf
+# The font folders hold the files of upstream, checked against their SHA-256: git
+# converts no line ending in them.
+*/** -text
+# the repository's own files in subfolders
+.github/** text=auto eol=lf
+tools/** text=auto eol=lf
+.vscode/** text=auto eol=lf
+**/PROVENANCE.md text=auto eol=lf

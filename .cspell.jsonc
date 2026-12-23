@@ -3,6 +3,7 @@
   "ignorePaths": [
     ".cspell.json*",
     ".git/**",
+    "*.code-workspace",
     ".gitignore",
     "zig-pkg/**",
     ".zig-cache*/**",
@@ -16,7 +17,13 @@
     "*/**/README.md",
     "*/**/LICENSE*",
     "*/**/License",
-    "*/**/OFL*"
+    "*/**/OFL*",
+    "*/**/LICENCE*",
+    "*/**/licenses.txt",
+    "*/**/CC-BY-SA-*.txt",
+    "*/**/*.svg",
+    "*/**/*.yml",
+    "*/**/*.rtf"
   ],
   "dictionaryDefinitions": [
     {
@@ -27,6 +34,7 @@
   ],
   "dictionaries": [
     "bash",
+    "win32",
     "zig",
     "project-words"
   ],

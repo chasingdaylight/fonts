@@ -1,12 +1,14 @@
 # Fluent System Icons
 
 - Upstream: https://github.com/microsoft/fluentui-system-icons (Microsoft)
-- Release: 1.1.348 (tag `1.1.348`, commit b9d852d0c2b4d4a8e3c23873b83afae8964d74e1, 2026-12-09), the latest tag; upstream makes no GitHub releases for the fonts.
-- Downloaded from: https://raw.githubusercontent.com/microsoft/fluentui-system-icons/1.1.348/ followed by each file's path (each checked against upstream's git blob hash).
+- Release: 1.1.348 (tag `1.1.348`, commit b9d852d0c2b4d4a8e3c23873b83afae8964d74e1, 2026-12-09).
+- Downloaded from: https://raw.githubusercontent.com/microsoft/fluentui-system-icons/1.1.348/ followed by the path of each file (each checked against the git blob hash upstream gives it).
 - Fetched: 2026-12-22
 - License: MIT (`LICENSE`)
 - License files: `LICENSE`
+- Track: `tags microsoft/fluentui-system-icons ^[0-9]+\.[0-9]+\.[0-9]+$ 1.1.348`
 - Files: `fonts/FluentSystemIcons-Regular.ttf`, `-Filled`, `-Light` and `-Resizable` are the fonts; the `.json` beside each gives its icons' names and code points.
+- Notes: Upstream tags each version and makes no GitHub release for the fonts.
 - pyrandyos had: the same four fonts and maps at commit 5baf88376599abf9914416c95d050c24c55f7000 (release 1.1.305, 2025-06-27).
 
 ## SHA-256

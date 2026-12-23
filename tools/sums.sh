@@ -3,6 +3,7 @@
 # folder but PROVENANCE.md, by path, as sha256sum writes it.
 # Usage: bash tools/sums.sh FOLDER
 set -euo pipefail
+# shellcheck source=sha256.sh
 source "$(dirname "$0")/sha256.sh"
 [ $# -eq 1 ] && [ -d "$1" ] || { echo "usage: bash tools/sums.sh FOLDER" >&2; exit 2; }
 cd "$1"
