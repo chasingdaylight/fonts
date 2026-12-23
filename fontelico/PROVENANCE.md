@@ -1,7 +1,5 @@
 # Fontelico
 
-<!-- cspell:ignore fontelico -->
-
 - Upstream: https://github.com/fontello/fontelico.font (the Fontello project; drawn for it, so this repository is the original)
 - Release: none tagged; commit 8d065934595a68ad41d25e8d7266d8f326df2dbc of `master`, the last to change `font` (2013-08-07).
 - Downloaded from: https://raw.githubusercontent.com/fontello/fontelico.font/8d065934595a68ad41d25e8d7266d8f326df2dbc/ followed by the path of each file (each checked against the git blob hash upstream gives it).

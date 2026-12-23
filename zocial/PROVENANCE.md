@@ -1,7 +1,5 @@
 # Zocial
 
-<!-- cspell:ignore zocial smcllns -->
-
 - Upstream: https://github.com/smcllns/css-social-buttons (Sam Collins; http://zocial.smcllns.com/; the repository `samcollins/css-social-buttons` that Fontello names redirects there)
 - Release: 1.4.0 (tag and release `v1.4.0`, commit 306c065c85a23bd45676db8a52fef23613b49b6d, 2020-06-27).
 - Downloaded from: https://raw.githubusercontent.com/smcllns/css-social-buttons/v1.4.0/ followed by the path of each file (each checked against the git blob hash upstream gives it).

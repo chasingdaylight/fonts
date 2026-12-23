@@ -1,7 +1,5 @@
 # Typicons
 
-<!-- cspell:ignore Hutchings stephenhutchings -->
-
 - Upstream: https://github.com/stephenhutchings/typicons.font (Stephen Hutchings; https://www.s-ings.com/typicons/)
 - Release: 2.1.2 (tag and release `v2.1.2`, commit 0aa64f6ce8b892a83aeeafa42c74fb9c1f22ec84, 2021-05-11).
 - Downloaded from: https://raw.githubusercontent.com/stephenhutchings/typicons.font/v2.1.2/ followed by the path of each file (each checked against the git blob hash upstream gives it).
