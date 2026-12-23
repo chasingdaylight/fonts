@@ -9,7 +9,7 @@
 - License: Ubuntu Font Licence 1.0, accepted for this font by emanspeaks (2026-12-22; #3) (the patched font keeps the license of the font it was made from; the icon glyphs added come from the sets the archive's `README.md` lists, under MIT, CC BY 4.0, Apache 2.0, SIL OFL 1.1 and the Unlicense)
 - License files: `LICENCE.txt`, `LICENCE-FAQ.txt`
 - Files: `UbuntuNerdFont-Regular.ttf` is the font; `README.md` is the archive's, naming the original font's version and the icon sets patched in; `LICENCE-FAQ.txt` is the licence's FAQ, shipped beside it. The archive's other 17 fonts (other weights and styles, and the Nerd Font Propo variant) are not kept; this is the one file those repositories use.
-- Named by: randyos-org/rgui `build.zig.zon` and `build/fonts.zig`, and randyos-org/rstd `build.zig.zon` and `build/testfonts.zig` (the test fonts).
+- Named by: `randyos-org/rgui` `build.zig.zon` and `build/fonts.zig`, and `randyos-org/rstd` `build.zig.zon` and `build/testfonts.zig` (the test fonts).
 - pyrandyos had: none.
 
 ## SHA-256

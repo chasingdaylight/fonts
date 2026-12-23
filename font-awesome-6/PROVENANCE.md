@@ -2,13 +2,13 @@
 
 - Upstream: https://github.com/FortAwesome/Font-Awesome (Fonticons, Inc.)
 - Release: 6.7.2 (tag and release `6.7.2`, 2024-12-16), the last of version 6. Version 7 is in [font-awesome-7](../font-awesome-7/).
-- Downloaded from: https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/ followed by each file's path (each checked against upstream's git blob hash).
+- Downloaded from: https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.7.2/ followed by the path of each file (each checked against the git blob hash upstream gives it).
 - Fetched: 2026-12-22
 - License: Font Awesome Free License: SIL OFL 1.1 for the fonts (reserved font name "Font Awesome"), CC BY 4.0 for the icons as SVG and JS, MIT for the other files (`LICENSE.txt`, with the full texts)
 - License files: `LICENSE.txt`
 - Files: `webfonts/fa-regular-400.ttf` and `webfonts/fa-solid-900.ttf` are Font Awesome 6 Free, `webfonts/fa-brands-400.ttf` Font Awesome 6 Brands; `css/fontawesome.css` gives the Free icons' names and code points, `css/brands.css` the brands'.
-- Trademarks: the brand icons are their owners' trademarks; upstream's `LICENSE.txt` ends with its notice ("Brand Icons"), which asks that a brand's logo be used only to represent that brand.
-- pyrandyos had: the same release through QtAwesome (spyder-ide/qtawesome at b79946412c7ba58c739082634c8d67f99773cc4b), which changes the font files (`fontawesome6-regular-webfont-6.7.2.ttf` is 68,004 bytes, upstream's 68,064; the solid one 426,052 bytes, upstream's 426,112; the brands one is the same size) and generates its own maps. These are upstream's own files.
+- Trademarks: the brand icons are their owners' trademarks; the `LICENSE.txt` of upstream ends with its notice ("Brand Icons"), which asks that a brand's logo be used only to represent that brand.
+- pyrandyos had: the same release through QtAwesome (`spyder-ide/qtawesome` at b79946412c7ba58c739082634c8d67f99773cc4b), which changes the font files (`fontawesome6-regular-webfont-6.7.2.ttf` is 68,004 bytes, the upstream file 68,064; the solid one 426,052 bytes, the upstream file 426,112; the brands one is the same size) and generates its own maps. These are the files as upstream publishes them.
 
 ## SHA-256
 

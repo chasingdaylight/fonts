@@ -4,31 +4,31 @@ Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instea
 
 Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
 
-Some fonts hold brand logos, which are their owners' trademarks: Font Awesome's brand fonts, Font Awesome 4's font, and glyphs the Nerd Fonts patch in. They are kept as upstream ships them, with upstream's trademark notices; using a logo is each project's own responsibility (emanspeaks, 2026-12-22).
+Some fonts hold brand logos, which are their owners' trademarks: Font Awesome's brand fonts, Font Awesome 4's font, and glyphs the Nerd Fonts patch in. They are kept as upstream ships them, with the trademark notices upstream gives; using a logo is each project's own responsibility (emanspeaks, 2026-12-22).
 
 ## Fonts
 
-Each folder has a `PROVENANCE.md`: the upstream, the release, where the files were downloaded from and when, the license, and the SHA-256 of every file. "pyrandyos had" is what `pyrandyos/gui/icons/assets` of emanspeaks/pyrandyos carried, where it differs.
+Each folder has a `PROVENANCE.md`: the upstream, the release, where the files were downloaded from and when, the license, and the SHA-256 of every file. "pyrandyos had" is what `pyrandyos/gui/icons/assets` of `emanspeaks/pyrandyos` carried, where it differs.
 
 | Family | Folder | Version | License | Upstream | pyrandyos had |
 | --- | --- | --- | --- | --- | --- |
-| Codicons | [codicons](codicons/) | 0.0.46-24 | CC BY 4.0 (code MIT) | [microsoft/vscode-codicons](https://github.com/microsoft/vscode-codicons) | Codicons, the font of an older VS Code |
-| Elusive Icons | [elusive-icons](elusive-icons/) | 2.0.0 (untagged, 5ddd916) | SIL OFL 1.1 (code MIT) | [dovy/elusive-icons](https://github.com/dovy/elusive-icons) | ElusiveIcons, the same font |
-| Fluent System Icons | [fluent-system-icons](fluent-system-icons/) | 1.1.348 | MIT | [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons) | FluentUI, FluentUI_Filled, FluentUI_Light, FluentUI_Resize at 1.1.305 |
-| Font Awesome 4 | [font-awesome-4](font-awesome-4/) | 4.7.0 | SIL OFL 1.1 (code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | none (the RAD Debugger's icons come from it) |
-| Font Awesome 5 | [font-awesome-5](font-awesome-5/) | 5.15.4 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | Fa5, Fa5_Solid, Fa5_Brands: 5.15.4 through QtAwesome, changed |
-| Font Awesome 6 | [font-awesome-6](font-awesome-6/) | 6.7.2 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | Fa6, Fa6_Solid, Fa6_Brands: 6.7.2 through QtAwesome, changed |
-| Font Awesome 7 | [font-awesome-7](font-awesome-7/) | 7.3.1 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | none |
-| Material Design Icons 5 | [material-design-icons-5](material-design-icons-5/) | 5.9.55 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material5: 5.9.55 through QtAwesome, changed |
-| Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material6: 6.9.96 through QtAwesome, changed |
-| Material Design Icons 7 | [material-design-icons-7](material-design-icons-7/) | 7.4.47 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | none |
-| Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [phosphor-icons/web](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
-| Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [Remix-Design/RemixIcon](https://github.com/Remix-Design/RemixIcon) | RemixIcon: 2.5.0 through QtAwesome |
-| JetBrains Mono Nerd Font (Mono, Regular) | [nerd-fonts/JetBrainsMono](nerd-fonts/JetBrainsMono/) | Nerd Fonts 3.5.1 (JetBrains Mono 2.304) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Arimo Nerd Font (Regular) | [nerd-fonts/Arimo](nerd-fonts/Arimo/) | Nerd Fonts 3.5.1 (Arimo 1.33) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Atkinson Hyperlegible Mono Nerd Font, named Atkynson Mono (Mono, Regular) | [nerd-fonts/AtkinsonHyperlegibleMono](nerd-fonts/AtkinsonHyperlegibleMono/) | Nerd Fonts 3.5.1 (Atkinson Hyperlegible Mono 2.001) | SIL OFL 1.1, reserved font names | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Commit Mono Nerd Font (Mono, Regular) | [nerd-fonts/CommitMono](nerd-fonts/CommitMono/) | Nerd Fonts 3.5.1 (Commit Mono 1.143) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Ubuntu Nerd Font (Regular) | [nerd-fonts/Ubuntu](nerd-fonts/Ubuntu/) | Nerd Fonts 3.5.1 (Ubuntu 0.83) | Ubuntu Font Licence 1.0 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Codicons | [codicons](codicons/) | 0.0.46-24 | CC BY 4.0 (code MIT) | [`microsoft/vscode-codicons`](https://github.com/microsoft/vscode-codicons) | Codicons, the font of an older VS Code |
+| Elusive Icons | [elusive-icons](elusive-icons/) | 2.0.0 (untagged, 5ddd916) | SIL OFL 1.1 (code MIT) | [`dovy/elusive-icons`](https://github.com/dovy/elusive-icons) | `ElusiveIcons`, the same font |
+| Fluent System Icons | [fluent-system-icons](fluent-system-icons/) | 1.1.348 | MIT | [`microsoft/fluentui-system-icons`](https://github.com/microsoft/fluentui-system-icons) | `FluentUI`, `FluentUI_Filled`, `FluentUI_Light`, `FluentUI_Resize` at 1.1.305 |
+| Font Awesome 4 | [font-awesome-4](font-awesome-4/) | 4.7.0 | SIL OFL 1.1 (code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | none (the RAD Debugger's icons come from it) |
+| Font Awesome 5 | [font-awesome-5](font-awesome-5/) | 5.15.4 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | `Fa5`, `Fa5_Solid`, `Fa5_Brands`: 5.15.4 through QtAwesome, changed |
+| Font Awesome 6 | [font-awesome-6](font-awesome-6/) | 6.7.2 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | `Fa6`, `Fa6_Solid`, `Fa6_Brands`: 6.7.2 through QtAwesome, changed |
+| Font Awesome 7 | [font-awesome-7](font-awesome-7/) | 7.3.1 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | none |
+| Material Design Icons 5 | [material-design-icons-5](material-design-icons-5/) | 5.9.55 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | `Material5`: 5.9.55 through QtAwesome, changed |
+| Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | `Material6`: 6.9.96 through QtAwesome, changed |
+| Material Design Icons 7 | [material-design-icons-7](material-design-icons-7/) | 7.4.47 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | none |
+| Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [`phosphor-icons/web`](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
+| Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [`Remix-Design/RemixIcon`](https://github.com/Remix-Design/`RemixIcon`) | `RemixIcon`: 2.5.0 through QtAwesome |
+| JetBrains Mono Nerd Font (Mono, Regular) | [`nerd-fonts/JetBrainsMono`](nerd-fonts/JetBrainsMono/) | Nerd Fonts 3.5.1 (JetBrains Mono 2.304) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Arimo Nerd Font (Regular) | [`nerd-fonts/Arimo`](nerd-fonts/Arimo/) | Nerd Fonts 3.5.1 (Arimo 1.33) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Atkinson Hyperlegible Mono Nerd Font, named Atkynson Mono (Mono, Regular) | [`nerd-fonts/AtkinsonHyperlegibleMono`](nerd-fonts/AtkinsonHyperlegibleMono/) | Nerd Fonts 3.5.1 (Atkinson Hyperlegible Mono 2.001) | SIL OFL 1.1, reserved font names | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Commit Mono Nerd Font (Mono, Regular) | [`nerd-fonts/CommitMono`](nerd-fonts/CommitMono/) | Nerd Fonts 3.5.1 (Commit Mono 1.143) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Ubuntu Nerd Font (Regular) | [`nerd-fonts/Ubuntu`](nerd-fonts/Ubuntu/) | Nerd Fonts 3.5.1 (Ubuntu 0.83) | Ubuntu Font Licence 1.0 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 
 ## Not included
 
@@ -37,7 +37,7 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 | Font | Why |
 | --- | --- |
 | Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
-| Entypo (Daniel Bruce) | No release to take: the site (entypo.com) offers only Entypo+ as SVG files, and danielbruce/entypo, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0; its icons are under CC BY-SA 3.0 and its font under "SIL" with no version. |
+| Entypo (Daniel Bruce) | No release to take: the site (entypo.com) offers only Entypo+ as SVG files, and `danielbruce/entypo`, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0; its icons are under CC BY-SA 3.0 and its font under "SIL" with no version. |
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
 | Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
 | The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
@@ -72,7 +72,7 @@ git submodule add https://github.com/chasingdaylight/fonts.git fonts
 ## Adding or updating a font
 
 1. Find the font's real upstream (the project's own repository or release page, not a mirror) and check its license: SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC and the Ubuntu Font Licence 1.0 are taken as they are; anything else goes to "Not included" for emanspeaks to decide.
-2. Download the latest tagged release's files from the upstream into a scratch folder, and put them in the font's folder unchanged, at the paths upstream gives them: the `.ttf` or `.otf`, upstream's codepoint map or CSS where it has one, and its license. Where upstream names a license without its text, add the license's text from its steward beside it.
+2. Download the latest tagged release's files from the upstream into a scratch folder, and put them in the font's folder unchanged, at the paths upstream gives them: the `.ttf` or `.otf`, the code point map or CSS of upstream where it has one, and its license. Where upstream names a license without its text, add the license's text from its steward beside it.
 3. Write the folder's `PROVENANCE.md` as the others are; `bash tools/sums.sh FOLDER` prints its SHA-256 block.
 4. Add or change the folder's row in the table above, run `bash tools/check.sh`, and commit that family alone.
 
