@@ -29,6 +29,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | `Material6`: 6.9.96 through QtAwesome, changed |
 | Material Design Icons 7 | [material-design-icons-7](material-design-icons-7/) | 7.4.47 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | none |
 | MFG Labs iconset | [mfglabs-iconset](mfglabs-iconset/) | untagged, 0463005 | icons CC BY 3.0 (named CC BY-SA), font SIL OFL | [`MfgLabs/mfglabs-iconset`](https://github.com/MfgLabs/mfglabs-iconset) | none |
+| Modern Pictograms 1 | [modern-pictograms-1](modern-pictograms-1/) | 1.000 (2012; Font Squirrel's package, from the Internet Archive, untracked) | SIL OFL 1.1, reserved font name | [thedesignoffice.org](http://thedesignoffice.org/project/modern-pictograms/) (John Caserta) | none (the RAD Debugger's Find and Grid icons come from it) |
 | Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [`phosphor-icons/web`](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
 | Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [`Remix-Design/RemixIcon`](https://github.com/Remix-Design/RemixIcon) | `RemixIcon`: 2.5.0 through QtAwesome |
 | Typicons | [typicons](typicons/) | 2.1.2 | SIL OFL 1.1 (artwork CC BY-SA 4.0) | [`stephenhutchings/typicons.font`](https://github.com/stephenhutchings/typicons.font) | none |
@@ -62,6 +63,7 @@ Each icon set has the map of upstream from names to code points (or, for the SVG
 | [iconic](iconic/) | `iconic_fill.json` and `iconic_stroke.json` (and their CSS) beside each font in `font/` |
 | [material-design-icons-5](material-design-icons-5/), [material-design-icons-6](material-design-icons-6/), [material-design-icons-7](material-design-icons-7/) | `css/materialdesignicons.css` |
 | [mfglabs-iconset](mfglabs-iconset/) | `css/mfglabs_iconset.css` |
+| [modern-pictograms-1](modern-pictograms-1/) | none of upstream (each pictogram is on an ASCII character); `fontello/modernpics.font`'s `config.yml` names them, `from` being the code point here |
 | [phosphor](phosphor/) | `style.css` beside each weight's font in `src/` |
 | [remix-icon](remix-icon/) | `fonts/remixicon.css` |
 | [typicons](typicons/) | `src/font/typicons.json`, `src/font/typicons.css` |
@@ -78,7 +80,7 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 | Entypo+ from others (the npm package `entypo` of `hypermodules/entypo`, `@icon/entypo`, Fontello's `fontello/entypo`) | Repackaged copies, not the author's files: [entypo-plus](entypo-plus/) and [entypo-2](entypo-2/) hold the archives the author's own site served, taken from the Internet Archive as the site's download links are dead. `danielbruce/entypo`, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0. |
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
 | Meteocons (Alessio Atzeni) | The `License.txt` in its own archive says "You must not resell any icons or distribute them in any other way", though Fontello lists it as SIL OFL. |
-| Modern Pictograms (John Caserta) | Version 2 and later ("Pro") is sold, and its license forbids redistributing the font; version 1, which Fontello lists as SIL OFL, was published through Font Squirrel, which could not be read to confirm it. |
+| Modern Pictograms 2 and later (John Caserta) | Modern Pictograms Pro (2013, modernpictograms.com) is sold, and its license forbids redistributing the font; version 1, under the SIL OFL, is [modern-pictograms-1](modern-pictograms-1/). |
 | Linecons (Designmodo) | Its page (designmodo.com) could not be read to confirm the license; Fontello lists it as CC BY. |
 | Web Symbols (the studio Just Be Nice) | The site of upstream is gone (only copies of 2011 in the Internet Archive); Fontello lists it as SIL OFL. |
 | Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
