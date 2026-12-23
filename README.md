@@ -11,6 +11,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Family | Folder | Version | License | Upstream | pyrandyos had |
 | --- | --- | --- | --- | --- | --- |
 | Codicons | [codicons](codicons/) | 0.0.46-24 | CC BY 4.0 (code MIT) | [microsoft/vscode-codicons](https://github.com/microsoft/vscode-codicons) | Codicons, the font of an older VS Code |
+| Elusive Icons | [elusive-icons](elusive-icons/) | 2.0.0 (untagged, 5ddd916) | SIL OFL 1.1 (code MIT) | [dovy/elusive-icons](https://github.com/dovy/elusive-icons) | ElusiveIcons, the same font |
 
 ## Not included
 
