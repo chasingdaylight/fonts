@@ -18,7 +18,12 @@
     "*/**/LICENSE*",
     "*/**/License",
     "*/**/OFL*",
-    "*/**/LICENCE*"
+    "*/**/LICENCE*",
+    "*/**/licenses.txt",
+    "*/**/CC-BY-SA-*.txt",
+    "*/**/*.svg",
+    "*/**/*.yml",
+    "*/**/*.rtf"
   ],
   "dictionaryDefinitions": [
     {

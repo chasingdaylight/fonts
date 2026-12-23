@@ -72,6 +72,7 @@ while read -r st name tag; do
   case $st in
     current) echo "$name: current ($tag)" ;;
     unreachable) echo "$name: upstream cannot be read; skipped" >&2 ;;
+    untracked) echo "$name: not tracked" ;;
     newer)
       if pr_exists "$branch"; then
         echo "$name: $branch already has its pull request"
