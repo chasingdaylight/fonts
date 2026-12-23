@@ -19,6 +19,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Material Design Icons 5 | [material-design-icons-5](material-design-icons-5/) | 5.9.55 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material5: 5.9.55 through QtAwesome, changed |
 | Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material6: 6.9.96 through QtAwesome, changed |
 | Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [phosphor-icons/web](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
+| Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [Remix-Design/RemixIcon](https://github.com/Remix-Design/RemixIcon) | RemixIcon: 2.5.0 through QtAwesome |
 
 ## Not included
 
