@@ -8,7 +8,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# shellcheck source=sha256.sh
 source tools/sha256.sh
+# shellcheck source=provenance.sh
+source tools/provenance.sh
 
 errors=0
 fail() {
@@ -29,16 +32,16 @@ is_own() {
 }
 
 mapfile -t tracked < <(git ls-files --cached --others --exclude-standard)
-mapfile -t folders < <(printf '%s\n' "${tracked[@]}" | grep -E '(^|/)PROVENANCE\.md$' | sed -E 's#/?PROVENANCE\.md$##')
+mapfile -t folders < <(folders)
 
 declare -A covered=()
 for folder in "${folders[@]}"; do
   prov="$folder/PROVENANCE.md"
-  for field in Upstream Release Fetched License "License files"; do
+  for field in Upstream Release Fetched License "License files" Track; do
     grep -qE "^- $field: " "$prov" || fail "$prov: no '- $field:' line"
   done
 
-  # the SHA-256 block: lines "<hash>  <path>" between "```text" and "```"
+  # the SHA-256 block: lines "<hash>  <path>"
   declare -A listed=()
   while read -r hash path; do
     [ -n "$hash" ] || continue
@@ -49,13 +52,12 @@ for folder in "${folders[@]}"; do
     elif [ "$(sha256 "$file")" != "$hash" ]; then
       fail "$file: SHA-256 differs from $prov"
     fi
-  done < <(sed -n '/^## SHA-256/,$p' "$prov" | sed -n '/^```text$/,/^```$/p' | grep -vE '^```')
+  done < <(sums "$folder")
   [ "${#listed[@]}" -gt 0 ] || fail "$prov: no SHA-256 block"
 
-  licenses=$(grep -m1 -E '^- License files: ' "$prov" | sed -E 's/^- License files: //' | tr -d '`' | tr ',' ' ')
-  for lic in $licenses; do
+  while IFS= read -r lic; do
     [ -n "${listed[$folder/$lic]:-}" ] || fail "$prov: license file $lic is not listed with its SHA-256"
-  done
+  done < <(list_field "$folder" "License files")
 
   for file in "${tracked[@]}"; do
     case "$file" in "$folder"/*) ;; *) continue ;; esac

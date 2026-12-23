@@ -69,13 +69,23 @@ Add it as a submodule and read the files from there:
 git submodule add https://github.com/chasingdaylight/fonts.git fonts
 ```
 
-## Adding or updating a font
+## Adding a font
+
+A font not yet in the repository is added by a pull request into `dev`:
 
 1. Find the font's real upstream (the project's own repository or release page, not a mirror) and check its license: SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC and the Ubuntu Font Licence 1.0 are taken as they are; anything else goes to "Not included" for emanspeaks to decide.
 2. Download the latest tagged release's files from the upstream into a scratch folder, and put them in the font's folder unchanged, at the paths upstream gives them: the `.ttf` or `.otf`, the code point map or CSS of upstream where it has one, and its license. Where upstream names a license without its text, add the license's text from its steward beside it.
-3. Write the folder's `PROVENANCE.md` as the others are; `bash tools/sums.sh FOLDER` prints its SHA-256 block.
-4. Add or change the folder's row in the table above, run `bash tools/check.sh`, and commit that family alone.
+3. Write the folder's `PROVENANCE.md` as the others are, with its `Track` line (below); `bash tools/sums.sh FOLDER` prints its SHA-256 block.
+4. Add the folder's row in the table above, run `bash tools/check.sh`, and commit that family alone.
+
+## Updates
+
+Each folder's `PROVENANCE.md` has a line `` - Track: `KIND SOURCE SELECTOR CURRENT` `` that says which releases of upstream it follows and which it holds: `tags` (the newest git tag of the GitHub repository SOURCE matching the regular expression SELECTOR, which keeps a folder to its major version), `npm` (the npm package's dist-tag), `release` (the latest GitHub release, from which the archive SELECTOR is taken) or `commit` (the tip of a branch, where upstream tags nothing).
+
+- `bash tools/updates.sh` reports, for every folder, whether upstream has a newer release on that line, and whether that release changes a license file beyond its years (as Remix Icon's 4.9 does), or cannot be read.
+- `bash tools/updates.sh --apply NAME` brings the folder NAME to the newer release: the same files, at their paths, each checked against the hash upstream gives it, and its `PROVENANCE.md` and its row in the table above rewritten. Where a license file changed, it changes nothing and says so.
+- The Updates workflow (`.github/workflows/updates.yml`) runs every Monday and by hand (with `dry_run` to only report). For each folder with a newer release it opens one pull request into `main` from the branch `<font>-updates-<version>`, carrying the next patch version of the package, so that merging it is a release; where a license changed, it opens an issue for emanspeaks instead (`tools/update-prs.sh`). A pull request or issue opened once for a font and version is never opened again.
 
 ## Checks
 
-`bash tools/check.sh` checks every font folder: its `PROVENANCE.md`, its license files, and every file's SHA-256. CI (`.github/workflows/check.yml`) runs it for every pull request and every push to `main`, with `zig build` (Zig 0.17.1), markdownlint and cspell, which fails on a word that is neither in its dictionaries nor in `.vscode/ltex.dictionary.en-US.txt`. A made-up string or a name that appears once gets an inline `cspell:ignore`; a new word goes to emanspeaks. A script that checks the upstreams for newer releases is [#1](https://github.com/chasingdaylight/fonts/issues/1).
+`bash tools/check.sh` checks every font folder: its `PROVENANCE.md`, its license files, and every file's SHA-256. CI (`.github/workflows/check.yml`) runs it for every pull request and every push to `main`, with `zig build` (Zig 0.17.1), markdownlint and cspell, which fails on a word that is neither in its dictionaries nor in `.vscode/ltex.dictionary.en-US.txt`. A made-up string or a name that appears once gets an inline `cspell:ignore`; a new word goes to emanspeaks. Pull requests opened by the Updates workflow start no workflow, as GitHub has it for its token; that workflow starts the Check workflow on their branch itself.

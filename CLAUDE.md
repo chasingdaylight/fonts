@@ -15,6 +15,8 @@ The fonts that Chasing Daylight's and RandyOS's projects use, kept once here ins
 - A font with trademarked logos (Font Awesome's brands) is added only where the license of upstream lets the font file be redistributed as is, with the trademark notice of upstream beside it; using a logo is each project's own responsibility (emanspeaks, 2026-12-22), as the readme says.
 - Downloads come from the upstreams themselves, into a scratch folder first; nothing downloaded is run. Delete archives once their files are in place.
 - The readme's table lists every folder; adding or updating a font changes it in the same commit.
+- A newer release of a font already here comes through `bash tools/updates.sh --apply NAME` (the Updates workflow does it weekly, in pull requests into `main` from `<font>-updates-<version>`, the one kind of pull request into `main` not from `dev`); a new font comes through a pull request into `dev`. A newer release whose license changed is not taken: the workflow opens an issue for emanspeaks. Remix Icon stays at 4.8.0 (emanspeaks, 2026-12-22; #3).
+- The `Track` line of each `PROVENANCE.md` is what `tools/updates.sh` follows; a new folder gets one, and its `CURRENT` is the release the folder holds.
 
 ## Git
 
