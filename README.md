@@ -44,6 +44,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Atkinson Hyperlegible Mono Nerd Font, named Atkynson Mono (Mono, Regular) | [`nerd-fonts/AtkinsonHyperlegibleMono`](nerd-fonts/AtkinsonHyperlegibleMono/) | Nerd Fonts 3.5.1 (Atkinson Hyperlegible Mono 2.001) | SIL OFL 1.1, reserved font names | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 | Commit Mono Nerd Font (Mono, Regular) | [`nerd-fonts/CommitMono`](nerd-fonts/CommitMono/) | Nerd Fonts 3.5.1 (Commit Mono 1.143) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 | Ubuntu Nerd Font (Regular) | [`nerd-fonts/Ubuntu`](nerd-fonts/Ubuntu/) | Nerd Fonts 3.5.1 (Ubuntu 0.83) | Ubuntu Font Licence 1.0 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Nerd Fonts glyph names (no font) | [`nerd-fonts/glyphnames`](nerd-fonts/glyphnames/) | 3.5.1 | MIT | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none |
 
 ## Not included
 
