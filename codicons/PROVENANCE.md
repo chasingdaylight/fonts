@@ -7,7 +7,7 @@
 - License: CC BY 4.0 for the icons and the font (`LICENSE`); MIT for the code (`LICENSE-CODE`)
 - License files: `LICENSE`, `LICENSE-CODE`
 - Files: `dist/codicon.ttf` is the font; `dist/codicon.css` and `dist/codicon.csv` give each icon's name and code point.
-- pyrandyos had: `codicon.ttf` (88,852 bytes) from microsoft/vscode at dfe124cea49046c8ad5d7902b3f05a60d27bc70b (`src/vs/base/browser/ui/codicons/codicon/codicon.ttf`), and `src/template/mapping.json` of vscode-codicons at 3f96711c6f617f419d1a84a4d86d92021fc7bda6 as its map.
+- pyrandyos had: `codicon.ttf` (88,852 bytes) from `microsoft/vscode` at dfe124cea49046c8ad5d7902b3f05a60d27bc70b (`src/vs/base/browser/ui/codicons/codicon/codicon.ttf`), and `src/template/mapping.json` of vscode-codicons at 3f96711c6f617f419d1a84a4d86d92021fc7bda6 as its map.
 
 ## SHA-256
 

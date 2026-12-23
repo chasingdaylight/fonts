@@ -7,7 +7,7 @@
 - License: SIL OFL 1.1 (the patched font keeps the license of the font it was made from; the icon glyphs added come from the sets the archive's `README.md` lists, under MIT, CC BY 4.0, Apache 2.0, SIL OFL 1.1 and the Unlicense)
 - License files: `OFL.txt`
 - Files: `ArimoNerdFont-Regular.ttf` is the font; `README.md` is the archive's, naming the original font's version and the icon sets patched in. The archive's other 7 fonts (other weights and styles, and the Nerd Font Propo variant) are not kept; this is the one file those repositories use.
-- Named by: randyos-org/rgui `build.zig.zon` and `build/fonts.zig`, and randyos-org/rstd `build.zig.zon` and `build/testfonts.zig` (the test fonts).
+- Named by: `randyos-org/rgui` `build.zig.zon` and `build/fonts.zig`, and `randyos-org/rstd` `build.zig.zon` and `build/testfonts.zig` (the test fonts).
 - pyrandyos had: none.
 
 ## SHA-256
