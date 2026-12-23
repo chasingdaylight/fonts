@@ -21,7 +21,7 @@ The fonts that Chasing Daylight's and RandyOS's projects use, kept once here ins
 
 ## Git
 
-- `main` and `dev`, as RIPTIDE: work goes on a branch from `dev` and reaches `dev` through a pull request; `main` only takes releases, through the standing `dev` to `main` pull request, which emanspeaks merges. Tags are his.
+- `main` and `dev`, as RIPTIDE: work goes on a branch from `dev` and reaches `dev` through a pull request; `main` only takes releases, through a `dev` to `main` pull request opened when there is something to release (none is kept standing; emanspeaks, 2026-12-22), which emanspeaks merges or which is merged on his word. Tags are his.
 - On GitHub, agents act as the GitHub App Chasing Daylight Agent, as RIPTIDE's `CLAUDE.md` says (`app-token.sh chasingdaylight`, `app-git.sh chasingdaylight`). Commits are the agent's own: one short line, the harness's AI attribution trailer, one font family per commit.
 - The owner is written `emanspeaks`; `@emanspeaks` only to ask for his input.
 
