@@ -1,6 +1,6 @@
 # Web Symbols
 
-<!-- cspell:ignore websymbols justbenicestudio justbenice Sympols Kiselev Игорь Киселев Лицензия Можно безвозмездно виде запрещена использовать любом продажа только шрифта -->
+<!-- cspell:ignore Игорь Киселев Лицензия Можно безвозмездно виде запрещена использовать любом продажа только шрифта -->
 
 - Upstream: http://www.justbenicestudio.com/studio/websymbols/ (Just Be Nice studio, Moscow; designed by Igor Kiselev), as the page was in 2011 and 2012; it is gone. The studio's later font Web Symbols Liga (2013) is another font and is not this.
 - Release: 1.000 (the font calls itself "Version 1.000"; `WebSymbols-Regular.otf` dated 2011-11-16), the one release.
