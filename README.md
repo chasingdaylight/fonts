@@ -4,6 +4,8 @@ Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instea
 
 Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
 
+Some fonts hold brand logos, which are their owners' trademarks: Font Awesome's brand fonts, Font Awesome 4's font, and glyphs the Nerd Fonts patch in. They are kept as upstream ships them, with upstream's trademark notices; using a logo is each project's own responsibility (emanspeaks, 2026-12-22).
+
 ## Fonts
 
 Each folder has a `PROVENANCE.md`: the upstream, the release, where the files were downloaded from and when, the license, and the SHA-256 of every file. "pyrandyos had" is what `pyrandyos/gui/icons/assets` of emanspeaks/pyrandyos carried, where it differs.
