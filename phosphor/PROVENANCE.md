@@ -1,11 +1,12 @@
 # Phosphor
 
 - Upstream: https://github.com/phosphor-icons/web (Phosphor Icons; the web font of https://phosphoricons.com)
-- Release: 2.1.2 (tag and release `v2.1.2`, 2025-03-31), the latest release.
+- Release: 2.1.2 (tag and release `v2.1.2`, commit 70854726d7bd82ae21f0dc81b5b5c35240a77066, 2025-03-31).
 - Downloaded from: https://raw.githubusercontent.com/phosphor-icons/web/v2.1.2/ followed by the path of each file (each checked against the git blob hash upstream gives it).
 - Fetched: 2026-12-22
 - License: MIT (`LICENSE`)
 - License files: `LICENSE`
+- Track: `tags phosphor-icons/web ^v[0-9]+\.[0-9]+\.[0-9]+$ v2.1.2`
 - Files: one font per weight, `src/regular/Phosphor.ttf`, `src/bold/Phosphor-Bold.ttf`, `src/duotone/Phosphor-Duotone.ttf`, `src/fill/Phosphor-Fill.ttf`, `src/light/Phosphor-Light.ttf` and `src/thin/Phosphor-Thin.ttf`; the `style.css` beside each gives its icons' names and code points.
 - pyrandyos had: version 1.3.0 through QtAwesome (`spyder-ide/qtawesome` at b79946412c7ba58c739082634c8d67f99773cc4b), one font with every weight (`phosphor-1.3.0.ttf`) and a map QtAwesome generated. Version 2 splits the weights into one font each, and its code points differ from 1.3.0's.
 

@@ -1,12 +1,15 @@
 # Font Awesome 5
 
 - Upstream: https://github.com/FortAwesome/Font-Awesome (Fonticons, Inc.)
-- Release: 5.15.4 (tag and release `5.15.4`, 2021-08-04), the last of version 5.
+- Release: 5.15.4 (tag and release `5.15.4`, commit 7d3d774145ac38663f6d1effc6def0334b68ab7e, 2021-08-04).
 - Downloaded from: https://raw.githubusercontent.com/FortAwesome/Font-Awesome/5.15.4/ followed by the path of each file (each checked against the git blob hash upstream gives it).
 - Fetched: 2026-12-22
 - License: Font Awesome Free License: SIL OFL 1.1 for the fonts, CC BY 4.0 for the icons as SVG and JS, MIT for the other files (`LICENSE.txt`)
 - License files: `LICENSE.txt`, `OFL.txt`
+- Added files: `OFL.txt`
+- Track: `tags FortAwesome/Font-Awesome ^5\.[0-9]+\.[0-9]+$ 5.15.4`
 - Files: `webfonts/fa-regular-400.ttf` and `webfonts/fa-solid-900.ttf` are Font Awesome 5 Free, `webfonts/fa-brands-400.ttf` Font Awesome 5 Brands; `css/fontawesome.css` gives every icon's name and code point, the brands' included. `OFL.txt` does not come from upstream: it is the text of the SIL OFL 1.1 from its steward (https://openfontlicense.org/documents/OFL.txt), added because the `LICENSE.txt` of upstream names the license without its text.
+- Notes: The last of version 5.
 - Trademarks: the brand icons are their owners' trademarks; the `LICENSE.txt` of upstream ends with its notice ("Brand Icons"), which asks that a brand's logo be used only to represent that brand.
 - pyrandyos had: the same release through QtAwesome (`spyder-ide/qtawesome` at b79946412c7ba58c739082634c8d67f99773cc4b), which changes the font files (`fontawesome5-regular-webfont-5.15.4.ttf` is 33,376 bytes, the upstream file 33,736; the solid one 202,408 bytes, the upstream file 202,744; the brands one is the same size) and generates its own maps. These are the files as upstream publishes them.
 
