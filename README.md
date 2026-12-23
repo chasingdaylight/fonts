@@ -34,6 +34,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [`Remix-Design/RemixIcon`](https://github.com/Remix-Design/RemixIcon) | `RemixIcon`: 2.5.0 through QtAwesome |
 | Typicons | [typicons](typicons/) | 2.1.2 | SIL OFL 1.1 (artwork CC BY-SA 4.0) | [`stephenhutchings/typicons.font`](https://github.com/stephenhutchings/typicons.font) | none |
 | Typicons 1 | [typicons-1](typicons-1/) | 1.0 (2012; from the Internet Archive, untracked) | CC BY-SA 3.0 | [typicons.com](http://typicons.com/) (Stephen Hutchings) | none |
+| Web Symbols | [web-symbols](web-symbols/) | 1.000 (2011; from the Internet Archive, untracked) | SIL OFL 1.1, reserved font name | [justbenicestudio.com](http://www.justbenicestudio.com/studio/websymbols/) (Just Be Nice studio) | none |
 | Zocial | [zocial](zocial/) | 1.4.0 | MIT; brand logos are trademarks | [`smcllns/css-social-buttons`](https://github.com/smcllns/css-social-buttons) | none |
 | Arimo | [arimo](arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 | [`googlefonts/Arimo`](https://github.com/googlefonts/Arimo) | none (RandyOS's site uses its WOFF2) |
 | IBM Plex Mono | [ibm-plex-mono](ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
@@ -69,6 +70,7 @@ Each icon set has the map of upstream from names to code points (or, for the SVG
 | [remix-icon](remix-icon/) | `fonts/remixicon.css` |
 | [typicons](typicons/) | `src/font/typicons.json`, `src/font/typicons.css` |
 | [typicons-1](typicons-1/) | `typicons_kit/css/typicons.css` (each name on an ASCII character) |
+| [web-symbols](web-symbols/) | none of upstream (each symbol is on an ASCII character, named on its page); `fontello/websymbols-uni.font`'s `config.yml` names them, `from` being the code point here |
 | [zocial](zocial/) | `css/zocial.css` |
 | the folders under `nerd-fonts/` | [`nerd-fonts/glyphnames/glyphnames.json`](nerd-fonts/glyphnames/glyphnames.json) |
 
@@ -81,10 +83,9 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 | Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
 | Entypo+ from others (the npm package `entypo` of `hypermodules/entypo`, `@icon/entypo`, Fontello's `fontello/entypo`) | Repackaged copies, not the author's files: [entypo-plus](entypo-plus/) and [entypo-2](entypo-2/) hold the archives the author's own site served, taken from the Internet Archive as the site's download links are dead. `danielbruce/entypo`, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0. |
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
-| Meteocons (Alessio Atzeni) | The `License.txt` in its own archive says "You must not resell any icons or distribute them in any other way", though Fontello lists it as SIL OFL. |
+| Meteocons (Alessio Atzeni) | One release (2012-05), whose download is unchanged since (the archive's copies of 2013 and today's are the same bytes). Its `License.txt` and the font's names table say "You must not resell any icons or distribute them in any other way", and the site and its launch post (captures from 2012-10 on) "Do not redistribute o sell". Fontello's "SIL" has no source found: its request for the set (`fontello/fontello#90`) quotes no word of the author. |
 | Modern Pictograms 2 and later (John Caserta) | Modern Pictograms Pro (2013, modernpictograms.com) is sold, and its license forbids redistributing the font; version 1, under the SIL OFL, is [modern-pictograms-1](modern-pictograms-1/). |
-| Linecons (Designmodo) | Its page (designmodo.com) could not be read to confirm the license; Fontello lists it as CC BY. |
-| Web Symbols (the studio Just Be Nice) | The site of upstream is gone (only copies of 2011 in the Internet Archive); Fontello lists it as SIL OFL. |
+| Linecons (Designmodo) | One release (2013-02), made for Smashing Magazine. The `readme.txt` in its download says "You may not redistribute or sell these icon set on any other website or source"; the pages of Designmodo and Smashing Magazine (2013 to 2023) allow use in any project and name no license. Fontello's "CC BY" has no source found. |
 | Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
 | The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
 | The other IBM Plex families | Sans Condensed, Sans Arabic, Sans Devanagari, Sans Hebrew, Sans Thai, Sans Thai Looped, Sans JP, Sans KR, Sans SC, Sans TC, Math, and the variable fonts: added from the same repository when a project asks. The CJK families are large (the release archive of Sans SC alone is 499 MB). |
