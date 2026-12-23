@@ -21,6 +21,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [phosphor-icons/web](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
 | Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [Remix-Design/RemixIcon](https://github.com/Remix-Design/RemixIcon) | RemixIcon: 2.5.0 through QtAwesome |
 | JetBrains Mono Nerd Font (Mono, Regular) | [nerd-fonts/JetBrainsMono](nerd-fonts/JetBrainsMono/) | Nerd Fonts 3.5.1 (JetBrains Mono 2.304) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Arimo Nerd Font (Regular) | [nerd-fonts/Arimo](nerd-fonts/Arimo/) | Nerd Fonts 3.5.1 (Arimo 1.33) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 
 ## Not included
 
