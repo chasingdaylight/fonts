@@ -1,7 +1,5 @@
 # Typicons 1
 
-<!-- cspell:ignore licenced Unported -->
-
 - Upstream: http://typicons.com/ (Stephen Hutchings), as the site was in 2012; the later versions are [typicons](../typicons/)
 - Release: 1.0 (the font calls itself version 1.000; files dated 2012-04-04 to 2012-04-10), the first release: 88 icons.
 - Downloaded from: http://typicons.com/src/typicons_kit.zip, the download link of the site in 2012, now gone; the file is the copy the Wayback Machine took from it on 2012-09-19, https://web.archive.org/web/20120919182924id_/http://typicons.com/src/typicons_kit.zip (834,457 bytes, SHA-256 74288e23fcc5df07c3e1bc2fed6eba6c040fa4d0f19741d5379aa7bf6a73f1ee, its SHA-1 the one the archive records for that capture). The site kept the same file as `typicons.1.0.zip` after Typicons 2 came out (capture of 2013-08-06, http://typicons.com/resources/typicons.1.0.zip, the same bytes), linked from its resources page: "Looking for the old version of Typicons? You can find it here."
