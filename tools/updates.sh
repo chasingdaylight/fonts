@@ -17,17 +17,29 @@ source tools/sha256.sh
 source tools/provenance.sh
 
 tmp=$(mktemp -d)
+# on Windows, a path native programs read even with brackets in it
+tmp=$(cd "$tmp" && { pwd -W 2>/dev/null || pwd; })
 trap 'rm -rf "$tmp"' EXIT
+
+# enc REF: a tag or branch as part of an API path (a tag like @ibm/plex-sans@2.0.0)
+enc() {
+  local s=${1//@/%40}
+  echo "${s//\//%2F}"
+}
 
 # latest KIND SOURCE SELECTOR: the newest tag (or commit) of the folder's line
 latest() {
   case $1 in
     tags) gh api --paginate "repos/$2/git/matching-refs/tags" --jq '.[].ref' |
       sed 's#^refs/tags/##' | { grep -E "$3" || true; } | sort -V | tail -1 ;;
-    npm) curl -sfL --retry 3 "https://registry.npmjs.org/$2" | grep -o '"dist-tags":{[^}]*}' |
+    npm) curl -gsfL --retry 3 "https://registry.npmjs.org/$2" | grep -o '"dist-tags":{[^}]*}' |
       grep -o "\"$3\":\"[^\"]*\"" | cut -d'"' -f4 ;;
     release) gh api "repos/$2/releases/latest" --jq .tag_name ;;
-    commit) gh api "repos/$2/commits/$3" --jq .sha ;;
+    # BRANCH, or BRANCH:PATH for the last commit that changed PATH
+    commit) case $3 in
+        *:*) gh api "repos/$2/commits?sha=$(enc "${3%%:*}")&path=${3#*:}&per_page=1" --jq '.[0].sha' ;;
+        *) gh api "repos/$2/commits/$(enc "$3")" --jq .sha ;;
+      esac ;;
   esac
 }
 
@@ -35,10 +47,10 @@ latest() {
 npm_pkg() {
   local d="$tmp/npm-$2" manifest url sum
   [ -d "$d" ] && return 0
-  manifest=$(curl -sfL --retry 3 "https://registry.npmjs.org/$1/$2") || return 1
+  manifest=$(curl -gsfL --retry 3 "https://registry.npmjs.org/$1/$2") || return 1
   url=$(grep -o '"tarball":"[^"]*"' <<<"$manifest" | head -1 | cut -d'"' -f4)
   sum=$(grep -o '"shasum":"[^"]*"' <<<"$manifest" | head -1 | cut -d'"' -f4)
-  curl -sfL --retry 3 "$url" -o "$tmp/pkg.tgz" || return 1
+  curl -gsfL --retry 3 "$url" -o "$tmp/pkg.tgz" || return 1
   [ "$(sha1sum "$tmp/pkg.tgz" | cut -c1-40)" = "$sum" ] || { echo "  $url: SHA-1 differs" >&2; return 1; }
   mkdir -p "$d" && tar -xzf "$tmp/pkg.tgz" -C "$d" && rm "$tmp/pkg.tgz"
   printf '%s\n%s\n' "$url" "$sum" >"$d.info"
@@ -48,10 +60,10 @@ npm_pkg() {
 release_asset() {
   local d="$tmp/rel-$2-$3" line url digest
   [ -d "$d" ] && return 0
-  line=$(gh api "repos/$1/releases/tags/$2" --jq ".assets[]|select(.name==\"$3\")|.browser_download_url+\" \"+(.digest//\"\")") || return 1
+  line=$(gh api "repos/$1/releases/tags/$(enc "$2")" --jq ".assets[]|select(.name==\"$3\")|.browser_download_url+\" \"+(.digest//\"\")") || return 1
   read -r url digest <<<"$line"
   [ -n "$url" ] || { echo "  $3: no such asset in $2" >&2; return 1; }
-  curl -sfL --retry 3 "$url" -o "$tmp/asset" || return 1
+  curl -gsfL --retry 3 "$url" -o "$tmp/asset" || return 1
   [ "sha256:$(sha256 "$tmp/asset")" = "$digest" ] || { echo "  $url: SHA-256 differs" >&2; return 1; }
   mkdir -p "$d" && tar -xf "$tmp/asset" -C "$d" && rm "$tmp/asset"
   printf '%s\n%s\n' "$url" "${digest#sha256:}" >"$d.info"
@@ -65,8 +77,8 @@ fetch() {
   case $kind in
     tags | commit)
       local u=${3// /%20} want
-      curl -sfL --retry 3 "https://raw.githubusercontent.com/$src/$2/$u" -o "$4" || return 1
-      want=$(gh api "repos/$src/contents/$u?ref=$2" --jq .sha) || return 1
+      curl -gsfL --retry 3 "https://raw.githubusercontent.com/$src/$2/$u" >"$4" || return 1
+      want=$(gh api "repos/$src/contents/$u?ref=$(enc "$2")" --jq .sha) || return 1
       [ "$want" = "$(git hash-object --no-filters "$4")" ] || { echo "  $3: git blob hash differs" >&2; return 1; } ;;
     npm) npm_pkg "$src" "$2" && cp "$tmp/npm-$2/package/$3" "$4" ;;
     release) release_asset "$src" "$2" "$sel" && cp "$tmp/rel-$2-$sel/$3" "$4" ;;
@@ -110,11 +122,11 @@ release_lines() {
   read -r kind src sel cur <<<"$(track "$1")"
   case $kind in
     tags | release)
-      info=$(gh api "repos/$src/commits/$2" --jq '.sha+" "+.commit.committer.date[0:10]')
+      info=$(gh api "repos/$src/commits/$(enc "$2")" --jq '.sha+" "+.commit.committer.date[0:10]')
       read -r sha date <<<"$info"
       how="tag"
-      gh api "repos/$src/releases/tags/$2" --silent 2>/dev/null && how="tag and release"
-      echo "- Release: ${2#v} ($how \`$2\`, commit $sha, $date)."
+      gh api "repos/$src/releases/tags/$(enc "$2")" --silent 2>/dev/null && how="tag and release"
+      echo "- Release: $(version_of "$kind" "$2") ($how \`$2\`, commit $sha, $date)."
       if [ "$kind" = tags ]; then
         echo "- Downloaded from: https://raw.githubusercontent.com/$src/$2/ followed by the path of each file (each checked against the git blob hash upstream gives it)."
       else
@@ -122,13 +134,17 @@ release_lines() {
         echo "- Downloaded from: $url (SHA-256 $digest, as GitHub gives it), the files at their paths in the archive."
       fi ;;
     npm)
-      date=$(curl -sfL --retry 3 "https://registry.npmjs.org/$src" | grep -o "\"$2\":\"[0-9][0-9T:.Z-]*\"" | head -1 | cut -d'"' -f4)
+      date=$(curl -gsfL --retry 3 "https://registry.npmjs.org/$src" | grep -o "\"$2\":\"[0-9][0-9T:.Z-]*\"" | head -1 | cut -d'"' -f4)
       { read -r url; read -r sum; } <"$tmp/npm-$2.info"
       echo "- Release: $2 (npm package \`$src\`, dist-tag \`$sel\`, published ${date:0:10})."
       echo "- Downloaded from: $url (SHA-1 $sum, as the registry gives it), the files at their paths in the package." ;;
     commit)
-      date=$(gh api "repos/$src/commits/$2" --jq '.commit.committer.date[0:10]')
-      echo "- Release: none tagged; commit $2 of \`$sel\` ($date)."
+      date=$(gh api "repos/$src/commits/$(enc "$2")" --jq '.commit.committer.date[0:10]')
+      if [ "${sel#*:}" = "$sel" ]; then
+        echo "- Release: none tagged; commit $2 of \`$sel\` ($date)."
+      else
+        echo "- Release: none tagged; commit $2 of \`${sel%%:*}\`, the last to change \`${sel#*:}\` ($date)."
+      fi
       echo "- Downloaded from: https://raw.githubusercontent.com/$src/$2/ followed by the path of each file (each checked against the git blob hash upstream gives it)." ;;
   esac
 }

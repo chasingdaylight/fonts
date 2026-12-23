@@ -33,6 +33,13 @@ upstream_files() {
   sums "$1" | cut -c67- | { grep -vxF -f <(list_field "$1" "Added files") || true; }
 }
 
+# version_of KIND TAG: the version a tag names (v4.7.0 and @ibm/plex-mono@2.5.0
+# name 4.7.0 and 2.5.0); a commit's first seven digits stand for its version
+version_of() {
+  local t=${2##*@}
+  if [ "$1" = commit ]; then echo "${2:0:7}"; else echo "${t#v}"; fi
+}
+
 # rewrite FOLDER NEW LINES [FETCHED]: after an update to NEW, its Release,
 # Downloaded from, Fetched (today, or FETCHED) and Track lines (LINES holds
 # the first two), its SHA-256 block, and its row in the readme
@@ -53,8 +60,9 @@ rewrite() {
     { print }' "$prov" >"$out"
   { printf '## SHA-256\n\n'; bash tools/sums.sh "$folder"; } >>"$out"
   mv "$out" "$prov"
-  local row_from=${cur#v} row_to=${new#v}
-  if [ "$kind" = commit ]; then row_from=${cur:0:7}; row_to=${new:0:7}; fi
+  local row_from row_to
+  row_from=$(version_of "$kind" "$cur")
+  row_to=$(version_of "$kind" "$new")
   LINK="]($folder/)" FROM="$row_from" TO="$row_to" awk '
     BEGIN { link = ENVIRON["LINK"]; from = ENVIRON["FROM"]; to = ENVIRON["TO"] }
     # only in the third cell of the row, its version

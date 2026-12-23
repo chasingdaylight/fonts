@@ -66,9 +66,7 @@ open_issue() {
 
 failed=0
 while read -r st name tag; do
-  ver=${tag#v}
-  # a commit has no version: its first seven digits stand for it
-  [ "$(track "$name" | cut -d' ' -f1)" = commit ] && ver=${tag:0:7}
+  ver=$(version_of "$(track "$name" | cut -d' ' -f1)" "${tag:-}")
   branch="${name//\//-}-updates-$ver"
   title="$name $ver: the license changed"
   case $st in
