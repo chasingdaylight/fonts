@@ -18,6 +18,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Codicons | [codicons](codicons/) | 0.0.46-24 | CC BY 4.0 (code MIT) | [`microsoft/vscode-codicons`](https://github.com/microsoft/vscode-codicons) | Codicons, the font of an older VS Code |
 | Elusive Icons | [elusive-icons](elusive-icons/) | 2.0.0 (untagged, 5ddd916) | SIL OFL 1.1 (code MIT) | [`dovy/elusive-icons`](https://github.com/dovy/elusive-icons) | `ElusiveIcons`, the same font |
 | Entypo 2 | [entypo-2](entypo-2/) | 2.0 (2012; from the Internet Archive, untracked) | icons CC BY-SA 3.0 (the site once said CC BY 3.0), font SIL OFL; social logos are trademarks | [entypo.com](http://www.entypo.com) (Daniel Bruce) | none (the RAD Debugger's icons come from it) |
+| Entypo+ (SVG) | [entypo-plus](entypo-plus/) | the archive of 2016 (from the Internet Archive, untracked) | CC BY-SA 4.0; social logos are trademarks | [entypo.webflow.io](https://entypo.webflow.io) (Daniel Bruce) | none |
 | Fluent System Icons | [fluent-system-icons](fluent-system-icons/) | 1.1.348 | MIT | [`microsoft/fluentui-system-icons`](https://github.com/microsoft/fluentui-system-icons) | `FluentUI`, `FluentUI_Filled`, `FluentUI_Light`, `FluentUI_Resize` at 1.1.305 |
 | Font Awesome 4 | [font-awesome-4](font-awesome-4/) | 4.7.0 | SIL OFL 1.1 (code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | none (the RAD Debugger's icons come from it) |
 | Font Awesome 5 | [font-awesome-5](font-awesome-5/) | 5.15.4 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | `Fa5`, `Fa5_Solid`, `Fa5_Brands`: 5.15.4 through QtAwesome, changed |
@@ -45,7 +46,7 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 | Font | Why |
 | --- | --- |
 | Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
-| Entypo (Daniel Bruce) | No release to take: the site (entypo.com) offers only Entypo+ as SVG files, and `danielbruce/entypo`, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0; its icons are under CC BY-SA 3.0 and its font under "SIL" with no version. |
+| Entypo+ from others (the npm package `entypo` of `hypermodules/entypo`, `@icon/entypo`, Fontello's `fontello/entypo`) | Repackaged copies, not the author's files: [entypo-plus](entypo-plus/) and [entypo-2](entypo-2/) hold the archives the author's own site served, taken from the Internet Archive as the site's download links are dead. `danielbruce/entypo`, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0. |
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
 | Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
 | The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
