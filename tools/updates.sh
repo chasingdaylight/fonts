@@ -6,7 +6,8 @@
 #   bash tools/updates.sh --apply NAME bring NAME to its newer release
 #   bash tools/updates.sh --refresh NAME check NAME against its release again
 # STATE is current, newer, license (newer, but a license file changed beyond
-# its years) or unreachable (reported and skipped). --apply changes nothing
+# its years), unreachable (reported and skipped) or untracked (a Track of kind
+# none: upstream publishes nothing that can be followed). --apply changes nothing
 # and exits 3 when the license changed, 1 when upstream cannot be read.
 # Needs gh (with GH_TOKEN), curl, git, tar, sha1sum and sha256sum (or shasum).
 set -euo pipefail
@@ -100,6 +101,10 @@ license_changed() {
 state() {
   local kind src sel cur new rc=0
   read -r kind src sel cur <<<"$(track "$1")"
+  if [ "$kind" = none ]; then
+    echo "untracked $1 $cur"
+    return
+  fi
   if ! new=$(latest "$kind" "$src" "$sel") || [ -z "$new" ]; then
     echo "unreachable $1"
     return
@@ -157,6 +162,7 @@ apply() {
   read -r st _ new <<<"$(state "$name")"
   case $st in
     current) echo "$name is current ($cur)"; return 0 ;;
+    untracked) echo "$name is not tracked: $(field "$name" Track)"; return 0 ;;
     unreachable) echo "$name: upstream cannot be read; nothing changed" >&2; exit 1 ;;
     license) echo "$name $new: a license file changed beyond its years; nothing changed" >&2; exit 3 ;;
   esac
@@ -176,6 +182,7 @@ apply() {
 refresh() {
   local name=$1 kind src sel cur p
   read -r kind src sel cur <<<"$(track "$name")"
+  [ "$kind" != none ] || { echo "$name is not tracked; nothing to fetch again" >&2; exit 1; }
   while IFS= read -r p; do
     fetch "$name" "$cur" "$p" "$tmp/new/$p" || { echo "$name $cur: $p cannot be fetched" >&2; exit 1; }
     [ "$(sha256 "$tmp/new/$p")" = "$(sha256 "$name/$p")" ] || { echo "$name $cur: $p differs from upstream" >&2; exit 1; }

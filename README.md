@@ -1,5 +1,7 @@
 # fonts
 
+<!-- cspell:ignore Brandico Fontelico Zocial stephenhutchings smcllns Meteocons Atzeni Caserta -->
+
 Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instead of copied into each project: each font as its upstream publishes it, unchanged, with its license and where it came from. Zig projects take it through `build.zig.zon`, pinned by hash; Python projects as a git submodule.
 
 Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
@@ -78,14 +80,14 @@ git submodule add https://github.com/chasingdaylight/fonts.git fonts
 
 A font not yet in the repository is added by a pull request into `dev`:
 
-1. Find the font's real upstream (the project's own repository or release page, not a mirror) and check its license: SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC and the Ubuntu Font Licence 1.0 are taken as they are; anything else goes to "Not included" for emanspeaks to decide.
+1. Find the font's real upstream (the project's own repository or release page, not a mirror; where its download is gone, the Internet Archive's copy of that very file) and check its license: SIL OFL 1.1, CC BY, CC BY-SA, CC0, MIT, Apache 2.0, ISC and the Ubuntu Font Licence 1.0 are taken as they are; anything else, or a license upstream does not state clearly, goes to "Not included" for emanspeaks to decide.
 2. Download the latest tagged release's files from the upstream into a scratch folder, and put them in the font's folder unchanged, at the paths upstream gives them: the `.ttf` or `.otf`, the code point map or CSS of upstream where it has one, and its license. Where upstream names a license without its text, add the license's text from its steward beside it.
 3. Write the folder's `PROVENANCE.md` as the others are, with its `Track` line (below); `bash tools/sums.sh FOLDER` prints its SHA-256 block.
 4. Add the folder's row in the table above, run `bash tools/check.sh`, and commit that family alone.
 
 ## Updates
 
-Each folder's `PROVENANCE.md` has a line `` - Track: `KIND SOURCE SELECTOR CURRENT` `` that says which releases of upstream it follows and which it holds: `tags` (the newest git tag of the GitHub repository SOURCE matching the regular expression SELECTOR, which keeps a folder to its major version), `npm` (the npm package's dist-tag), `release` (the latest GitHub release, from which the archive SELECTOR is taken) or `commit` (the tip of a branch, where upstream tags nothing).
+Each folder's `PROVENANCE.md` has a line `` - Track: `KIND SOURCE SELECTOR CURRENT` `` that says which releases of upstream it follows and which it holds: `tags` (the newest git tag of the GitHub repository SOURCE matching the regular expression SELECTOR, which keeps a folder to its major version), `npm` (the npm package's dist-tag), `release` (the latest GitHub release, from which the archive SELECTOR is taken), `commit` (the tip of a branch, or the last commit of a branch changing one path, `BRANCH:PATH`, where upstream tags nothing) or `none` (untracked, where upstream publishes nothing that can be followed, as for the two Entypo folders).
 
 - `bash tools/updates.sh` reports, for every folder, whether upstream has a newer release on that line, and whether that release changes a license file beyond its years (as Remix Icon's 4.9 does), or cannot be read.
 - `bash tools/updates.sh --apply NAME` brings the folder NAME to the newer release: the same files, at their paths, each checked against the hash upstream gives it, and its `PROVENANCE.md` and its row in the table above rewritten. Where a license file changed, it changes nothing and says so.
