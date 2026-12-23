@@ -17,6 +17,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Font Awesome 5 | [font-awesome-5](font-awesome-5/) | 5.15.4 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | Fa5, Fa5_Solid, Fa5_Brands: 5.15.4 through QtAwesome, changed |
 | Font Awesome 6 | [font-awesome-6](font-awesome-6/) | 6.7.2 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) | Fa6, Fa6_Solid, Fa6_Brands: 6.7.2 through QtAwesome, changed |
 | Material Design Icons 5 | [material-design-icons-5](material-design-icons-5/) | 5.9.55 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material5: 5.9.55 through QtAwesome, changed |
+| Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) | Material6: 6.9.96 through QtAwesome, changed |
 
 ## Not included
 
