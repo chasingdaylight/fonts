@@ -76,7 +76,7 @@ Each icon set has the map of upstream from names to code points (or, for the SVG
 
 ## Not included
 
-The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/issues/3).
+The conclusions on these, with those on the questions that are settled, are on the wiki page [Excluded fonts](https://github.com/chasingdaylight/fonts/wiki/Excluded-fonts).
 
 | Font | Why |
 | --- | --- |
