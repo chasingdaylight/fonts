@@ -16,7 +16,8 @@
     "*/**/README.md",
     "*/**/LICENSE*",
     "*/**/License",
-    "*/**/OFL*"
+    "*/**/OFL*",
+    "*/**/LICENCE*"
   ],
   "dictionaryDefinitions": [
     {

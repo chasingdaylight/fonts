@@ -24,6 +24,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Arimo Nerd Font (Regular) | [nerd-fonts/Arimo](nerd-fonts/Arimo/) | Nerd Fonts 3.5.1 (Arimo 1.33) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 | Atkinson Hyperlegible Mono Nerd Font, named Atkynson Mono (Mono, Regular) | [nerd-fonts/AtkinsonHyperlegibleMono](nerd-fonts/AtkinsonHyperlegibleMono/) | Nerd Fonts 3.5.1 (Atkinson Hyperlegible Mono 2.001) | SIL OFL 1.1, reserved font names | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 | Commit Mono Nerd Font (Mono, Regular) | [nerd-fonts/CommitMono](nerd-fonts/CommitMono/) | Nerd Fonts 3.5.1 (Commit Mono 1.143) | SIL OFL 1.1 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
+| Ubuntu Nerd Font (Regular) | [nerd-fonts/Ubuntu](nerd-fonts/Ubuntu/) | Nerd Fonts 3.5.1 (Ubuntu 0.83) | Ubuntu Font Licence 1.0 | [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
 
 ## Not included
 
@@ -31,7 +32,6 @@ The open decisions on these are [#3](https://github.com/chasingdaylight/fonts/is
 
 | Font | Why |
 | --- | --- |
-| Ubuntu Nerd Font (named by rgui and rstd) | The Ubuntu Font Licence 1.0, which is not among the licenses this repository takes as they are (SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC); emanspeaks decides. |
 | Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
 | Entypo (Daniel Bruce) | No release to take: the site (entypo.com) offers only Entypo+ as SVG files, and danielbruce/entypo, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0; its icons are under CC BY-SA 3.0 and its font under "SIL" with no version. |
 | The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
@@ -67,7 +67,7 @@ git submodule add https://github.com/chasingdaylight/fonts.git fonts
 
 ## Adding or updating a font
 
-1. Find the font's real upstream (the project's own repository or release page, not a mirror) and check its license: SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0 and ISC are taken as they are; anything else goes to "Not included" for emanspeaks to decide.
+1. Find the font's real upstream (the project's own repository or release page, not a mirror) and check its license: SIL OFL 1.1, CC BY 4.0, MIT, Apache 2.0, ISC and the Ubuntu Font Licence 1.0 are taken as they are; anything else goes to "Not included" for emanspeaks to decide.
 2. Download the latest tagged release's files from the upstream into a scratch folder, and put them in the font's folder unchanged, at the paths upstream gives them: the `.ttf` or `.otf`, upstream's codepoint map or CSS where it has one, and its license. Where upstream names a license without its text, add the license's text from its steward beside it.
 3. Write the folder's `PROVENANCE.md` as the others are; `bash tools/sums.sh FOLDER` prints its SHA-256 block.
 4. Add or change the folder's row in the table above, run `bash tools/check.sh`, and commit that family alone.

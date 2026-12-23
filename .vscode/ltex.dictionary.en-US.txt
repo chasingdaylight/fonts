@@ -1,0 +1,10 @@
+Arimo
+Atkynson
+dovy
+fluentui
+Fontello
+Licence
+ltex
+pyrandyos
+rgui
+rstd
