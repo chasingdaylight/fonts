@@ -1,7 +1,5 @@
 # Ubuntu Nerd Font
 
-<!-- cspell:ignore Maag -->
-
 - Upstream: https://github.com/ryanoasis/nerd-fonts (Nerd Fonts: Ubuntu patched with icon glyphs; the font itself from Canonical, designed by Dalton Maag, https://design.ubuntu.com/font, version 0.83)
 - Release: 3.5.1 (tag and release `v3.5.1`, commit b894ea7803af6aade63d60a4381e006098ec9c4d, 2026-08-21).
 - Downloaded from: https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Ubuntu.tar.xz (SHA-256 e84b2dbb9e6303e6ce45f0c80e6a083b31fda329fd0de0dd21fb8f851be141bd, as GitHub gives it), the files at their paths in the archive.
