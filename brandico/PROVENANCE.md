@@ -1,7 +1,5 @@
 # Brandico
 
-<!-- cspell:ignore brandico -->
-
 - Upstream: https://github.com/fontello/brandico.font (the Fontello project; drawn for it, so this repository is the original)
 - Release: none tagged; commit 97e82db1adcfc9550f90219eacd4ad823aa03a50 of `master`, the last to change `font` (2014-04-07).
 - Downloaded from: https://raw.githubusercontent.com/fontello/brandico.font/97e82db1adcfc9550f90219eacd4ad823aa03a50/ followed by the path of each file (each checked against the git blob hash upstream gives it).

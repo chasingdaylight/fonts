@@ -1,7 +1,5 @@
 # Iconic
 
-<!-- cspell:ignore Onori -->
-
 - Upstream: https://github.com/somerandomdude/Iconic (P.J. Onori; http://somerandomdude.com/work/iconic/; the free first Iconic, not the later commercial one of useiconic.com)
 - Release: none tagged; commit 3a1136003928f0dbc1284eb568d3a0b6a5ad6830 of `master`, the last to change `font` (2013-03-12).
 - Downloaded from: https://raw.githubusercontent.com/somerandomdude/Iconic/3a1136003928f0dbc1284eb568d3a0b6a5ad6830/ followed by the path of each file (each checked against the git blob hash upstream gives it).

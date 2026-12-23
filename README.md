@@ -1,7 +1,5 @@
 # fonts
 
-<!-- cspell:ignore Brandico Fontelico Zocial stephenhutchings smcllns Meteocons Atzeni Caserta -->
-
 Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instead of copied into each project: each font as its upstream publishes it, unchanged, with its license and where it came from. Zig projects take it through `build.zig.zon`, pinned by hash; Python projects as a git submodule.
 
 Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
