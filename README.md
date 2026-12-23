@@ -33,6 +33,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [`phosphor-icons/web`](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
 | Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [`Remix-Design/RemixIcon`](https://github.com/Remix-Design/RemixIcon) | `RemixIcon`: 2.5.0 through QtAwesome |
 | Typicons | [typicons](typicons/) | 2.1.2 | SIL OFL 1.1 (artwork CC BY-SA 4.0) | [`stephenhutchings/typicons.font`](https://github.com/stephenhutchings/typicons.font) | none |
+| Typicons 1 | [typicons-1](typicons-1/) | 1.0 (2012; from the Internet Archive, untracked) | CC BY-SA 3.0 | [typicons.com](http://typicons.com/) (Stephen Hutchings) | none |
 | Zocial | [zocial](zocial/) | 1.4.0 | MIT; brand logos are trademarks | [`smcllns/css-social-buttons`](https://github.com/smcllns/css-social-buttons) | none |
 | Arimo | [arimo](arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 | [`googlefonts/Arimo`](https://github.com/googlefonts/Arimo) | none (RandyOS's site uses its WOFF2) |
 | IBM Plex Mono | [ibm-plex-mono](ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
@@ -67,6 +68,7 @@ Each icon set has the map of upstream from names to code points (or, for the SVG
 | [phosphor](phosphor/) | `style.css` beside each weight's font in `src/` |
 | [remix-icon](remix-icon/) | `fonts/remixicon.css` |
 | [typicons](typicons/) | `src/font/typicons.json`, `src/font/typicons.css` |
+| [typicons-1](typicons-1/) | `typicons_kit/css/typicons.css` (each name on an ASCII character) |
 | [zocial](zocial/) | `css/zocial.css` |
 | the folders under `nerd-fonts/` | [`nerd-fonts/glyphnames/glyphnames.json`](nerd-fonts/glyphnames/glyphnames.json) |
 
