@@ -6,13 +6,11 @@ For more information see:
 * https://github.com/ryanoasis/nerd-fonts/
 * https://github.com/ryanoasis/nerd-fonts/releases/latest/
 
-# Commit Mono
+# Symbols Only
 
-**Commit Mono** is an anonymous and neutral programming typeface focused on creating a better reading experience.
-
-For more information have a look at the upstream website: https://github.com/eigilnikolajsen/commit-mono
-
-Version: 1.143
+This font contains (in the patched-fonts folder) all symbols and is intended to be used
+as fallback or together with fontconfig - so that you do not need to individually
+patch all the fonts. YMMV.
 
 ## Icon sets
 
@@ -55,8 +53,9 @@ Once you narrow down your font choice of family (`Droid Sans`, `Inconsolata`, et
 #### `Option 1: Download already patched font`
 
  * For a stable version download a font package from the [release page](https://github.com/ryanoasis/nerd-fonts/releases)
-   * [CommitMono.zip](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CommitMono.zip)
-   * [CommitMono.tar.xz](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CommitMono.tar.xz) (smaller)
+   * [NerdFontsSymbolsOnly.zip](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.zip)
+   * [NerdFontsSymbolsOnly.tar.xz](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.tar.xz) (smaller)
+ * Or download the development version from the folders here
 
 #### `Option 2: Patch your own font`
 

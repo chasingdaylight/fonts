@@ -10,7 +10,7 @@
 - License files: `OFL.txt`
 - Track: `commit googlefonts/Arimo main:fonts 4a6255f269916ae7ad3fc2706b0935e7621396b8`
 - Files: `fonts/ttf/` holds the four TrueType desktop fonts (Regular, Italic, Bold, Bold Italic; version 1.33), `fonts/webfonts/` the same as WOFF2 web fonts and the two variable fonts (`[wght]`) as WOFF2. The repository's OpenType (`otf`) and variable TrueType fonts and its sources are not kept.
-- Notes: Plain Arimo, unpatched; [nerd-fonts/Arimo](../nerd-fonts/Arimo/) is the Nerd Fonts form. Upstream tags no release and builds the fonts into `fonts/` of `main`, so the commit taken is the last one that changed `fonts/` ("Update font build", 2026-04-27); later commits that leave `fonts/` alone are not updates.
+- Notes: Plain Arimo, unpatched; Nerd Fonts glyphs come from [`nerd-fonts/symbols-only`](../../nerd-fonts/symbols-only/) as a fallback font. Upstream tags no release and builds the fonts into `fonts/` of `main`, so the commit taken is the last one that changed `fonts/` ("Update font build", 2026-04-27); later commits that leave `fonts/` alone are not updates.
 - pyrandyos had: none. Added on emanspeaks's word (2026-12-22; #3), for RandyOS's site among others.
 
 ## SHA-256
