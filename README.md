@@ -1,5 +1,7 @@
 # fonts
 
+<!-- cspell:ignore rncm ttfautohint -->
+
 Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instead of copied into each project: each font as its upstream publishes it, unchanged, with its license and where it came from. Zig projects take it through `build.zig.zon`, pinned by hash; Python projects as a git submodule.
 
 Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
@@ -76,6 +78,14 @@ Each icon set has the map of upstream from names to code points (or, for the SVG
 | [web-symbols](web-symbols/) | none of upstream (each symbol is on an ASCII character, named on its page); `fontello/websymbols-uni.font`'s `config.yml` names them, `from` being the code point here |
 | [zocial](zocial/) | `css/zocial.css` |
 | the folders under `nerd-fonts/` | [`nerd-fonts/glyphnames/glyphnames.json`](nerd-fonts/glyphnames/glyphnames.json) |
+
+## Derived fonts
+
+Fonts this repository builds from a font folder: each has a recipe in `derived/`, and its fonts are built by a workflow and published as the assets of a GitHub release, never committed (emanspeaks, 2026-12-29).
+
+| Font | Recipe | Built from | License | Releases |
+| --- | --- | --- | --- | --- |
+| RNerdCommitMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [`derived/rncm`](derived/rncm/) | [commit-mono](commit-mono/) 1.143 with the settings emanspeaks chose on its website, Nerd Fonts 3.5.1 (Mono, every glyph set), ttfautohint | SIL OFL 1.1; the Nerd Fonts glyphs under the licenses of their sets | `rncm-1.143-r1` and later, from `main` |
 
 ## Not included
 

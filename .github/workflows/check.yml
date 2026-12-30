@@ -41,7 +41,7 @@ jobs:
           version: ${{ env.ZIG_VERSION }}
 
       - name: Zig package
-        run: zig build && zig fmt --check build.zig build.zig.zon
+        run: zig build && zig fmt --check build.zig build.zig.zon tools
 
       - name: Markdown
         run: source .github/workflows/linters.sh && npx --yes "markdownlint-cli2@$MARKDOWNLINT_CLI2_VERSION" "**/*.md"

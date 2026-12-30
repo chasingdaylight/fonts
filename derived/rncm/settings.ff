@@ -1,4 +1,5 @@
-# Applies settings of the customizer on commitmono.com to one of its fonts, as
+# cspell:ignore ttfautohint calt
+# Applies the settings of commitmono.com to one of the fonts of Commit Mono, as
 # the website does (src/js/download_wizard.js), names it as one style of a
 # family, and writes it as TrueType, as its hinting notes do
 # (src/txt/ttfautohint.txt).
@@ -134,12 +135,12 @@ endif
 family = $3
 style = $4
 compact = StrJoin(StrSplit(style, " "), "")
-psweight = "Regular"
+ps_weight = "Regular"
 weight = 400
 stylemap = 0
 macstyle = 0
 if (Strstr(style, "Bold") >= 0)
-  psweight = "Bold"
+  ps_weight = "Bold"
   weight = 700
   stylemap = stylemap + 0x20
   macstyle = macstyle + 1
@@ -151,7 +152,7 @@ endif
 if (stylemap == 0)
   stylemap = 0x40
 endif
-SetFontNames(family + "-" + compact, family, family + " " + style, psweight)
+SetFontNames(family + "-" + compact, family, family + " " + style, ps_weight)
 SetTTFName(0x409, 1, family)
 SetTTFName(0x409, 2, style)
 SetTTFName(0x409, 3, GetTTFName(0x409, 5) + ";" + family + "-" + compact)

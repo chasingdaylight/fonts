@@ -1,5 +1,7 @@
 name: RNerdCommitMono
 
+# cspell:ignore rncm ttfautohint
+
 # Builds RNerdCommitMono (derived/rncm) from commit-mono/ and checks it, for
 # every push that changes the recipe, its sources or this workflow, and keeps
 # the fonts as an artifact. On main, a build whose release (derived/rncm/

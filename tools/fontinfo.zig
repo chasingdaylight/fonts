@@ -7,6 +7,8 @@
 //! "glyph GLYPH HASH"; the hash covers the points and contours, not the
 //! instructions, so a hinted glyph hashes as the unhinted one.
 
+// cspell:ignore Wyhash
+
 const std = @import("std");
 
 const Error = error{ Truncated, TableMissing, NoUnicodeCmap, GlyphNotFound, BadGlyphArgument, Usage };
@@ -66,9 +68,9 @@ pub fn main(init: std.process.Init) !void {
     const head = try font.table("head");
     const post = try font.table("post");
     try out.print("weight {d}\n", .{try font.int(u16, os2 + 4)});
-    try out.print("fsselection {d}\n", .{try font.int(u16, os2 + 62)});
-    try out.print("macstyle {d}\n", .{try font.int(u16, head + 44)});
-    try out.print("fixedpitch {d}\n", .{try font.int(u32, post + 12)});
+    try out.print("fs_selection {d}\n", .{try font.int(u16, os2 + 62)});
+    try out.print("mac_style {d}\n", .{try font.int(u16, head + 44)});
+    try out.print("fixed_pitch {d}\n", .{try font.int(u32, post + 12)});
     try out.print("glyphs {d}\n", .{try font.int(u16, (try font.table("maxp")) + 4)});
     try writeAdvances(font, out);
     try out.print("pua {d}\n", .{try countPrivateUse(font)});

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# cspell:ignore rncm fpgm calt
 # Checks the fonts build.sh made: TrueType with hinting, one style group of
 # four by its names and style bits, monospaced, with the icons of Nerd Fonts,
 # and the alternates of settings.json baked in, each glyph against the font
@@ -70,9 +71,9 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
   case $(value name17 "$report") in "$style" | -) ;; *) fail "$name: name 17 is $(value name17 "$report")" ;; esac
   case $(value name5 "$report") in "Version $version" | "Version $version;"*) ;; *) fail "$name: name 5 is $(value name5 "$report"), not of $version" ;; esac
   [ "$(value weight "$report")" = "$weight" ] || fail "$name: weight $(value weight "$report"), not $weight"
-  [ $(($(value fsselection "$report") & 97)) = "$fs" ] || fail "$name: fsSelection $(value fsselection "$report")"
-  [ $(($(value macstyle "$report") & 3)) = "$mac" ] || fail "$name: macStyle $(value macstyle "$report")"
-  [ "$(value fixedpitch "$report")" != 0 ] || fail "$name: isFixedPitch is 0"
+  [ $(($(value fs_selection "$report") & 97)) = "$fs" ] || fail "$name: fsSelection $(value fs_selection "$report")"
+  [ $(($(value mac_style "$report") & 3)) = "$mac" ] || fail "$name: macStyle $(value mac_style "$report")"
+  [ "$(value fixed_pitch "$report")" != 0 ] || fail "$name: isFixedPitch is 0"
   [ "$(value advances "$report")" = 600 ] || fail "$name: advance widths $(value advances "$report"), not all 600"
   [ "$(value pua "$report")" -ge 5000 ] || fail "$name: only $(value pua "$report") private use code points"
   if [ -n "$features" ]; then
@@ -91,7 +92,7 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
     [ -z "${taken[$c]:-}" ] || continue
     [ "$(hash "$c" "$report")" = "$(hash "$c" "$control")" ] || fail "$name: $cv is off, but $c changed"
   done
-  echo "$name: $(value glyphs "$report") glyphs, $(value pua "$report") private use code points, weight $weight, fsSelection $(value fsselection "$report"), macStyle $(value macstyle "$report")"
+  echo "$name: $(value glyphs "$report") glyphs, $(value pua "$report") private use code points, weight $weight, fsSelection $(value fs_selection "$report"), macStyle $(value mac_style "$report")"
 done
 
 if [ "$errors" -gt 0 ]; then
