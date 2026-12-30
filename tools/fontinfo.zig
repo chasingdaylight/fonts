@@ -10,8 +10,6 @@
 //! to; INSTRUCTIONS counts the bytes of its hinting. "all" prints
 //! "id ID HASH" for every glyph instead.
 
-// cspell:ignore Wyhash
-
 const std = @import("std");
 
 const Error = error{ Truncated, TableMissing, NoUnicodeCmap, GlyphNotFound, BadGlyphArgument, Usage };

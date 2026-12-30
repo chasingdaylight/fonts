@@ -1,7 +1,5 @@
 # Commit Mono
 
-<!-- cspell:ignore Nikolajsen fontlab rhcnm -->
-
 - Upstream: https://github.com/eigilnikolajsen/commit-mono (Eigil Nikolajsen; the website commitmono.com is built from the same repository)
 - Release: 1.143 (release `v1.143`, 2023-12-28); the files of commit ecd81cdbd7f7eb2acaaa2f2f7e1a585676f9beff of `main` ("new font version", 2023-12-28), the last to change `src/fonts/fontlab`. Its `src/fonts/CommitMono-1.143.zip` is byte for byte the release asset `CommitMono-1.143.zip` (SHA-256 f7d1f26a7c7554800a996f76f5d706bf0648b936ca2a66b5bc4d46e3a2c49ed0). The tag `v1.143` itself points at an older commit (4149531, 2023-11-18), which holds the fonts of version 1.142.
 - Downloaded from: https://raw.githubusercontent.com/eigilnikolajsen/commit-mono/ecd81cdbd7f7eb2acaaa2f2f7e1a585676f9beff/ followed by the path of each file (each checked against the git blob hash upstream gives it).

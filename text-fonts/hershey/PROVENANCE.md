@@ -1,6 +1,6 @@
 # Hershey Fonts
 
-<!-- cspell:ignore jhf timesr futural rowmans libhersheyfont NTIS Hurt Kamal Mostafa kamalmostafa cyrilc futuram gothgbt gothgrt gothicita gothitt greekc mathupp rowmand rowmant scriptc timesg timesi timesrb -->
+<!-- cspell:ignore timesr futural rowmans Hurt cyrilc futuram gothgbt gothgrt gothicita gothitt greekc mathupp rowmand rowmant scriptc timesg timesi timesrb -->
 
 - Upstream: https://github.com/kamalmostafa/hershey-fonts (Kamal Mostafa; the glyphs by Dr. A. V. Hershey, the `.jhf` format by James Hurt; http://www.whence.com/hershey-fonts/)
 - Release: none tagged; commit 3cb4789ea085c9ef92f2fc20bc2740e1f371d1a2 of `master`, the last to change `hershey-fonts` (2018-01-01).

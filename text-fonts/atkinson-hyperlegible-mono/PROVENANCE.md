@@ -1,7 +1,5 @@
 # Atkinson Hyperlegible Mono
 
-<!-- cspell:ignore googlefonts Eiswerth rhcnm -->
-
 - Upstream: https://github.com/googlefonts/atkinson-hyperlegible-next-mono (the Braille Institute, with Applied Design Works and Letters from Sweden; the source that Google Fonts publishes the family from, `ofl/atkinsonhyperlegiblemono` of `google/fonts`)
 - Release: 2.001; the files of commit 154d50362016cc3e873eb21d242cd0772384c8f9 of `main` ("last fixes", 2024-11-20), the last commit of the repository and the one Google Fonts took its fonts from. Upstream has no tags or releases.
 - Downloaded from: https://raw.githubusercontent.com/googlefonts/atkinson-hyperlegible-next-mono/154d50362016cc3e873eb21d242cd0772384c8f9/ followed by the path of each file (each checked against the git blob hash upstream gives it).
