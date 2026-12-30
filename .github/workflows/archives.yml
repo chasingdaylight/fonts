@@ -212,15 +212,15 @@ jobs:
           version=$(sed -n 's/^ *\.version = "\(.*\)",$/\1/p' build.zig.zon)
           tag="v$version"
           cd "$RUNNER_TEMP/archives"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release download "$tag" -p SHA256SUMS -O released.sums
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p SHA256SUMS -O released.sums
             if ! cmp -s released.sums SHA256SUMS; then
               echo "::warning::the archives differ from those of $tag; raise the version in build.zig.zon for a new release"
             fi
             echo "$tag is released already"
             exit 0
           fi
-          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+          if git -C "$GITHUB_WORKSPACE" ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
             echo "::error::the tag $tag exists without its release; nothing published"
             exit 1
           fi
