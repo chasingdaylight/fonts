@@ -1,0 +1,152 @@
+# Replaces glyphs of one font of Commit Mono with those of Atkinson Hyperlegible
+# Mono, fitted to the cell, zones, slant, and stems of Commit, rebuilds the
+# copies of each that smart kerning moves, and saves the font as FontForge's
+# own format, with TrueType outlines, for settings.ff.
+# Usage: fontforge -lang=ff -script borrow.ff COMMIT.otf ATKINSON.otf OUT.sfd ENTRIES NOTICE
+# ENTRIES: "TARGET:SOURCE:ZONE:DEPTH:ALIGN:VARIANTS" joined by ";", as
+# borrowed.txt gives them; "-" saves the font of Commit unchanged. NOTICE:
+# name ID 0, the copyright notices of both.
+# The outlines become TrueType here, as Generate would make them, so that the
+# moved copies are made from the TrueType outline and are moved exactly.
+if ($argc != 6)
+  Error("usage: borrow.ff COMMIT.otf ATKINSON.otf OUT.sfd ENTRIES NOTICE")
+endif
+if ($4 == "-")
+  Open($1)
+  SetFontOrder(2)
+  Save($3)
+  Quit(0)
+endif
+
+# Of each font: the slope of its slant (forward only, since the expressions of
+# NonLinearTransform take no negative numbers), the top of x and of 7, and
+# the stem of l, as the width of its run at y 300. Each element of an array
+# goes through a variable (FontForge crashes on chained indexing).
+Open($2)
+atk_slope = 0.0
+if ($italicangle > 0)
+  Error("a backward slant is not supported")
+elseif ($italicangle < 0)
+  atk_slope = Tan(-$italicangle * 3.14159265358979 / 180)
+endif
+Select("x"); box = GlyphInfo("BBox"); atk_x = box[3]
+Select("seven"); box = GlyphInfo("BBox"); atk_figure = box[3]
+Select("l"); runs = GlyphInfo("XProfile", 300); a = runs[0]; b = runs[1]; atk_stem = b - a
+atk_width = GlyphInfo("Width")
+
+Open($1)
+slope = 0.0
+if ($italicangle > 0)
+  Error("a backward slant is not supported")
+elseif ($italicangle < 0)
+  slope = Tan(-$italicangle * 3.14159265358979 / 180)
+endif
+Select("x"); box = GlyphInfo("BBox"); commit_x = box[3]
+Select("seven"); box = GlyphInfo("BBox"); commit_figure = box[3]
+Select("l"); runs = GlyphInfo("XProfile", 300); a = runs[0]; b = runs[1]; commit_stem = b - a
+width = GlyphInfo("Width")
+# the cell of Atkinson to that of Commit; then the stem of l to that of Commit
+sx = (0.0 + width) / atk_width
+weight = commit_stem - sx * atk_stem
+Print("atkinson: slope " + ToString(atk_slope) + ", x " + ToString(atk_x) + ", 7 " + ToString(atk_figure) + ", l stem " + ToString(atk_stem))
+Print("commit: slope " + ToString(slope) + ", x " + ToString(commit_x) + ", 7 " + ToString(commit_figure) + ", l stem " + ToString(commit_stem))
+Print("horizontal scale " + ToString(sx) + ", stem change " + ToString(weight))
+
+entries = StrSplit($4, ";")
+todo = ""
+e = 0
+while (e < SizeOf(entries))
+  f = StrSplit(entries[e], ":")
+  target = f[0]; source = f[1]; zone = f[2]; depth = f[3]; align = f[4]; variants = f[5]
+  if (zone == "x")
+    top = commit_x
+    up = (0.0 + commit_x) / atk_x
+  elseif (zone == "figure")
+    top = commit_figure
+    up = (0.0 + commit_figure) / atk_figure
+  else
+    Error("unknown zone " + zone)
+  endif
+  mid = Int(top / 2)
+  Select(target); box = GlyphInfo("BBox"); was = GlyphInfo("XProfile", mid)
+  tx0 = box[0]; ty0 = box[1]; tx1 = box[2]; ty1 = box[3]
+  # each variant is the target moved: its move, taken before the target changes
+  moves = ""
+  if (variants != "-")
+    vs = StrSplit(variants, ",")
+    v = 0
+    while (v < SizeOf(vs))
+      Select(vs[v]); vb = GlyphInfo("BBox")
+      vx0 = vb[0]; vy0 = vb[1]; vx1 = vb[2]; vy1 = vb[3]
+      dw = (vx1 - vx0) - (tx1 - tx0); dh = (vy1 - vy0) - (ty1 - ty0)
+      if (dw > 0.5 || dw < -0.5 || dh > 0.5 || dh < -0.5)
+        Error(vs[v] + " is not " + target + " moved")
+      endif
+      moves = moves + vs[v] + " " + ToString(Round(vx0 - tx0)) + " " + ToString(Round(vy0 - ty0)) + ";"
+      v++
+    endloop
+  endif
+
+  Open($2); Select(source); box = GlyphInfo("BBox"); sy0 = box[1]; Copy()
+  Open($1); Select(target); Clear(); Paste()
+  down = up
+  if (depth == "glyph")
+    down = (0.0 + ty0) / sy0
+  elseif (depth != "-")
+    Error("unknown depth " + depth)
+  endif
+  # set upright, scaled to the cell and the zones (below the baseline by DEPTH),
+  # and slanted as Commit
+  ys = "(y<0?" + ToString(down) + "*y:" + ToString(up) + "*y)"
+  NonLinearTransform(ToString(sx) + "*(x-" + ToString(atk_slope) + "*y)+" + ToString(slope) + "*" + ys, ys)
+  # the vertical stems only: in a glyph stretched tall, the weight change
+  # barely touches the horizontal strokes
+  Scale(100, 2000, 0, 0)
+  ChangeWeight(weight)
+  Scale(100, 5, 0, 0)
+  RoundToInt()
+  box = GlyphInfo("BBox"); nx0 = box[0]; nx1 = box[2]
+  if (align == "left")
+    dx = Round(tx0 - nx0)
+  elseif (align == "center")
+    dx = Round(((tx0 + tx1) - (nx0 + nx1)) / 2.0)
+  else
+    Error("unknown align " + align)
+  endif
+  Move(dx, 0)
+  SetWidth(width)
+  box = GlyphInfo("BBox"); now = GlyphInfo("XProfile", mid)
+  Print(target + ": up " + ToString(up) + ", down " + ToString(down) + ", moved " + ToString(dx) + "; box " + ToString(box) + ", was [" + ToString(tx0) + "," + ToString(ty0) + "," + ToString(tx1) + "," + ToString(ty1) + "]; at y " + ToString(mid) + " " + ToString(now) + ", was " + ToString(was))
+
+  todo = todo + target + "|;" + moves + "#"
+  e++
+endloop
+
+# the moved copies, from the TrueType outline of each target
+SetFontOrder(2)
+jobs = StrSplit(todo, "#")
+j = 0
+while (j < SizeOf(jobs))
+  if (jobs[j] != "")
+    job = StrSplit(jobs[j], "|")
+    target = job[0]
+    Select(target)
+    RoundToInt()
+    ms = StrSplit(job[1], ";")
+    m = 0
+    while (m < SizeOf(ms))
+      if (ms[m] != "")
+        mv = StrSplit(ms[m], " ")
+        Select(target); Copy(); Select(mv[0]); Paste()
+        Move(Strtol(mv[1]), Strtol(mv[2]))
+        SetWidth(width)
+      endif
+      m++
+    endloop
+  endif
+  j++
+endloop
+
+# both copyright notices, as OFL 1.1 asks of a modified version
+SetTTFName(0x409, 0, $5)
+Save($3)

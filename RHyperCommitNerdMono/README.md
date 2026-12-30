@@ -1,0 +1,71 @@
+# RHyperCommitNerdMono
+
+<!-- cspell:ignore fontlab rhcnm ttfautohint fpgm calt immi aefgy numr dnom -->
+
+RHyperCommitNerdMono (rhcnm) is Commit Mono with the settings emanspeaks chose on [commitmono.com](https://commitmono.com) baked in, the glyphs `q`, `2`, `8`, and `9` of Atkinson Hyperlegible Mono fitted in, and the Nerd Fonts glyphs patched in, as TrueType with TrueType hinting (emanspeaks, 2026-12-29). It is a derived font: the fonts are built by the [RHyperCommitNerdMono workflow](../.github/workflows/rhcnm.yml) from the files of [`commit-mono/`](../commit-mono/) and [`atkinson-hyperlegible-mono/`](../atkinson-hyperlegible-mono/), never committed, and published as the assets of a GitHub release of this repository. It is a hybrid, and its name says so: "Hyper" is a word of its own here, not the name Atkinson Hyperlegible, and neither "Atkinson" nor "Hyperlegible" is in it.
+
+Its four fonts make one style group, as the website of Commit Mono builds them: `RHyperCommitNerdMono-Regular.ttf` (weight 400), `RHyperCommitNerdMono-Italic.ttf` (400 italic), `RHyperCommitNerdMono-Bold.ttf` (700), and `RHyperCommitNerdMono-BoldItalic.ttf` (700 italic). The family is `RHyperCommitNerdMono` in every name an application reads (name IDs 1 and 16), with Regular, Italic, Bold, and Bold Italic as the style (IDs 2 and 17), and the weight class, `fsSelection`, and `macStyle` to match.
+
+## The settings
+
+[`settings.json`](settings.json) holds the settings verbatim, as the website gives them (the `custom-settings.json` of its download). They mean:
+
+| Setting | On | What it changes |
+| --- | --- | --- |
+| `weight` 400, `italic` false | | The Regular is weight 400; the Bold is 700, as on the website. |
+| `cv02` Alt. g | yes | The single-storey `g` in place of the double-storey one (and `ğ`, `ĝ`, `ġ`, `ģ`). |
+| `cv04` Alt. i | yes | The sans serif `i` in place of the one with a serif (and `í`, `ï`, `ì`, `î`, `ĩ`, `ī`, `ĭ`, `į`). |
+| `cv09` Lifted asterisk | yes | The small, raised asterisk in place of the code asterisk, which sits at the middle of the line for `2*2`. |
+| `cv11` Alt. 1 | yes | The `1` with a rounded top, the default before 1.143, in place of the straight top. |
+| `ss03` Smart case | yes | Symbols next to uppercase letters move up to their height (`H:o`). |
+| `ss04` Symbol spacing | yes | Two or three of the symbols `!?.:;/\|<>` in a row are squeezed closer together; four or more are left alone. |
+| `ss05` Smart kerning | yes | Letters move within their cells into better spacing positions (`immi`), the advance staying monospaced. |
+| `cv01`, `cv03`, `cv05` to `cv08`, `cv10` | no | Single-storey `a`, square dots, traditional `@`, open `6` and `9`, dotted zero, italic `aefgy`, and `l` with a serif bottom stay off. |
+| `ss01`, `ss02` | no | No ligatures (`<=`, `!=`, `===`) and no connected arrows. |
+| `letterSpacing` 0, `lineHeight` 1 | | No change to the advance width (600) or the line height. |
+
+The settings are applied as the website applies them in the browser (`src/js/download_wizard.js` of upstream), here with FontForge in [`settings.ff`](settings.ff):
+
+- An alternate (`cv`) is baked in by swapping the outlines of each glyph and its substitute in the lookups of that alternate, so that a character keeps its glyph, its contextual features, and its smart kerning forms, with the other shape.
+- A feature (`ss`) is turned on by giving its lookups to `calt` as well, which applications turn on by default; the `ss` features stay too.
+
+[`build.sh`](build.sh) refuses settings it does not support (another weight, italic as the base, a letter spacing, or a line height).
+
+## The borrowed glyphs
+
+[`borrowed.txt`](borrowed.txt) lists the glyphs taken from Atkinson Hyperlegible Mono, so that the list can change: `q`, `two`, `eight`, and `nine`, the shapes that set `q` apart from `9` and `g`, `8` from `B`, and `2` from `Z`. Each comes from the font of Atkinson for the same style: the Regular and Italic (weight 400) for Regular and Italic, and the SemiBold and SemiBold Italic (600) for Bold and Bold Italic, whose stems, once fitted, are those of the 700 of Commit (125 units at 600 against 141 at 700, which would have to be thinned by about 14 units). [`borrow.ff`](borrow.ff) fits each into the font of Commit before the settings, the Nerd Fonts patch, and the hinting:
+
+1. The glyph is set upright (Atkinson slants 12 degrees, Commit 9.5), scaled across by the ratio of the cells (600 over 632, 0.949), scaled up to the zones of Commit, and slanted again as Commit, all in one transform. For `q` the zone is the x-height (540 over 496, 1.089) and below the baseline the descender (200 over 174, 1.149), so that its bowl and its tail end where those of Commit do; for the figures it is the height of `7` (700 over 668, 1.048).
+2. The vertical stems get the stem of `l` of Commit: the difference of the stems of `l` once scaled (2.4 units for the Regular, 2.9 for the Italic, 1.3 for the Bold, 2.1 for the Bold Italic), added with the weight change of FontForge in a glyph stretched 20 times in height, so that the horizontal strokes, which the vertical scale already brings to those of Commit, stay as they are.
+3. The glyph is placed in the 600 unit cell: `q` keeps the left side bearing of Commit, so that its bowl sits where that of Commit does and its tail reaches the right edge of the cell (3 units past it in the Regular), as in Atkinson; the figures keep the middle of the glyph of Commit.
+4. The outlines become TrueType, as the conversion of `Generate` makes them, and smart kerning gets its moved copies of `q` (`q.leftL` to `q.rightS`) made again from the new `q`, each moved as in Commit (44, 30, and 18 units to either side).
+
+What the features of Commit do with these glyphs, read from its GSUB (it has no GPOS feature):
+
+- Smart kerning (`ss05`) is one chained context lookup that substitutes `q` with the six copies of it moved; the copies of the new `q` are made with the same moves, so it works on the new `q` as on the old one. The figures have no copies in it. The context classes name glyphs by name, and the names stay.
+- Smart case (`ss03`) and symbol spacing (`ss04`) change only symbols; none of the four glyphs is in them.
+- The open `9` of `cv06` (`nine.cv06`) is a drawing of Commit of its own, not a transform of `nine`, and stays as Commit draws it; `cv06` is off.
+- The figures of Commit also have numerator, denominator, and old style forms (`two.numr`, `eight.dnom`, `nine.onum`, and so on), which no lookup and no character reaches (the fonts of upstream have no `frac`, `numr`, `dnom`, or `onum` feature), and the superscript `²` and the fractions `½`, `⅜`, `⅝`, and `⅞` are drawings of their own, not built from the figures; all of these stay as Commit draws them.
+
+## How it is built
+
+[`build.sh`](build.sh) does, for each of the four styles:
+
+1. [`borrow.ff`](borrow.ff) opens the FontLab export of Commit (CFF) and the font of Atkinson, fits the borrowed glyphs in, sets name ID 0 to the copyright notices of both, and converts the outlines to TrueType.
+2. [`settings.ff`](settings.ff) applies the settings, names the font as its style of the group, and writes TrueType, as the hinting notes of upstream convert their fonts (`src/txt/ttfautohint.txt`).
+3. The Nerd Fonts patcher adds every glyph set as single-width glyphs (Nerd Font Mono: `--mono --complete`), with its renaming off (`--makegroups -1`), since the font is named already.
+4. ttfautohint hints it with the options of Commit: `-R` with the Regular as the reference font of every style, and `-a sss` (strong stem darkening for grayscale, GDI ClearType, and DirectWrite ClearType). The fonts get `fpgm`, `prep`, `cvt`, and `gasp` tables and instructions in every glyph, the borrowed ones included.
+
+Converted the same way with the default settings and nothing borrowed, the fonts give the same outlines, glyph names, and character map as the hinted TrueType fonts in the release of Commit, which shows that the settings step does what the website does. [`check.sh`](check.sh) checks the built fonts (with [`tools/fontinfo.zig`](../tools/fontinfo.zig)): the hinting tables, both copyright notices, the names and style bits of each style, one advance width, the private use code points of the icons, and `calt`; for each alternate, that the character has the outline of the alternate glyph of upstream; that the borrowed glyphs and their copies are the only glyphs that differ from the same font built without them, keep their outlines through the patch, are hinted, and that each copy is its glyph moved, as in Commit. The log of the build gives the numbers of the fitting of each glyph.
+
+The tools: FontForge and ttfautohint (1.8.4) from Ubuntu 24.04, Nerd Fonts 3.5.1 through its Docker image `nerdfonts/patcher` 4.27.2 (the version of its patcher script), pinned by digest in [`build.sh`](build.sh), and Zig 0.17.1 for `tools/fontinfo.zig`. Their versions are printed in the log of each build.
+
+## Releases
+
+A release is named `rhcnm-UPSTREAM-rREVISION`, as [`release.txt`](release.txt) gives it: `rhcnm-1.143-r1` is the first build from Commit Mono 1.143. Any change to the settings, the borrowed glyphs, the recipe, or its tools raises the revision; a new version of Commit Mono starts again at `r1`. The workflow builds and checks the fonts for every push that changes them and keeps them as the artifact `rhcnm`; on `main`, it publishes a release whose tag does not exist yet: the tag, the four fonts, `SHA256SUMS`, and a zip of everything, licenses included.
+
+## Licenses
+
+- The fonts are a Modified Version, in the words of the SIL Open Font License 1.1, of Commit Mono and of Atkinson Hyperlegible Mono, and are under that license. Name ID 0 carries the copyright notices of both. The release carries both license files: `OFL.txt`, of Commit Mono (from [`commit-mono/src/txt/license.txt`](../commit-mono/src/txt/license.txt)), which reserves no font name, and `OFL-AtkinsonHyperlegibleMono.txt`, of Atkinson Hyperlegible Mono (from [`atkinson-hyperlegible-mono/OFL.txt`](../atkinson-hyperlegible-mono/OFL.txt)), which reserves none either. The name RHyperCommitNerdMono uses neither "Atkinson" nor "Hyperlegible", the names the first Atkinson Hyperlegible reserved.
+- Where the glyphs come from: `q`, `2`, `8`, `9`, and the six moved copies of `q` from Atkinson Hyperlegible Mono 2.001 (Copyright 2020-2024 The Atkinson Hyperlegible Mono Project Authors), fitted as above; the glyphs of Nerd Fonts from its glyph sets; every other glyph from Commit Mono 1.143 (Copyright 2023 Commit Mono authors).
+- The glyphs Nerd Fonts adds keep the licenses of their sets (MIT, CC BY 4.0, Apache 2.0, SIL OFL 1.1, and the Unlicense; Nerd Fonts lists them in its `license-audit.md`). The release carries, in `nerd-fonts/`, the license of Nerd Fonts and that list, from its tag `v3.5.1`, and the license file of each glyph set, as the patcher image holds them.

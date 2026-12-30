@@ -1,6 +1,6 @@
 # Notes for coding agents
 
-<!-- cspell:ignore rncm ttfautohint -->
+<!-- cspell:ignore rhcnm ttfautohint -->
 
 What a coding agent working on this repository needs to know besides the [readme](README.md). Its setup follows RIPTIDE (`chasingdaylight/riptide`): when something here is missing, do it as RIPTIDE's `CLAUDE.md` says.
 
@@ -23,8 +23,8 @@ The fonts that Chasing Daylight's and RandyOS's projects use, kept once here ins
 
 ## Derived fonts
 
-- A derived font is one this repository builds from a font folder, on emanspeaks's request (RNerdCommitMono, from `commit-mono/`; emanspeaks, 2026-12-29). The font folder it starts from holds the files of upstream unchanged, under the rules above; the recipe lives in `derived/NAME/`: the settings, the build and check scripts, a readme saying what the font is, and its licenses.
-- Its fonts are built by a workflow, never by hand and never committed: the workflow builds and checks them for every push that changes the recipe and keeps them as an artifact, and on `main` publishes them as the assets of a GitHub release, whose tag the workflow makes (`rncm-1.143-r1`: the version of upstream and the revision of the recipe, from `derived/NAME/release.txt`). A change to a derived font raises its revision.
+- A derived font is one this repository builds from a font folder, on emanspeaks's request (RHyperCommitNerdMono, from `commit-mono/` with four glyphs of `atkinson-hyperlegible-mono/`; emanspeaks, 2026-12-29). The font folder it starts from holds the files of upstream unchanged, under the rules above; the recipe lives in a folder at the top of the repository named with the full name of the font (`RHyperCommitNerdMono/`; emanspeaks, 2026-12-29): the settings, the build and check scripts, a readme saying what the font is, and its licenses. A recipe folder has no `PROVENANCE.md`, since it holds our own files; it is named in the lists of our own folders in `tools/check.sh`, `.editorconfig`, `.gitattributes`, `.markdownlint-cli2.jsonc`, and `.github/workflows/spelling.sh`. Font folders are named in lower case and recipe folders begin with a capital letter, which is how `.cspell.jsonc` checks the readme of a recipe and leaves those of upstream alone.
+- Its fonts are built by a workflow, never by hand and never committed: the workflow builds and checks them for every push that changes the recipe and keeps them as an artifact, and on `main` publishes them as the assets of a GitHub release, whose tag the workflow makes (`rhcnm-1.143-r1`: the version of upstream and the revision of the recipe, from `release.txt` in its recipe folder; workflow, artifact, and tag take the short form of the name). A change to a derived font raises its revision.
 - Its name is its own, never a reserved font name of upstream (`PROVENANCE.md` says whether upstream reserves one). Its tools are called by its bash scripts: FontForge in its native scripting language (`fontforge -lang=ff`), ttfautohint, Docker images pinned by digest, and `tools/fontinfo.zig` for the checks.
 
 ## Git

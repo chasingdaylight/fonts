@@ -1,11 +1,14 @@
 //! Prints what the checks of a built TrueType font need: its tables, names,
 //! style bits, advance widths, mapped private use code points, GSUB features,
-//! and a hash of the outline of each glyph asked for.
-//! Usage: zig run tools/fontinfo.zig -- FONT [GLYPH...]
+//! and the outline of each glyph asked for.
+//! Usage: zig run tools/fontinfo.zig -- FONT [GLYPH... | all]
 //! A GLYPH is a code point (U+0067) or a glyph name the post table lists
 //! beyond the standard Macintosh names (g.cv02). Each prints a line
-//! "glyph GLYPH HASH"; the hash covers the points and contours, not the
-//! instructions, so a hinted glyph hashes as the unhinted one.
+//! "glyph GLYPH ID HASH SHAPE XMIN YMIN XMAX YMAX INSTRUCTIONS": the hashes
+//! cover the points and contours, not the instructions, so a hinted glyph
+//! hashes as the unhinted one; SHAPE is the same wherever the glyph is moved
+//! to; INSTRUCTIONS counts the bytes of its hinting. "all" prints
+//! "id ID HASH" for every glyph instead.
 
 // cspell:ignore Wyhash
 
@@ -58,7 +61,7 @@ pub fn main(init: std.process.Init) !void {
     for (0..count) |i| try out.print(" {s}", .{std.mem.trimEnd(u8, try font.slice(12 + 16 * i, 4), " ")});
     try out.writeAll("\n");
 
-    for ([_]u16{ 1, 2, 3, 4, 5, 6, 16, 17 }) |id| {
+    for ([_]u16{ 0, 1, 2, 3, 4, 5, 6, 16, 17 }) |id| {
         try out.print("name{d} ", .{id});
         try writeName(font, out, id);
         try out.writeAll("\n");
@@ -76,12 +79,19 @@ pub fn main(init: std.process.Init) !void {
     try out.print("pua {d}\n", .{try countPrivateUse(font)});
     try writeFeatures(font, out);
 
+    if (args.len == 3 and std.mem.eql(u8, args[2], "all")) {
+        const glyphs = try font.int(u16, (try font.table("maxp")) + 4);
+        for (0..glyphs) |g| try out.print("id {d} {x:0>16}\n", .{ g, (try outline(font, @intCast(g))).hash });
+        try out.flush();
+        return;
+    }
     for (args[2..]) |arg| {
         const glyph = if (std.mem.startsWith(u8, arg, "U+"))
             try glyphOf(font, std.fmt.parseInt(u21, arg[2..], 16) catch return error.BadGlyphArgument)
         else
             try glyphNamed(font, arg);
-        try out.print("glyph {s} {x:0>16}\n", .{ arg, try outlineHash(font, glyph) });
+        const o = try outline(font, glyph);
+        try out.print("glyph {s} {d} {x:0>16} {x:0>16} {d} {d} {d} {d} {d}\n", .{ arg, glyph, o.hash, o.shape, o.box[0], o.box[1], o.box[2], o.box[3], o.instructions });
     }
     try out.flush();
 }
@@ -229,9 +239,17 @@ fn glyphNamed(font: Font, name: []const u8) Error!u16 {
     return error.GlyphNotFound;
 }
 
-/// A hash of a glyph outline: contour ends and absolute points with their
+const Outline = struct {
+    hash: u64,
+    /// the hash with the points taken from the corner of the box
+    shape: u64,
+    box: [4]i16 = .{ 0, 0, 0, 0 },
+    instructions: u16 = 0,
+};
+
+/// Hashes of a glyph outline: contour ends and absolute points with their
 /// on-curve bits, or a composite record without its instructions bit.
-fn outlineHash(font: Font, glyph: u16) Error!u64 {
+fn outline(font: Font, glyph: u16) Error!Outline {
     const long = try font.int(i16, (try font.table("head")) + 50) == 1;
     const loca = try font.table("loca");
     const glyf = try font.table("glyf");
@@ -240,16 +258,25 @@ fn outlineHash(font: Font, glyph: u16) Error!u64 {
     else
         .{ 2 * @as(u32, try font.int(u16, loca + 2 * @as(usize, glyph))), 2 * @as(u32, try font.int(u16, loca + 2 * @as(usize, glyph) + 2)) };
     var h: std.hash.Wyhash = .init(0);
-    if (end <= start) return h.final();
+    var s: std.hash.Wyhash = .init(0);
+    if (end <= start) return .{ .hash = h.final(), .shape = s.final() };
     const at = glyf + start;
     const contours = try font.int(i16, at);
-    if (contours < 0) return compositeHash(font, at + 10, &h);
+    var o: Outline = .{ .hash = 0, .shape = 0 };
+    for (&o.box, 0..) |*v, i| v.* = try font.int(i16, at + 2 + 2 * i);
+    if (contours < 0) {
+        o.hash = try compositeHash(font, at + 10, &h);
+        o.shape = o.hash;
+        return o;
+    }
 
     const ends = try font.slice(at + 10, 2 * @as(usize, @intCast(contours)));
     h.update(ends);
+    s.update(ends);
     const points: usize = if (contours == 0) 0 else @as(usize, try font.int(u16, at + 10 + ends.len - 2)) + 1;
     var p = at + 10 + ends.len;
-    p += 2 + @as(usize, try font.int(u16, p));
+    o.instructions = try font.int(u16, p);
+    p += 2 + @as(usize, o.instructions);
     // flags with their repeats, then x and y as deltas
     const flags_at = p;
     var flag_count: usize = 0;
@@ -288,10 +315,15 @@ fn outlineHash(font: Font, glyph: u16) Error!u64 {
             std.mem.writeInt(i32, rec[1..5], x, .little);
             std.mem.writeInt(i32, rec[5..9], y, .little);
             h.update(&rec);
+            std.mem.writeInt(i32, rec[1..5], x - o.box[0], .little);
+            std.mem.writeInt(i32, rec[5..9], y - o.box[1], .little);
+            s.update(&rec);
         }
         done += repeat;
     }
-    return h.final();
+    o.hash = h.final();
+    o.shape = s.final();
+    return o;
 }
 
 fn coordDelta(font: Font, p: *usize, flag: u8, short: u8, same: u8) Error!i32 {

@@ -1,6 +1,6 @@
 # fonts
 
-<!-- cspell:ignore rncm ttfautohint -->
+<!-- cspell:ignore rhcnm ttfautohint googlefonts -->
 
 Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instead of copied into each project: each font as its upstream publishes it, unchanged, with its license and where it came from. Zig projects take it through `build.zig.zon`, pinned by hash; Python projects as a git submodule.
 
@@ -39,7 +39,8 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Web Symbols | [web-symbols](web-symbols/) | 1.000 (2011; from the Internet Archive, untracked) | SIL OFL 1.1, reserved font name | [justbenicestudio.com](http://www.justbenicestudio.com/studio/websymbols/) (Just Be Nice studio) | none |
 | Zocial | [zocial](zocial/) | 1.4.0 | MIT; brand logos are trademarks | [`smcllns/css-social-buttons`](https://github.com/smcllns/css-social-buttons) | none |
 | Arimo | [arimo](arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 | [`googlefonts/Arimo`](https://github.com/googlefonts/Arimo) | none (RandyOS's site uses its WOFF2) |
-| Commit Mono | [commit-mono](commit-mono/) | 1.143 (the FontLab exports of the release, ecd81cd) | SIL OFL 1.1 | [`eigilnikolajsen/commit-mono`](https://github.com/eigilnikolajsen/commit-mono) | none (RNerdCommitMono is built from it) |
+| Atkinson Hyperlegible Mono | [atkinson-hyperlegible-mono](atkinson-hyperlegible-mono/) | 2.001 (untagged, 154d503; Regular, Italic, SemiBold, SemiBold Italic) | SIL OFL 1.1 | [`googlefonts/atkinson-hyperlegible-next-mono`](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) | none (RHyperCommitNerdMono takes glyphs from it) |
+| Commit Mono | [commit-mono](commit-mono/) | 1.143 (the FontLab exports of the release, ecd81cd) | SIL OFL 1.1 | [`eigilnikolajsen/commit-mono`](https://github.com/eigilnikolajsen/commit-mono) | none (RHyperCommitNerdMono is built from it) |
 | Droid Sans Fallback | [droid-sans-fallback](droid-sans-fallback/) | 2.55b (untagged, 1099b17) | Apache 2.0 | [`platform/frameworks/base`](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/fonts/) of Android | none (RIPTIDE's fallback for Chinese, Japanese and Korean) |
 | IBM Plex Mono | [ibm-plex-mono](ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
 | IBM Plex Sans | [ibm-plex-sans](ibm-plex-sans/) | 2.0.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
@@ -81,11 +82,11 @@ Each icon set has the map of upstream from names to code points (or, for the SVG
 
 ## Derived fonts
 
-Fonts this repository builds from a font folder: each has a recipe in `derived/`, and its fonts are built by a workflow and published as the assets of a GitHub release, never committed (emanspeaks, 2026-12-29).
+Fonts this repository builds from a font folder: each has a recipe in a folder at the top named with the full name of the font, and its fonts are built by a workflow and published as the assets of a GitHub release, never committed (emanspeaks, 2026-12-29).
 
 | Font | Recipe | Built from | License | Releases |
 | --- | --- | --- | --- | --- |
-| RNerdCommitMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [`derived/rncm`](derived/rncm/) | [commit-mono](commit-mono/) 1.143 with the settings emanspeaks chose on its website, Nerd Fonts 3.5.1 (Mono, every glyph set), ttfautohint | SIL OFL 1.1; the Nerd Fonts glyphs under the licenses of their sets | `rncm-1.143-r1` and later, from `main` |
+| RHyperCommitNerdMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [`RHyperCommitNerdMono`](RHyperCommitNerdMono/) | [commit-mono](commit-mono/) 1.143 with the settings emanspeaks chose on its website, `q`, `2`, `8`, and `9` from [atkinson-hyperlegible-mono](atkinson-hyperlegible-mono/) 2.001, Nerd Fonts 3.5.1 (Mono, every glyph set), ttfautohint | SIL OFL 1.1; the Nerd Fonts glyphs under the licenses of their sets | `rhcnm-1.143-r1` and later, from `main` |
 
 ## Not included
 
