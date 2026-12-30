@@ -68,51 +68,98 @@ small=$(awk '!/^#/ && NF {
 
 fontforge -version 2>&1 | grep -i version | head -2
 ttfautohint --version | head -1
-docker pull -q "$patcher"
-nerd=$(docker run --rm --entrypoint fontforge "$patcher" -quiet -script /nerd/font-patcher --version)
-echo "$nerd"
-case $nerd in *"(3.5.1)"*) ;; *) fail "the patcher image is not Nerd Fonts 3.5.1" ;; esac
 
-rm -rf "$out/work" "$out/fonts" "$out/control"
-mkdir -p "$out/work/borrowed" "$out/work/commit" "$out/work/settings" "$out/work/patched" "$out/fonts" \
-  "$out/control/hybrid" "$out/control/commit" "$out/control/plain"
-# the font of Commit, the font of Atkinson whose stems are closest once
-# fitted, and the style
-styles=("400Regular|Regular|Regular" "400Italic|Italic|Italic"
-  "700Regular|SemiBold|Bold" "700Italic|SemiBoldItalic|Bold Italic")
-for entry in "${styles[@]}"; do
-  IFS='|' read -r file from style <<<"$entry"
-  name=$family-${style// /}
-  commit=$src/CommitMonoV143-$file.otf
-  echo "== $name: Commit Mono $file, Atkinson Hyperlegible Mono $from"
-  cp "$commit" "$out/work/scratch.otf"
-  fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atk/AtkinsonHyperlegibleMono-$from.otf" \
-    "$out/work/borrowed/$name.sfd" "$entries" "$(notice "$commit"); $(notice "$atk/AtkinsonHyperlegibleMono-$from.otf")" \
-    "$small" "$out/work/scratch.otf"
-  fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atk/AtkinsonHyperlegibleMono-$from.otf" \
+# start LOG CMD...: runs CMD in the background, its output into LOG
+pids=() logs=()
+start() {
+  local log=$1
+  shift
+  "$@" >"$log" 2>&1 &
+  pids+=("$!") logs+=("$log")
+}
+
+# finish: waits for the jobs of start, prints their logs in the order they
+# started, and fails if one failed
+finish() {
+  local i status=0
+  for i in "${!pids[@]}"; do
+    wait "${pids[$i]}" || status=1
+    cat "${logs[$i]}"
+  done
+  pids=() logs=()
+  [ "$status" = 0 ] || fail "a step failed (above)"
+}
+
+# prepare FILE FROM STYLE NOTICE: one style with the borrowed glyphs and the
+# settings, and its controls
+prepare() {
+  local name=$family-${3// /} commit=$src/CommitMonoV143-$1.otf atkinson=$atk/AtkinsonHyperlegibleMono-$2.otf
+  echo "== $name: Commit Mono $1, Atkinson Hyperlegible Mono $2"
+  cp "$commit" "$out/work/scratch/$name.otf"
+  fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atkinson" \
+    "$out/work/borrowed/$name.sfd" "$entries" "$4" "$small" "$out/work/scratch/$name.otf"
+  fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atkinson" \
     "$out/work/commit/$name.sfd" - - - -
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/borrowed/$name.sfd" \
-    "$out/work/settings/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}" "$apart"
+    "$out/work/settings/$name.ttf" "$family" "$3" "${alternates:--}" "${features:--}" "$apart"
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/commit/$name.sfd" \
-    "$out/control/commit/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}" -
+    "$out/control/commit/$name.ttf" "$family" "$3" "${alternates:--}" "${features:--}" -
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$commit" \
-    "$out/control/plain/$name.ttf" "$family" "$style" - - -
+    "$out/control/plain/$name.ttf" "$family" "$3" - - -
   cp "$out/work/settings/$name.ttf" "$out/control/hybrid/$name.ttf"
+}
+
+# nerd_patch NAME: the Nerd Fonts patch of one style
+nerd_patch() {
+  echo "== $1: the Nerd Fonts patch"
   # renaming off (--makegroups -1): settings.ff named the font
   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$out/work:/work" -w /work \
     --entrypoint fontforge "$patcher" -quiet -script /nerd/font-patcher \
     --mono --complete --makegroups -1 --quiet --no-progressbars \
-    --outputdir /work/patched "/work/settings/$name.ttf"
-  [ -f "$out/work/patched/$name.ttf" ] || fail "the patcher wrote no $name.ttf"
-done
+    --outputdir /work/patched "/work/settings/$1.ttf"
+  [ -f "$out/work/patched/$1.ttf" ] || fail "the patcher wrote no $1.ttf"
+}
 
-# as upstream: the Regular is the reference of every style (src/txt/ttfautohint.txt)
+# pull_patcher: the patcher image, checked to be Nerd Fonts 3.5.1
+pull_patcher() {
+  docker pull -q "$patcher"
+  nerd=$(docker run --rm --entrypoint fontforge "$patcher" -quiet -script /nerd/font-patcher --version)
+  echo "$nerd"
+  case $nerd in *"(3.5.1)"*) ;; *) fail "the patcher image is not Nerd Fonts 3.5.1" ;; esac
+}
+
+rm -rf "$out/work" "$out/fonts" "$out/control"
+mkdir -p "$out/work/scratch" "$out/work/borrowed" "$out/work/commit" "$out/work/settings" "$out/work/patched" \
+  "$out/work/logs" "$out/fonts" "$out/control/hybrid" "$out/control/commit" "$out/control/plain"
+# the font of Commit, the font of Atkinson whose stems are closest once
+# fitted, and the style
+styles=("400Regular|Regular|Regular" "400Italic|Italic|Italic"
+  "700Regular|SemiBold|Bold" "700Italic|SemiBoldItalic|Bold Italic")
+# The styles are independent until the hinting, so each step runs for the
+# four at once, and the image is pulled meanwhile.
+start "$out/work/logs/pull.log" pull_patcher
 for entry in "${styles[@]}"; do
   IFS='|' read -r file from style <<<"$entry"
   name=$family-${style// /}
-  ttfautohint -R "$out/work/patched/$family-Regular.ttf" -a sss \
+  notices="$(notice "$src/CommitMonoV143-$file.otf"); $(notice "$atk/AtkinsonHyperlegibleMono-$from.otf")"
+  start "$out/work/logs/$name-prepare.log" prepare "$file" "$from" "$style" "$notices"
+done
+finish
+for entry in "${styles[@]}"; do
+  IFS='|' read -r _ _ style <<<"$entry"
+  name=$family-${style// /}
+  start "$out/work/logs/$name-patch.log" nerd_patch "$name"
+done
+finish
+
+# as upstream: the Regular is the reference of every style (src/txt/ttfautohint.txt)
+for entry in "${styles[@]}"; do
+  IFS='|' read -r _ _ style <<<"$entry"
+  name=$family-${style// /}
+  start "$out/work/logs/$name-hint.log" ttfautohint -R "$out/work/patched/$family-Regular.ttf" -a sss \
     "$out/work/patched/$name.ttf" "$out/fonts/$name.ttf"
 done
+finish
 
 cp "$root/text-fonts/commit-mono/src/txt/license.txt" "$out/fonts/OFL.txt"
 cp "$root/text-fonts/atkinson-hyperlegible-mono/OFL.txt" "$out/fonts/OFL-AtkinsonHyperlegibleMono.txt"
