@@ -1,6 +1,6 @@
 # Archivo
 
-<!-- cspell:ignore Archivo wdth wght -->
+<!-- cspell:ignore wdth wght -->
 
 - Upstream: https://github.com/Omnibus-Type/Archivo (Omnibus-Type; Google Fonts serves the same family from `google/fonts`)
 - Release: 2.001, none tagged; commit 555fa4a86de865637a2e5c35123ddb8972333467 of `master` (2021-01-28), the one Google Fonts took for 2.001, not the last to change `fonts/variable` (see Notes).
