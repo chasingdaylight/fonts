@@ -7,12 +7,12 @@
 # ones changed from the font built without them, kept through the patch and
 # hinted, their moved copies the same shape. Lists every problem and exits 1
 # if there was one.
-# Usage: bash derived/rhcnm/check.sh OUT (the OUT of build.sh); ZIG names the
-# Zig to run tools/fontinfo.zig with (zig by default).
+# Usage: bash RHyperCommitNerdMono/check.sh OUT (the OUT of build.sh); ZIG
+# names the Zig to run tools/fontinfo.zig with (zig by default).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/../.." && pwd)
-[ $# -eq 1 ] || { echo "usage: bash derived/rhcnm/check.sh OUT" >&2; exit 2; }
+root=$(cd "$here/.." && pwd)
+[ $# -eq 1 ] || { echo "usage: bash RHyperCommitNerdMono/check.sh OUT" >&2; exit 2; }
 out=$1
 zig=${ZIG:-zig}
 family=RHyperCommitNerdMono

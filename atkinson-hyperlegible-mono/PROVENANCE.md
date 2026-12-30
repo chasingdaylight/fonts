@@ -10,7 +10,7 @@
 - License files: `OFL.txt`
 - Track: `commit googlefonts/atkinson-hyperlegible-next-mono main:fonts/otf 154d50362016cc3e873eb21d242cd0772384c8f9`
 - Files: `fonts/otf/` holds the static fonts (CFF) of weights 400 (Regular and Italic) and 600 (SemiBold and SemiBold Italic), the ones RHyperCommitNerdMono takes glyphs from: their stems, fitted to the cell of Commit Mono, are closest to those of its 400 and 700. The other weights, the TrueType and variable fonts, the web fonts, and the sources are not kept.
-- Notes: The family is 632 units wide in a 1000 unit em, with weights 200 to 800 and an italic of 12 degrees. [`derived/rhcnm`](../derived/rhcnm/) takes four glyphs from it (see its `borrowed.txt`). Google Fonts lists the designers as the Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, and Letters From Sweden.
+- Notes: The family is 632 units wide in a 1000 unit em, with weights 200 to 800 and an italic of 12 degrees. [`RHyperCommitNerdMono`](../RHyperCommitNerdMono/) takes four glyphs from it (see its `borrowed.txt`). Google Fonts lists the designers as the Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, and Letters From Sweden.
 - pyrandyos had: none. Added on emanspeaks's word (2026-12-29), for RHyperCommitNerdMono; [`nerd-fonts/AtkinsonHyperlegibleMono`](../nerd-fonts/AtkinsonHyperlegibleMono/) is the Nerd Fonts form of its Regular.
 
 ## SHA-256

@@ -82,11 +82,11 @@ Each icon set has the map of upstream from names to code points (or, for the SVG
 
 ## Derived fonts
 
-Fonts this repository builds from a font folder: each has a recipe in `derived/`, and its fonts are built by a workflow and published as the assets of a GitHub release, never committed (emanspeaks, 2026-12-29).
+Fonts this repository builds from a font folder: each has a recipe in a folder at the top named with the full name of the font, and its fonts are built by a workflow and published as the assets of a GitHub release, never committed (emanspeaks, 2026-12-29).
 
 | Font | Recipe | Built from | License | Releases |
 | --- | --- | --- | --- | --- |
-| RHyperCommitNerdMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [`derived/rhcnm`](derived/rhcnm/) | [commit-mono](commit-mono/) 1.143 with the settings emanspeaks chose on its website, `q`, `2`, `8`, and `9` from [atkinson-hyperlegible-mono](atkinson-hyperlegible-mono/) 2.001, Nerd Fonts 3.5.1 (Mono, every glyph set), ttfautohint | SIL OFL 1.1; the Nerd Fonts glyphs under the licenses of their sets | `rhcnm-1.143-r1` and later, from `main` |
+| RHyperCommitNerdMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [`RHyperCommitNerdMono`](RHyperCommitNerdMono/) | [commit-mono](commit-mono/) 1.143 with the settings emanspeaks chose on its website, `q`, `2`, `8`, and `9` from [atkinson-hyperlegible-mono](atkinson-hyperlegible-mono/) 2.001, Nerd Fonts 3.5.1 (Mono, every glyph set), ttfautohint | SIL OFL 1.1; the Nerd Fonts glyphs under the licenses of their sets | `rhcnm-1.143-r1` and later, from `main` |
 
 ## Not included
 

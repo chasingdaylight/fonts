@@ -6,7 +6,7 @@
 # commitmono.com (settings.json, applied by settings.ff), the Nerd Fonts patch
 # (Mono, every glyph set), and TrueType hinting by ttfautohint with the options
 # upstream hints its release with.
-# Usage: bash derived/rhcnm/build.sh OUT
+# Usage: bash RHyperCommitNerdMono/build.sh OUT
 # OUT/fonts gets the release: the four fonts, the licenses, the settings and
 # SHA256SUMS. OUT/control gets, for check.sh, each style before the Nerd Fonts
 # patch: as built (hybrid), without the borrowed glyphs (commit), and without
@@ -15,8 +15,8 @@
 # tools/fontinfo.zig.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/../.." && pwd)
-[ $# -eq 1 ] || { echo "usage: bash derived/rhcnm/build.sh OUT" >&2; exit 2; }
+root=$(cd "$here/.." && pwd)
+[ $# -eq 1 ] || { echo "usage: bash RHyperCommitNerdMono/build.sh OUT" >&2; exit 2; }
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
 
