@@ -1,15 +1,21 @@
 name: Archives
 
 # Packs each font folder as an archive of its own (tools/archives.sh), so that a
-# project can depend on one family, for every push that changes a font folder,
-# the version, or the packing, and keeps the archives as an artifact. Each
-# archive is checked with `zig fetch`. On main, a version (build.zig.zon) that
-# has no release yet is published: the workflow makes the tag vVERSION and the
-# GitHub release with the archives. A release is never changed afterward.
+# project can depend on one family, for every push and every pull request into
+# main that changes a font folder, the version, or the packing, and keeps the
+# archives as an artifact. Each archive is checked with `zig fetch`. On main, a
+# version (build.zig.zon) that has no release yet is published: the workflow
+# makes the tag vVERSION and the GitHub release with the archives. A release is
+# never changed afterward.
+#
+# Reuse, as in rhcnm.yml (see there): a release publishes the archives of the
+# passed run of the pull request it merged when that run packed exactly the
+# tree being released, and packs them itself otherwise; reuse_run and dry_run
+# by hand, as there.
 
 on:
   push:
-    paths:
+    paths: &paths
       - icon-fonts/**
       - text-fonts/**
       - nerd-fonts/**
@@ -17,7 +23,20 @@ on:
       - tools/archives.sh
       - tools/sha256.sh
       - .github/workflows/archives.yml
+      - .github/workflows/reuse.sh
+  pull_request:
+    branches: [main]
+    paths: *paths
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Go through a release as if this branch were merged into main, and publish nothing
+        type: boolean
+        default: false
+      reuse_run:
+        description: The id of a passed run whose archives to take (on main, or with dry_run)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -33,8 +52,83 @@ env:
   ZIG_VERSION: 0.17.1
 
 jobs:
+  tree:
+    name: Tree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tree: ${{ steps.tree.outputs.tree }}
+      want: ${{ steps.tree.outputs.want }}
+      release: ${{ steps.tree.outputs.release }}
+      reuse: ${{ steps.tree.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Tree and release
+        id: tree
+        env:
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          version=$(sed -n 's/^ *\.version = "\(.*\)",$/\1/p' build.zig.zon)
+          tag="v$version"
+          tree=$(git rev-parse 'HEAD^{tree}')
+          want=$(bash .github/workflows/reuse.sh tree "${DRY_RUN:-false}")
+          # a release: on main (published if its version has no tag yet, and then
+          # looking for a run to reuse), or a dry run
+          release=false reuse=false
+          if [ "${DRY_RUN:-false}" = true ]; then
+            release=true reuse=true
+          elif [ "$EVENT" != pull_request ] && [ "$GITHUB_REF" = refs/heads/main ]; then
+            release=true
+            git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null || reuse=true
+          fi
+          {
+            echo "tree=$tree"
+            echo "want=$want"
+            echo "release=$release"
+            echo "reuse=$reuse"
+          } >>"$GITHUB_OUTPUT"
+          echo "$tag at $GITHUB_SHA (tree $tree); release: $release, reuse: $reuse, of the tree $want" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  reuse:
+    name: Find checked archives
+    needs: tree
+    if: needs.tree.outputs.reuse == 'true' || inputs.reuse_run != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      run_id: ${{ steps.find.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Look for a passed pull request run of this tree
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: ${{ needs.tree.outputs.want }}
+          NAMED: ${{ inputs.reuse_run }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          id=$(bash .github/workflows/reuse.sh find archives.yml archives "$WANT" "$GITHUB_SHA" "$NAMED" "${DRY_RUN:-false}")
+          echo "run_id=$id" >>"$GITHUB_OUTPUT"
+          if [ -n "$id" ]; then
+            echo "Releasing the archives of run $id." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No passed pull request run packed this tree; packing it here." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
   build:
     name: Build
+    needs: [tree, reuse]
+    # reuse is skipped unless releasing, and its failure only means building
+    if: ${{ !cancelled() && needs.tree.result == 'success' && needs.reuse.outputs.run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -53,12 +147,15 @@ jobs:
 
       # each archive as a Zig package: its build.zig.zon is valid, and the hash
       - name: Zig hashes
+        env:
+          TREE: ${{ needs.tree.outputs.tree }}
         run: |
           cd "$RUNNER_TEMP/archives"
           for f in *.tar.gz; do
             echo "$(zig fetch "$f")  $f"
           done >zig-hashes.txt
           cat zig-hashes.txt
+          echo "$TREE" >"$RUNNER_TEMP/tested-tree.txt"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -66,13 +163,23 @@ jobs:
           path: ${{ runner.temp }}/archives
           if-no-files-found: error
 
+      # what this run packed and checked, for a release to find
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-tree
+          path: ${{ runner.temp }}/tested-tree.txt
+          if-no-files-found: error
+
   release:
     name: Release
-    needs: build
-    if: github.ref == 'refs/heads/main'
+    needs: [tree, reuse, build]
+    if: >-
+      ${{ !cancelled() && needs.tree.outputs.release == 'true'
+      && (needs.reuse.outputs.run_id != '' || needs.build.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -81,8 +188,24 @@ jobs:
         with:
           name: archives
           path: ${{ runner.temp }}/archives
+          run-id: ${{ needs.reuse.outputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
+
+      # the files the run packed and checked, and only those: an archive for
+      # each name of SHA256SUMS, and a Zig hash for each
+      - name: Verify
+        env:
+          RUN: ${{ needs.reuse.outputs.run_id || github.run_id }}
+        run: |
+          cd "$RUNNER_TEMP/archives"
+          sha256sum -c --quiet SHA256SUMS
+          names=$(sed 's/^[0-9a-f]*  //' SHA256SUMS | LC_ALL=C sort)
+          diff <(find . -type f ! -name SHA256SUMS ! -name zig-hashes.txt | sed 's#^\./##' | LC_ALL=C sort) <(echo "$names")
+          diff <(sed 's/^[^ ]*  //' zig-hashes.txt | LC_ALL=C sort) <(echo "$names")
+          echo "the $(wc -l <SHA256SUMS) archives of run $RUN, as its SHA256SUMS gives them" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Release
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -103,3 +226,7 @@ jobs:
           fi
           notes="Each font folder of this repository at $GITHUB_SHA as an archive of its own: NAME.tar.gz (the folder name without its group) holds the folder at its path in the repository, with its license and PROVENANCE.md, and a build.zig.zon. SHA256SUMS gives the SHA-256 of each archive, zig-hashes.txt the hash zig fetch gives it. Packed by tools/archives.sh; see README.md."
           gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "fonts $version" --notes "$notes" ./*.tar.gz SHA256SUMS zig-hashes.txt
+
+      - name: Dry run
+        if: ${{ inputs.dry_run }}
+        run: echo "A dry run; nothing published." | tee -a "$GITHUB_STEP_SUMMARY"

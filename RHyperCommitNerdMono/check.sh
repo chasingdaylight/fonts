@@ -91,6 +91,21 @@ done < <(grep -v '^#' "$here/small.txt" | grep .)
 notice_commit=$(value name0 "$(fontinfo "$root/text-fonts/commit-mono/src/fonts/fontlab/CommitMonoV143-400Regular.otf")")
 notice_atk=$(value name0 "$(fontinfo "$root/text-fonts/atkinson-hyperlegible-mono/fonts/otf/AtkinsonHyperlegibleMono-Regular.otf")")
 
+# The scans of collisions.sh, the longest checks, start first and run for
+# every style at once; the loop below reads them.
+declare -A scan=()
+mkdir -p "$out/check"
+for style in Regular Italic Bold "Bold Italic"; do
+  name=$family-${style// /}
+  [ -f "$out/fonts/$name.ttf" ] || continue
+  for g in "${targets[@]}"; do
+    [ "${apart_of[$g]}" != - ] && [[ $g == U+* ]] || continue
+    bash "$here/collisions.sh" "$out/fonts/$name.ttf" "${name_of[$g]}" "$g" "${apart_of[$g]}" "$out/check/$name-$g" \
+      >"$out/check/$name-$g.hits" 2>"$out/check/$name-$g.err" &
+    scan[$name $g]=$!
+  done
+done
+
 for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|700|33|3"; do
   IFS='|' read -r style weight fs mac <<<"$entry"
   name=$family-${style// /}
@@ -171,10 +186,19 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
     # baseline than APART, or than with calt off (collisions.sh)
     if [ "${apart_of[$g]}" != - ]; then
       [[ $g == U+* ]] || fail "$name: ${name_of[$g]} has APART but no code point"
-      hits=$(bash "$here/collisions.sh" "$font" "${name_of[$g]}" "$g" "${apart_of[$g]}" "$out/check/$name")
-      rm -rf "$out/check/$name"
-      [ -z "$hits" ] || fail "$name: smart kerning brings glyphs within ${apart_of[$g]} of ${name_of[$g]}:"$'\n'"$hits"
-      echo "  $name ${name_of[$g]}: no glyph after it closer than ${apart_of[$g]} below the baseline, or than with calt off"
+      if [ -z "${scan[$name $g]:-}" ]; then
+        :
+      elif wait "${scan[$name $g]}"; then
+        hits=$(cat "$out/check/$name-$g.hits")
+        if [ -n "$hits" ]; then
+          fail "$name: smart kerning brings glyphs within ${apart_of[$g]} of ${name_of[$g]}:"$'\n'"$hits"
+        else
+          echo "  $name ${name_of[$g]}: no glyph after it closer than ${apart_of[$g]} below the baseline, or than with calt off"
+        fi
+      else
+        fail "$name: collisions.sh failed:"$'\n'"$(cat "$out/check/$name-$g.err")"
+      fi
+      rm -rf "$out/check/$name-$g" "$out/check/$name-$g.hits" "$out/check/$name-$g.err"
     fi
   done
   # each small figure differs from that of Commit and fills its box to 2 units

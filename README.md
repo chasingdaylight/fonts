@@ -17,7 +17,7 @@ const fonts = b.dependency("fonts", .{});
 const codicon = fonts.path("icon-fonts/codicons/dist/codicon.ttf");
 ```
 
-For one family, take its archive from a release instead. Each release, `vVERSION` with the version of `build.zig.zon`, has every font folder as an archive of its own, `NAME.tar.gz` with the folder name: it holds the folder at the same path, its license and `PROVENANCE.md` included, and a `build.zig.zon` that names the package as the folder, with underscores for hyphens (`ibm_plex_mono`). Moving from the repository to an archive changes only the URL and the hash. `SHA256SUMS` in the release gives the SHA-256 of each archive, and `zig-hashes.txt` the hash of each package.
+For one family, take its archive from a release instead. Each release, `vVERSION` with the version of `build.zig.zon`, has every font folder as an archive of its own, `NAME.tar.gz` with the folder name: it holds the folder at the same path, its license and `PROVENANCE.md` included, and a `build.zig.zon` that names the package as the folder, with underscores for hyphens (`ibm_plex_mono`). Moving from the repository to an archive changes only the URL and the hash. `SHA256SUMS` in the release gives the SHA-256 of each archive, and `zig-hashes.txt` the hash of each package. A release publishes the archives that the run of its `dev` to `main` pull request packed and checked, when that run packed the tree released, and packs them again otherwise.
 
 ```sh
 zig fetch --save https://github.com/chasingdaylight/fonts/releases/download/v<version>/arimo.tar.gz
@@ -69,6 +69,7 @@ In `text-fonts/`.
 
 | Family | Folder | Version | License |
 | --- | --- | --- | --- |
+| [Archivo](https://github.com/Omnibus-Type/Archivo) (variable fonts, upright and italic) | [archivo](text-fonts/archivo/) | 2.001 (untagged, 555fa4a) | SIL OFL 1.1 |
 | [Arimo](https://github.com/googlefonts/Arimo) | [arimo](text-fonts/arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 |
 | [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) | [atkinson-hyperlegible-mono](text-fonts/atkinson-hyperlegible-mono/) | 2.001 (untagged, 154d503) | SIL OFL 1.1 |
 | [Commit Mono](https://github.com/eigilnikolajsen/commit-mono) | [commit-mono](text-fonts/commit-mono/) | 1.143 (FontLab exports, ecd81cd) | SIL OFL 1.1 |
@@ -94,7 +95,7 @@ In `nerd-fonts/`, from [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts). Sy
 
 ## Derived fonts
 
-Built by this repository from the fonts above, by a workflow, and published as the assets of a GitHub release; never committed.
+Built by this repository from the fonts above, by a workflow, and published as the assets of a GitHub release; never committed. A release publishes the files that the run of its `dev` to `main` pull request built and checked.
 
 | Font | Recipe | Built from | License | Releases |
 | --- | --- | --- | --- | --- |

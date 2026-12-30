@@ -43,7 +43,7 @@ if (alternates != "-")
         s = 0
         while (s < SizeOf(subtables))
           pairs = ""
-          SelectAll()
+          SelectWorthOutputting()
           foreach
             subs = GetPosSub(subtables[s])
             p = 0
@@ -167,15 +167,25 @@ if ($7 != "-")
     endif
     s++
   endloop
-  # every glyph that is no copy, with its least gap to TARGET at rest
+  # every glyph that is no copy, with its least gap to TARGET at rest; only
+  # glyphs worth outputting have ink, and only the rows their box reaches
+  # (and one more on either side) can hold it
   found = ""
-  SelectAll()
+  SelectWorthOutputting()
   foreach
     name = GlyphInfo("Name")
     if (name != target && Strstr(name, ".") != 0 && Strstr(name, ".left") < 0 && Strstr(name, ".right") < 0 && GlyphInfo("Width") == cell)
       least = 100000
-      r = 0
-      while (r < rows)
+      box = GlyphInfo("BBox")
+      r = Int((box[1] - bottom - 2) / step) - 1
+      if (r < 0)
+        r = 0
+      endif
+      last = Int((box[3] - bottom - 2) / step) + 1
+      if (last > rows - 1)
+        last = rows - 1
+      endif
+      while (r <= last)
         runs = GlyphInfo("XProfile", bottom + 2 + r * step)
         if (SizeOf(runs) > 0 && right[r] > -100000)
           if (cell + runs[0] - right[r] < least)
