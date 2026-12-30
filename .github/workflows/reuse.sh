@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# cspell:ignore zfls
 # Finds the passed pull request run whose artifact a release publishes in
 # place of building it again, as zfls does (its ci.yml, the job reuse): a run
 # of WORKFLOW, of a pull request of this repository that the commit SHA merged,
