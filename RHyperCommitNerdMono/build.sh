@@ -2,10 +2,11 @@
 # cspell:ignore ttfautohint rhcnm
 # Builds RHyperCommitNerdMono from the fonts in text-fonts/commit-mono/ and
 # text-fonts/atkinson-hyperlegible-mono/: the glyphs of borrowed.txt taken
-# from Atkinson and fitted to Commit (borrow.ff), the settings emanspeaks
-# chose on commitmono.com (settings.json, applied by settings.ff), the Nerd
-# Fonts patch (Mono, every glyph set), and TrueType hinting by ttfautohint with
-# the options upstream hints its release with.
+# from Atkinson and fitted to Commit, and the small figures and fractions of
+# small.txt made again from them (borrow.ff), the settings emanspeaks chose on
+# commitmono.com (settings.json, applied by settings.ff), the Nerd Fonts patch
+# (Mono, every glyph set), and TrueType hinting by ttfautohint with the
+# options upstream hints its release with.
 # Usage: bash RHyperCommitNerdMono/build.sh OUT
 # OUT/fonts gets the release: the four fonts, the licenses, the settings and
 # SHA256SUMS. OUT/control gets, for check.sh, each style before the Nerd Fonts
@@ -52,10 +53,16 @@ alternates=$(jq -r '[.alternates | to_entries[] | select(.value) | .key] | rever
 features=$(jq -r '[.features | to_entries[] | select(.value) | .key] | join(",")' "$settings")
 # the lines of borrowed.txt as borrow.ff takes them
 entries=$(awk '!/^#/ && NF {
-  if (NF != 7) { print "borrowed.txt: line " NR " has " NF " fields, not 7" > "/dev/stderr"; exit 1 }
-  printf "%s%s:%s:%s:%s:%s:%s", sep, $1, $3, $4, $5, $6, $7; sep = ";"
+  if (NF != 8) { print "borrowed.txt: line " NR " has " NF " fields, not 8" > "/dev/stderr"; exit 1 }
+  printf "%s%s:%s:%s:%s:%s:%s:%s", sep, $1, $3, $4, $5, $6, $7, $8; sep = ";"
 }' "$here/borrowed.txt")
 [ -n "$entries" ] || fail "borrowed.txt: no glyphs"
+# and of small.txt
+small=$(awk '!/^#/ && NF {
+  if (NF != 6) { print "small.txt: line " NR " has " NF " fields, not 6" > "/dev/stderr"; exit 1 }
+  printf "%s%s:%s:%s:%s:%s", sep, $1, $3, $4, $5, $6; sep = ";"
+}' "$here/small.txt")
+[ -n "$small" ] || small=-
 
 fontforge -version 2>&1 | grep -i version | head -2
 ttfautohint --version | head -1
@@ -76,10 +83,12 @@ for entry in "${styles[@]}"; do
   name=$family-${style// /}
   commit=$src/CommitMonoV143-$file.otf
   echo "== $name: Commit Mono $file, Atkinson Hyperlegible Mono $from"
+  cp "$commit" "$out/work/scratch.otf"
   fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atk/AtkinsonHyperlegibleMono-$from.otf" \
-    "$out/work/borrowed/$name.sfd" "$entries" "$(notice "$commit"); $(notice "$atk/AtkinsonHyperlegibleMono-$from.otf")"
+    "$out/work/borrowed/$name.sfd" "$entries" "$(notice "$commit"); $(notice "$atk/AtkinsonHyperlegibleMono-$from.otf")" \
+    "$small" "$out/work/scratch.otf"
   fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atk/AtkinsonHyperlegibleMono-$from.otf" \
-    "$out/work/commit/$name.sfd" - -
+    "$out/work/commit/$name.sfd" - - - -
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/borrowed/$name.sfd" \
     "$out/work/settings/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}"
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/commit/$name.sfd" \
@@ -106,7 +115,7 @@ done
 cp "$root/text-fonts/commit-mono/src/txt/license.txt" "$out/fonts/OFL.txt"
 cp "$root/text-fonts/atkinson-hyperlegible-mono/OFL.txt" "$out/fonts/OFL-AtkinsonHyperlegibleMono.txt"
 cp "$settings" "$out/fonts/settings.json"
-cp "$here/borrowed.txt" "$out/fonts/borrowed.txt"
+cp "$here/borrowed.txt" "$here/small.txt" "$out/fonts/"
 # the licenses of Nerd Fonts, from its tag, and of its glyph sets, from the image
 mkdir -p "$out/fonts/nerd-fonts"
 while read -r sum name; do

@@ -1,0 +1,28 @@
+# cspell:ignore numr dnom
+# The small figures and fractions of Commit Mono that borrow.ff makes again
+# from the borrowed figures of borrowed.txt; one per line, the fields:
+# TARGET       the glyph of Commit Mono made again
+# CODE         its code point (for check.sh)
+# FIGURE       for a superscript or subscript: the borrowed figure, made small
+#              in the box of TARGET; for a fraction, -
+# NUMERATOR    for a fraction: its numerator, a glyph of Commit; or -
+# DENOMINATOR  for a fraction: its denominator, a glyph of Commit; or -
+# SPACE        for a fraction: how far the numerator is moved left and the
+#              denominator right, on the fraction bar (fraction); or -
+# A numerator or denominator of a borrowed figure (the glyph name before its
+# first dot) is made again from that figure, in the box of the glyph of Commit;
+# the other is kept. borrow.ff checks first that each fraction of Commit is the
+# bar and its two parts, so moved.
+twosuperior U+00B2 two - - -
+uni2078 U+2078 eight - - -
+uni2079 U+2079 nine - - -
+uni2082 U+2082 two - - -
+uni2088 U+2088 eight - - -
+uni2089 U+2089 nine - - -
+onehalf U+00BD - one.numr.cv11 two.dnom 170
+twothirds U+2154 - two.numr three.dnom 160
+uni2156 U+2156 - two.numr five.dnom 160
+oneeighth U+215B - one.numr.cv11 eight.dnom 160
+threeeighths U+215C - three.numr eight.dnom 160
+fiveeighths U+215D - five.numr eight.dnom 160
+seveneighths U+215E - seven.numr eight.dnom 160
