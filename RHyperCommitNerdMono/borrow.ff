@@ -5,7 +5,7 @@
 # kerning moves; and saves the font as FontForge's own format, with TrueType
 # outlines, for settings.ff.
 # Usage: fontforge -lang=ff -script borrow.ff COMMIT.otf ATKINSON.otf OUT.sfd ENTRIES NOTICE SMALL SCRATCH.otf
-# ENTRIES: "TARGET:SOURCE:ZONE:DEPTH:ALIGN:TAIL:VARIANTS" joined by ";", as
+# ENTRIES: "TARGET:SOURCE:ZONE:DEPTH:ALIGN:VARIANTS" joined by ";", as
 # borrowed.txt gives them; "-" saves the font of Commit unchanged. NOTICE:
 # name ID 0, the copyright notices of both. SMALL:
 # "TARGET:FIGURE:NUMERATOR:DENOMINATOR:SPACE" joined by ";", as small.txt
@@ -62,7 +62,7 @@ borrowed = ";"
 e = 0
 while (e < SizeOf(entries))
   f = StrSplit(entries[e], ":")
-  target = f[0]; source = f[1]; zone = f[2]; depth = f[3]; align = f[4]; tail = f[5]; variants = f[6]
+  target = f[0]; source = f[1]; zone = f[2]; depth = f[3]; align = f[4]; variants = f[5]
   if (zone == "x")
     top = commit_x
     up = (0.0 + commit_x) / atk_x
@@ -76,7 +76,7 @@ while (e < SizeOf(entries))
   Select(target); box = GlyphInfo("BBox"); was = GlyphInfo("XProfile", mid)
   tx0 = box[0]; ty0 = box[1]; tx1 = box[2]; ty1 = box[3]
   # each variant is the target moved: its move, taken before the target changes
-  moves = ""; far_right = 0
+  moves = ""
   if (variants != "-")
     vs = StrSplit(variants, ",")
     v = 0
@@ -88,9 +88,6 @@ while (e < SizeOf(entries))
         Error(vs[v] + " is not " + target + " moved")
       endif
       moves = moves + vs[v] + " " + ToString(Round(vx0 - tx0)) + " " + ToString(Round(vy0 - ty0)) + ";"
-      if (Round(vx0 - tx0) > far_right)
-        far_right = Round(vx0 - tx0)
-      endif
       v++
     endloop
   endif
@@ -122,31 +119,8 @@ while (e < SizeOf(entries))
     Error("unknown align " + align)
   endif
   Move(dx, 0)
-  # TAIL: the tail, what lies right of the stem a quarter of the depth below
-  # the baseline, squeezed toward the stem where the glyph ends farther right
-  # than halfway between its end and that of TARGET, to end there; and no
-  # farther right than lets the copy moved farthest right stay in the cell.
-  k = 1.0
-  box = GlyphInfo("BBox"); before = box[2]; half = Int((tx1 + before) / 2); limit = half
-  if (limit > width - far_right)
-    limit = width - far_right
-  endif
-  if (tail == "squeeze" && before > limit)
-    if (slope > 0)
-      Error(target + ": squeezing the tail of a slanted glyph is not supported")
-    endif
-    runs = GlyphInfo("XProfile", Int(ty0 / 4)); s = runs[SizeOf(runs) - 1]
-    k = (limit - s) / (before - s)
-    NonLinearTransform("x>" + ToString(s) + "?" + ToString(s) + "+" + ToString(k) + "*(x-" + ToString(s) + "):x", "y")
-    RoundToInt()
-  elseif (tail != "squeeze" && tail != "-")
-    Error("unknown tail " + tail)
-  endif
   SetWidth(width)
   box = GlyphInfo("BBox"); now = GlyphInfo("XProfile", mid)
-  if (tail == "squeeze")
-    Print(target + ": ends at " + ToString(before) + ", in Commit at " + ToString(tx1) + ", halfway " + ToString(half) + ", for its copies at most " + ToString(width - far_right) + "; tail squeezed by " + ToString(k) + " to end at " + ToString(box[2]))
-  endif
   Print(target + ": up " + ToString(up) + ", down " + ToString(down) + ", moved " + ToString(dx) + "; box " + ToString(box) + ", was [" + ToString(tx0) + "," + ToString(ty0) + "," + ToString(tx1) + "," + ToString(ty1) + "]; at y " + ToString(mid) + " " + ToString(now) + ", was " + ToString(was))
 
   todo = todo + target + "|;" + moves + "#"

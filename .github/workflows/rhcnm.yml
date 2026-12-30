@@ -43,8 +43,8 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends fontforge-nox ttfautohint
-          dpkg-query -W fontforge-nox ttfautohint jq
+          sudo apt-get install -y -q --no-install-recommends fontforge-nox ttfautohint libharfbuzz-bin
+          dpkg-query -W fontforge-nox ttfautohint libharfbuzz-bin jq
 
       - uses: randyos-org/setup-zig@bd9719185e5350e25dfaed832f37f7e869f47469  # node24: v2.2.1 on Node.js 24, until upstream releases it
         with:

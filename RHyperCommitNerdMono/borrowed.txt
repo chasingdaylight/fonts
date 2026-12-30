@@ -8,14 +8,12 @@
 # DEPTH     below the baseline: glyph (scaled to the bottom of TARGET) or -
 #           (as ZONE)
 # ALIGN     left (the left side bearing of TARGET kept) or center (its middle)
-# TAIL      squeeze: where the glyph ends right of TARGET, its tail (what lies
-#           right of its stem below the baseline) is squeezed toward the stem
-#           to end halfway between, or where the copy of VARIANTS moved
-#           farthest right ends at the cell edge, whichever is farther left;
-#           or - (left as it is)
+# APART     the gap (in units) smart kerning keeps between TARGET and a glyph
+#           after it that reaches under it below the baseline (settings.ff),
+#           or -
 # VARIANTS  the glyphs of Commit that are TARGET moved (by smart kerning), made
 #           again from the new TARGET with the same move; comma separated, or -
-q U+0071 q x glyph left squeeze q.leftL,q.leftM,q.leftS,q.rightL,q.rightM,q.rightS
+q U+0071 q x glyph left 72 q.leftL,q.leftM,q.leftS,q.rightL,q.rightM,q.rightS
 two U+0032 two figure - center - -
 eight U+0038 eight figure - center - -
 nine U+0039 nine figure - center - -
