@@ -6,7 +6,7 @@ What a coding agent working on this repository needs besides the [readme](README
 
 ## What this is
 
-The fonts that the projects of Chasing Daylight and RandyOS use, kept once here (emanspeaks, 2026-12-22). Zig projects take it through `build.zig.zon`, pinned by hash; pyrandyos as a submodule. A project names files by their paths, so moving a folder breaks it until the project moves its pin and paths.
+The fonts that the projects of Chasing Daylight and RandyOS use, kept once here (emanspeaks, 2026-12-22). Zig projects take it through `build.zig.zon`, pinned by hash, whole or one family from its release archive (#31); pyrandyos as a submodule. A project names files by their paths, so moving a folder breaks it until the project moves its pin and paths.
 
 ## Layout
 
@@ -38,7 +38,7 @@ The fonts that the projects of Chasing Daylight and RandyOS use, kept once here 
 
 ## Git
 
-- `main` and `dev`, as RIPTIDE: work goes on a branch from `dev` and reaches `dev` through a pull request; `main` takes releases through a `dev` to `main` pull request, opened when there is something to release, which emanspeaks merges or which is merged on his word. Tags are his, but for those the workflow of a derived font makes on `main`.
+- `main` and `dev`, as RIPTIDE: work goes on a branch from `dev` and reaches `dev` through a pull request; `main` takes releases through a `dev` to `main` pull request, opened when there is something to release, which emanspeaks merges or which is merged on his word. Tags are his, but for those the workflows make on `main`: the release of a derived font, and `vVERSION`, the release of the family archives (`archives.yml`, `tools/archives.sh`; #31). A version is released once and never changed: a change to a font folder reaches the archives with the next version in `build.zig.zon`, which the Updates pull requests raise, and which is raised on `dev` before a `dev` to `main` pull request that changes a font folder.
 - Agents act as the GitHub App Chasing Daylight Agent (`app-token.sh chasingdaylight`, `app-git.sh chasingdaylight`). Commits: one short line, the AI attribution trailer of the harness.
 - The owner is written `emanspeaks`; `@emanspeaks` only to ask for his input.
 
