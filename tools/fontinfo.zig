@@ -1,14 +1,15 @@
 //! Prints what the checks of a built TrueType font need: its tables, names,
 //! style bits, advance widths, mapped private use code points, GSUB features,
 //! and the outline of each glyph asked for.
-//! Usage: zig run tools/fontinfo.zig -- FONT [GLYPH... | all]
+//! Usage: zig run tools/fontinfo.zig -- FONT [GLYPH... | all | chars]
 //! A GLYPH is a code point (U+0067) or a glyph name the post table lists
 //! beyond the standard Macintosh names (g.cv02). Each prints a line
 //! "glyph GLYPH ID HASH SHAPE XMIN YMIN XMAX YMAX INSTRUCTIONS": the hashes
 //! cover the points and contours, not the instructions, so a hinted glyph
 //! hashes as the unhinted one; SHAPE is the same wherever the glyph is moved
 //! to; INSTRUCTIONS counts the bytes of its hinting. "all" prints
-//! "id ID HASH" for every glyph instead.
+//! "id ID HASH" for every glyph instead, and "chars" "char CODE ID HASH" for
+//! every code point the Unicode cmap maps (CODE as U+0067).
 
 const std = @import("std");
 
@@ -80,6 +81,15 @@ pub fn main(init: std.process.Init) !void {
     if (args.len == 3 and std.mem.eql(u8, args[2], "all")) {
         const glyphs = try font.int(u16, (try font.table("maxp")) + 4);
         for (0..glyphs) |g| try out.print("id {d} {x:0>16}\n", .{ g, (try outline(font, @intCast(g))).hash });
+        try out.flush();
+        return;
+    }
+    if (args.len == 3 and std.mem.eql(u8, args[2], "chars")) {
+        var cp: u21 = 0;
+        while (cp <= 0x10FFFF) : (cp += 1) {
+            const g = try glyphOf(font, cp);
+            if (g != 0) try out.print("char U+{X:0>4} {d} {x:0>16}\n", .{ cp, g, (try outline(font, g)).hash });
+        }
         try out.flush();
         return;
     }

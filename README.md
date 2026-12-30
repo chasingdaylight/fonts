@@ -100,5 +100,6 @@ Built by this repository from the fonts above, by a workflow, and published as t
 | Font | Recipe | Built from | License | Releases |
 | --- | --- | --- | --- | --- |
 | RHyperCommitNerdMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [RHyperCommitNerdMono](RHyperCommitNerdMono/) | Commit Mono 1.143 with the settings emanspeaks chose on its website, `q`, `2`, `8`, and `9` from Atkinson Hyperlegible Mono 2.001, the Nerd Fonts 3.5.1 patch, ttfautohint | SIL OFL 1.1; the Nerd Fonts glyphs under the licenses of their sets | `rhcnm-1.143-r1` and later |
+| RHyperCommitMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [RHyperCommitNerdMono](RHyperCommitNerdMono/) | The same as RHyperCommitNerdMono, without the Nerd Fonts patch | SIL OFL 1.1 | `rhcnm-1.143-r2` and later |
 
 Fonts left out, and why, are on the wiki page [Excluded fonts](https://github.com/chasingdaylight/fonts/wiki/Excluded-fonts).

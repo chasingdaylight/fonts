@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Finds the passed pull request run whose artifact a release publishes in
-# place of building it again, as zfls does (its ci.yml, the job reuse): a run
+# Finds the passed pull request run whose artifacts a release publishes in
+# place of building them again, as zfls does (its ci.yml, the job reuse): a run
 # of WORKFLOW, of a pull request of this repository that the commit SHA merged,
-# that has not expired and recorded in its artifact tested-tree the tree WANT.
+# that has not expired and recorded in its artifact tested-tree the tree WANT,
+# and has every artifact of ARTIFACTS (comma separated), none expired.
 # Prints its id, or nothing. NAMED, when not empty, is taken as it is. With DRY
 # set to true, the pull requests still open count too, for a dry run (see
 # tree).
-# Usage: bash .github/workflows/reuse.sh find WORKFLOW ARTIFACT WANT SHA NAMED DRY
+# Usage: bash .github/workflows/reuse.sh find WORKFLOW ARTIFACTS WANT SHA NAMED DRY
 #        bash .github/workflows/reuse.sh tree DRY
 # tree prints the tree a release of HEAD looks for: that of HEAD, or with DRY
 # true the tree a merge of HEAD into main would have, which is the tree GitHub
@@ -24,8 +25,8 @@ case ${1:-} in
     fi
     ;;
   find)
-    [ $# -eq 7 ] || { echo "usage: bash .github/workflows/reuse.sh find WORKFLOW ARTIFACT WANT SHA NAMED DRY" >&2; exit 2; }
-    workflow=$2 artifact=$3 want=$4 sha=$5 named=$6 dry=$7
+    [ $# -eq 7 ] || { echo "usage: bash .github/workflows/reuse.sh find WORKFLOW ARTIFACTS WANT SHA NAMED DRY" >&2; exit 2; }
+    workflow=$2 artifacts=$3 want=$4 sha=$5 named=$6 dry=$7
     repo=$GITHUB_REPOSITORY
     if [ -n "$named" ]; then
       echo "the artifact of run $named, as named" >&2
@@ -50,7 +51,15 @@ case ${1:-} in
       fi
       names=" $(gh api "repos/$repo/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.expired | not) | .name] | join(" ")') "
       case $names in *" tested-tree "*) ;; *) echo "run $id: no tested-tree" >&2; continue ;; esac
-      case $names in *" $artifact "*) ;; *) echo "run $id: no $artifact, or it expired" >&2; continue ;; esac
+      missing=
+      IFS=, read -r -a wanted <<<"$artifacts"
+      for artifact in "${wanted[@]}"; do
+        case $names in *" $artifact "*) ;; *) missing="$missing $artifact" ;; esac
+      done
+      if [ -n "$missing" ]; then
+        echo "run $id: no$missing, or expired" >&2
+        continue
+      fi
       rm -rf "$work/marker"
       gh run download "$id" -R "$repo" -n tested-tree -D "$work/marker" >&2 || continue
       got=$(cat "$work/marker/tested-tree.txt")

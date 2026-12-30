@@ -2,12 +2,19 @@
 # .sfd of borrow.ff, or an .otf of upstream), as the website does
 # (src/js/download_wizard.js), names it as one style of a family, and writes it
 # as TrueType, as its hinting notes do (src/txt/ttfautohint.txt).
-# Usage: fontforge -lang=ff -script settings.ff IN OUT.ttf FAMILY STYLE CVS SSS APART
-# STYLE: Regular, Italic, Bold or Bold Italic. CVS: the alternates to bake in,
-# in the order the website takes them (cv11 first); SSS: the features to turn
-# on in calt. Comma separated; "-" for none. APART: "TARGET:GAP" (below), or -.
+# Usage: fontforge -lang=ff -script settings.ff IN OUTS FAMILIES STYLE CVS SSS APART
+# OUTS and FAMILIES: the .ttf files to write and the family each is named for,
+# comma separated, one family for each file. STYLE: Regular, Italic, Bold or
+# Bold Italic. CVS: the alternates to bake in, in the order the website takes
+# them (cv11 first); SSS: the features to turn on in calt. Comma separated; "-"
+# for none. APART: "TARGET:GAP" (below), or -.
 if ($argc != 8)
-  Error("usage: settings.ff IN OUT.ttf FAMILY STYLE CVS SSS APART")
+  Error("usage: settings.ff IN OUTS FAMILIES STYLE CVS SSS APART")
+endif
+outs = StrSplit($2, ",")
+families = StrSplit($3, ",")
+if (SizeOf(outs) != SizeOf(families))
+  Error("settings.ff: " + ToString(SizeOf(outs)) + " files for " + ToString(SizeOf(families)) + " families")
 endif
 # FontForge crashes on chained indexing (a[i][j]), so each element of an array
 # goes through a variable of its own.
@@ -241,13 +248,13 @@ if ($7 != "-")
     rules = rules + " sub [" + all + "] [" + from + "]' lookup apartNeighbor;"
   endif
   fea = fea + " lookup apart { " + rules + " } apart; feature calt { lookup apart; } calt;"
-  WriteStringToFile(fea, $2 + ".fea")
-  MergeFeature($2 + ".fea")
+  WriteStringToFile(fea, outs[0] + ".fea")
+  MergeFeature(outs[0] + ".fea")
 endif
 
 # The names and style bits of one member of a style group of four, as the
-# website sets them, with the Regular bit set for Regular.
-family = $3
+# website sets them, with the Regular bit set for Regular; the same font is
+# written once for each family.
 style = $4
 compact = StrJoin(StrSplit(style, " "), "")
 ps_weight = "Regular"
@@ -267,16 +274,21 @@ endif
 if (stylemap == 0)
   stylemap = 0x40
 endif
-SetFontNames(family + "-" + compact, family, family + " " + style, ps_weight)
-SetTTFName(0x409, 1, family)
-SetTTFName(0x409, 2, style)
-SetTTFName(0x409, 3, GetTTFName(0x409, 5) + ";" + family + "-" + compact)
-SetTTFName(0x409, 4, family + " " + style)
-SetTTFName(0x409, 6, family + "-" + compact)
-SetTTFName(0x409, 16, family)
-SetTTFName(0x409, 17, style)
 SetOS2Value("Weight", weight)
 SetOS2Value("StyleMap", stylemap)
 SetMacStyle(macstyle)
-
-Generate($2)
+version = GetTTFName(0x409, 5)
+f = 0
+while (f < SizeOf(outs))
+  family = families[f]
+  SetFontNames(family + "-" + compact, family, family + " " + style, ps_weight)
+  SetTTFName(0x409, 1, family)
+  SetTTFName(0x409, 2, style)
+  SetTTFName(0x409, 3, version + ";" + family + "-" + compact)
+  SetTTFName(0x409, 4, family + " " + style)
+  SetTTFName(0x409, 6, family + "-" + compact)
+  SetTTFName(0x409, 16, family)
+  SetTTFName(0x409, 17, style)
+  Generate(outs[f])
+  f++
+endloop
