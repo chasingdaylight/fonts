@@ -4,20 +4,44 @@ name: RHyperCommitNerdMono
 
 # Builds RHyperCommitNerdMono (recipe in RHyperCommitNerdMono/) from
 # text-fonts/commit-mono/ and text-fonts/atkinson-hyperlegible-mono/ and checks
-# it, for every push that changes the recipe, its sources or this workflow, and
-# keeps the fonts as an artifact. On main, a build whose release
-# (RHyperCommitNerdMono/release.txt) has no tag yet is published: the workflow
-# makes the tag and the GitHub release with the fonts.
+# it, for every push and every pull request into main that changes the recipe,
+# its sources or this workflow, and keeps the fonts as an artifact. On main, a
+# build whose release (RHyperCommitNerdMono/release.txt) has no tag yet is
+# published: the workflow makes the tag and the GitHub release with the fonts.
+#
+# Reuse, as zfls does: every run that builds and checks records the git tree it
+# built (the artifact tested-tree). A release publishes the fonts of the passed
+# run of the pull request it merged (the dev to main pull request) when that
+# run built exactly the tree being released, instead of building them again;
+# GitHub tests the merge of a pull request into main, whose tree is that of the
+# merge commit. Without one (main moved on after the run, a pull request a
+# workflow opened, an expired artifact) it builds and checks them itself. By
+# hand, reuse_run names the run to take, and dry_run goes through a release of
+# the branch as if it were merged into main (finding the run, downloading its
+# fonts, checking them against SHA256SUMS) and publishes nothing.
 
 on:
   push:
-    paths:
+    paths: &paths
       - text-fonts/commit-mono/**
       - text-fonts/atkinson-hyperlegible-mono/**
       - RHyperCommitNerdMono/**
       - tools/fontinfo.zig
       - .github/workflows/rhcnm.yml
+      - .github/workflows/reuse.sh
+  pull_request:
+    branches: [main]
+    paths: *paths
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Go through a release as if this branch were merged into main, and publish nothing
+        type: boolean
+        default: false
+      reuse_run:
+        description: The id of a passed run whose fonts to take (on main, or with dry_run)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -33,8 +57,82 @@ env:
   ZIG_VERSION: 0.17.1
 
 jobs:
+  tree:
+    name: Tree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tree: ${{ steps.tree.outputs.tree }}
+      want: ${{ steps.tree.outputs.want }}
+      release: ${{ steps.tree.outputs.release }}
+      reuse: ${{ steps.tree.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Tree and release
+        id: tree
+        env:
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          tag=$(cat RHyperCommitNerdMono/release.txt)
+          tree=$(git rev-parse 'HEAD^{tree}')
+          want=$(bash .github/workflows/reuse.sh tree "${DRY_RUN:-false}")
+          # a release: on main (published if its revision has no tag yet, and then
+          # looking for a run to reuse), or a dry run
+          release=false reuse=false
+          if [ "${DRY_RUN:-false}" = true ]; then
+            release=true reuse=true
+          elif [ "$EVENT" != pull_request ] && [ "$GITHUB_REF" = refs/heads/main ]; then
+            release=true
+            git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null || reuse=true
+          fi
+          {
+            echo "tree=$tree"
+            echo "want=$want"
+            echo "release=$release"
+            echo "reuse=$reuse"
+          } >>"$GITHUB_OUTPUT"
+          echo "$tag at $GITHUB_SHA (tree $tree); release: $release, reuse: $reuse, of the tree $want" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  reuse:
+    name: Find checked fonts
+    needs: tree
+    if: needs.tree.outputs.reuse == 'true' || inputs.reuse_run != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      run_id: ${{ steps.find.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Look for a passed pull request run of this tree
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: ${{ needs.tree.outputs.want }}
+          NAMED: ${{ inputs.reuse_run }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          id=$(bash .github/workflows/reuse.sh find rhcnm.yml rhcnm "$WANT" "$GITHUB_SHA" "$NAMED" "${DRY_RUN:-false}")
+          echo "run_id=$id" >>"$GITHUB_OUTPUT"
+          if [ -n "$id" ]; then
+            echo "Releasing the fonts of run $id." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No passed pull request run built this tree; building and checking it here." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
   build:
     name: Build
+    needs: [tree, reuse]
+    # reuse is skipped unless releasing, and its failure only means building
+    if: ${{ !cancelled() && needs.tree.result == 'success' && needs.reuse.outputs.run_id == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -54,7 +152,11 @@ jobs:
         run: bash RHyperCommitNerdMono/build.sh "$RUNNER_TEMP/rhcnm"
 
       - name: Check
-        run: bash RHyperCommitNerdMono/check.sh "$RUNNER_TEMP/rhcnm"
+        env:
+          TREE: ${{ needs.tree.outputs.tree }}
+        run: |
+          bash RHyperCommitNerdMono/check.sh "$RUNNER_TEMP/rhcnm"
+          echo "$TREE" >"$RUNNER_TEMP/tested-tree.txt"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -62,13 +164,23 @@ jobs:
           path: ${{ runner.temp }}/rhcnm/fonts
           if-no-files-found: error
 
+      # what this run built and checked, for a release to find
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-tree
+          path: ${{ runner.temp }}/tested-tree.txt
+          if-no-files-found: error
+
   release:
     name: Release
-    needs: build
-    if: github.ref == 'refs/heads/main'
+    needs: [tree, reuse, build]
+    if: >-
+      ${{ !cancelled() && needs.tree.outputs.release == 'true'
+      && (needs.reuse.outputs.run_id != '' || needs.build.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,8 +189,23 @@ jobs:
         with:
           name: rhcnm
           path: ${{ runner.temp }}/rhcnm
+          run-id: ${{ needs.reuse.outputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
+
+      # the files the run built and checked, and only those
+      - name: Verify
+        env:
+          RUN: ${{ needs.reuse.outputs.run_id || github.run_id }}
+        run: |
+          cd "$RUNNER_TEMP/rhcnm"
+          sha256sum -c --quiet SHA256SUMS
+          diff <(find . -type f ! -name SHA256SUMS | sed 's#^\./##' | LC_ALL=C sort) <(sed 's/^[0-9a-f]*  //' SHA256SUMS | LC_ALL=C sort)
+          [ "$(find . -maxdepth 1 -name '*.ttf' | wc -l)" = 4 ] || { echo "::error::not the four fonts"; exit 1; }
+          echo "the fonts of run $RUN, as its SHA256SUMS gives them:" | tee -a "$GITHUB_STEP_SUMMARY"
+          grep '\.ttf$' SHA256SUMS | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Release
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -91,3 +218,7 @@ jobs:
           zip -q -r "$tag.zip" .
           notes="RHyperCommitNerdMono: Commit Mono ${tag#rhcnm-} with the settings of RHyperCommitNerdMono/settings.json, q, 2, 8, and 9 from Atkinson Hyperlegible Mono 2.001 (RHyperCommitNerdMono/borrowed.txt) with the small figures of RHyperCommitNerdMono/small.txt made from them, the Nerd Fonts 3.5.1 glyphs (Mono), and TrueType hinting by ttfautohint. Built from $GITHUB_SHA; see RHyperCommitNerdMono/README.md."
           gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" --notes "$notes" ./*.ttf "$tag.zip" SHA256SUMS
+
+      - name: Dry run
+        if: ${{ inputs.dry_run }}
+        run: echo "A dry run; nothing published." | tee -a "$GITHUB_STEP_SUMMARY"
