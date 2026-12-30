@@ -247,7 +247,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag=$(cat RHyperCommitNerdMono/release.txt)
-          if gh release view "$tag" >/dev/null 2>&1; then
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "$tag is released already; raise the revision in RHyperCommitNerdMono/release.txt for a new release"
             exit 0
           fi
