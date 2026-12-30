@@ -10,7 +10,7 @@ The fonts that the projects of Chasing Daylight and RandyOS use, kept once here 
 
 - `icon-fonts/NAME/` for icon sets, `text-fonts/NAME/` for text fonts, `nerd-fonts/NAME/` for releases of Nerd Fonts (`symbols-only`, `glyphnames`); one folder per family, and per major version where both stay in use (`font-awesome-5`, `font-awesome-6`). Folder names are lower case (emanspeaks, 2026-12-29).
 - No patched Nerd Fonts: programs take the icons of Nerd Fonts from Symbols Nerd Font as a fallback font, and the plain text font from `text-fonts/` (emanspeaks, 2026-12-29).
-- A derived font has its recipe at the top, in a folder named with the full name of the font, which begins with a capital letter (`RHyperCommitNerdMono/`).
+- A derived font has its recipe at the top, in a folder named with the full name of the font, which begins with a capital letter (`RHyperCommitNerdMono/`); a font made by the same recipe shares the folder (RHyperCommitMono, the same font without the Nerd Fonts glyphs).
 
 ## Rules for the fonts
 
@@ -30,8 +30,8 @@ The fonts that the projects of Chasing Daylight and RandyOS use, kept once here 
 
 ## Derived fonts
 
-- A derived font is one this repository builds from its folders, on the request of emanspeaks (RHyperCommitNerdMono, from `text-fonts/commit-mono/` with four glyphs of `text-fonts/atkinson-hyperlegible-mono/`, and the Nerd Fonts patch from its Docker image; emanspeaks, 2026-12-29). Its recipe folder holds our own files (settings, build and check scripts, a readme with its licenses) and no `PROVENANCE.md`; it is named in the lists of our own folders in `tools/check.sh`, `.editorconfig`, `.gitattributes`, `.markdownlint-cli2.jsonc`, and `.github/workflows/spelling.sh`. cspell checks its readme because its name begins with a capital letter.
-- Its fonts are built by a workflow, never by hand and never committed: built and checked for every push and every pull request into `main` that changes the recipe, kept as an artifact, and on `main` published as a GitHub release whose tag the workflow makes (`rhcnm-1.143-r1`: the version of upstream and the revision of the recipe, from `release.txt`; workflow, artifact, and tag take the short form of the name). A change to a derived font raises its revision.
+- A derived font is one this repository builds from its folders, on the request of emanspeaks (RHyperCommitNerdMono, from `text-fonts/commit-mono/` with four glyphs of `text-fonts/atkinson-hyperlegible-mono/`, and the Nerd Fonts patch from its Docker image; emanspeaks, 2026-12-29; and RHyperCommitMono, the same without the patch; emanspeaks, 2026-12-30). Its recipe folder holds our own files (settings, build and check scripts, a readme with its licenses) and no `PROVENANCE.md`; it is named in the lists of our own folders in `tools/check.sh`, `.editorconfig`, `.gitattributes`, `.markdownlint-cli2.jsonc`, and `.github/workflows/spelling.sh`. cspell checks its readme because its name begins with a capital letter.
+- Its fonts are built by a workflow, never by hand and never committed: built and checked for every push and every pull request into `main` that changes the recipe, kept as an artifact, and on `main` published as a GitHub release whose tag the workflow makes (`rhcnm-1.143-r1`: the version of upstream and the revision of the recipe, from `release.txt`; workflow, artifact, and tag take the short form of the name; one release holds the fonts of one recipe, RHyperCommitNerdMono and RHyperCommitMono under the tag `rhcnm-`, each in an archive and an artifact of its own, named by its short name). A change to a derived font raises its revision.
 - Its name is its own, never a reserved font name of upstream. Its tools are called by its bash scripts: FontForge in its native scripting language (`fontforge -lang=ff`), ttfautohint, Docker images pinned by digest, and `tools/fontinfo.zig` for the checks.
 
 ## Git
