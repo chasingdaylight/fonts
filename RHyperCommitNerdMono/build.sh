@@ -14,7 +14,6 @@
 # glyphs (commit), and without settings or borrowed glyphs (plain). Needs
 # fontforge (with native scripting), ttfautohint, jq, docker, and Zig (ZIG
 # names it; zig by default) for tools/fontinfo.zig.
-# cspell:ignore rhcm
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)

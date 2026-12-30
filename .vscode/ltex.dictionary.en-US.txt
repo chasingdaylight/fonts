@@ -62,6 +62,7 @@ RandyOS
 rdio
 Redux
 rgui
+rhcm
 rhcnm
 rstd
 scribd

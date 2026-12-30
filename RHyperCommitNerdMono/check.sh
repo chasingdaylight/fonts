@@ -13,7 +13,6 @@
 # every problem and exits 1 if there was one.
 # Usage: bash RHyperCommitNerdMono/check.sh OUT (the OUT of build.sh); ZIG
 # names the Zig to run tools/fontinfo.zig with (zig by default).
-# cspell:ignore rhcm
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
