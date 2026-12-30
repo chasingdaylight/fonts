@@ -1,6 +1,6 @@
 # fonts
 
-<!-- cspell:ignore rhcnm ttfautohint googlefonts -->
+<!-- cspell:ignore rhcnm ttfautohint googlefonts kamalmostafa jhf -->
 
 Fonts shared by the projects of Chasing Daylight and RandyOS, kept once here instead of copied into each project. Each font is as its upstream publishes it, unchanged, with its license and a `PROVENANCE.md` that says where it came from and gives the SHA-256 of every file.
 
@@ -64,12 +64,15 @@ In `text-fonts/`.
 | [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) | [atkinson-hyperlegible-mono](text-fonts/atkinson-hyperlegible-mono/) | 2.001 (untagged, 154d503) | SIL OFL 1.1 |
 | [Commit Mono](https://github.com/eigilnikolajsen/commit-mono) | [commit-mono](text-fonts/commit-mono/) | 1.143 (FontLab exports, ecd81cd) | SIL OFL 1.1 |
 | [Droid Sans Fallback](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/fonts/) | [droid-sans-fallback](text-fonts/droid-sans-fallback/) | 2.55b (untagged, 1099b17) | Apache 2.0 |
+| [Hershey Fonts](https://github.com/kamalmostafa/hershey-fonts) (stroke fonts, `.jhf`) | [hershey](text-fonts/hershey/) | untagged, 3cb4789 | Hershey Font License (acknowledgments distributed with the data) |
 | [IBM Plex Mono](https://github.com/IBM/plex) | [ibm-plex-mono](text-fonts/ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name |
 | [IBM Plex Sans](https://github.com/IBM/plex) | [ibm-plex-sans](text-fonts/ibm-plex-sans/) | 2.0.0 | SIL OFL 1.1, reserved font name |
 | [IBM Plex Serif](https://github.com/IBM/plex) | [ibm-plex-serif](text-fonts/ibm-plex-serif/) | 2.0.0 | SIL OFL 1.1, reserved font name |
 | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | [jetbrains-mono](text-fonts/jetbrains-mono/) | 2.304 | SIL OFL 1.1 |
 | [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) (`COLR` version 1) | [noto-color-emoji](text-fonts/noto-color-emoji/) | 2.057, Emoji 18.0 (1ffdd21) | SIL OFL 1.1 |
 | [Ubuntu](https://design.ubuntu.com/font) | [ubuntu](text-fonts/ubuntu/) | 0.83 | Ubuntu Font Licence 1.0 |
+
+The Hershey Fonts are stroke fonts: each glyph is a list of points, in the `.jhf` format, that a project draws itself. Ship `hershey-fonts/hershey.txt` with them; it holds the acknowledgments their license requires.
 
 ## Nerd Fonts
 
