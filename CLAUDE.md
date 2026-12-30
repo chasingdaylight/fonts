@@ -1,6 +1,6 @@
 # Notes for coding agents
 
-<!-- cspell:ignore rhcnm ttfautohint -->
+<!-- cspell:ignore rhcnm ttfautohint jhf -->
 
 What a coding agent working on this repository needs besides the [readme](README.md). Its setup follows RIPTIDE (`riptide-editor/riptide`): when something here is missing, do it as the `CLAUDE.md` of RIPTIDE says.
 
@@ -16,9 +16,9 @@ The fonts that the projects of Chasing Daylight and RandyOS use, kept once here 
 
 ## Rules for the fonts
 
-- A folder holds the files of upstream unchanged, at the paths upstream gives them, from a tagged release (or a commit, where upstream tags none). Never rename, subset, convert, or regenerate a font: several have a reserved font name. Where upstream publishes SVG images and no font (`entypo-plus`, `maki`), the folder holds the SVG files.
+- A folder holds the files of upstream unchanged, at the paths upstream gives them, from a tagged release (or a commit, where upstream tags none). Never rename, subset, convert, or regenerate a font: several have a reserved font name. Where upstream publishes SVG images and no font (`entypo-plus`, `maki`), the folder holds the SVG files; where it publishes stroke data (`hershey`, `.jhf` files), the data files.
 - Each folder has the license as upstream gives it and a `PROVENANCE.md` like the others: upstream, release, download, date, license, license files, `Track` line, files kept, and the SHA-256 of every file (`bash tools/sums.sh FOLDER` prints that block). Where upstream names a license without its text, the text from its steward is added and `PROVENANCE.md` says so.
-- Licenses taken as they are: SIL OFL 1.1, CC BY, CC BY-SA, CC0, MIT, Apache 2.0, ISC, and the Ubuntu Font Licence 1.0 (emanspeaks, 2026-12-22). Where upstream states its license loosely, `PROVENANCE.md` quotes each source word for word. Anything else, anything unclear, or a font without an identifiable upstream is not added: it goes to emanspeaks, and his decision goes on the wiki page [Excluded fonts](https://github.com/chasingdaylight/fonts/wiki/Excluded-fonts). Never a proprietary font.
+- Licenses taken as they are: SIL OFL 1.1, CC BY, CC BY-SA, CC0, MIT, Apache 2.0, ISC, and the Ubuntu Font Licence 1.0 (emanspeaks, 2026-12-22); for the Hershey Fonts, the Hershey Font License, with the data and its license files only and none of the GPL code of upstream (emanspeaks, 2026-12-29; #26). Where upstream states its license loosely, `PROVENANCE.md` quotes each source word for word. Anything else, anything unclear, or a font without an identifiable upstream is not added: it goes to emanspeaks, and his decision goes on the wiki page [Excluded fonts](https://github.com/chasingdaylight/fonts/wiki/Excluded-fonts). Never a proprietary font.
 - Brand logos are kept only where the license of upstream lets the font be redistributed as is, with the trademark notice of upstream; using a logo is the responsibility of each project (emanspeaks, 2026-12-22).
 - Downloads come from the upstreams themselves, into a scratch folder; nothing downloaded is run. Where the download of upstream is gone, the copy of the Internet Archive of that very file is taken, with its capture date and hash; a copy repackaged by anyone else waits for emanspeaks.
 - Each icon set keeps the name map of upstream (CSS, JSON, a code point list); the readme names it.
