@@ -7,8 +7,8 @@
 - License: MIT, as the repository's `LICENSE` gives it for its own files outside folders with a license of their own ("Source files not in folders containing an explicit license are using the MIT License (MIT)"); `glyphnames.json` is one of those, at the root
 - License files: `LICENSE`
 - Track: `tags ryanoasis/nerd-fonts ^v[0-9]+\.[0-9]+\.[0-9]+$ v3.5.1`
-- Files: `glyphnames.json` gives every icon glyph the Nerd Fonts patch in, by its name (`cod-account`, for one) with its code point; the same for every family under `nerd-fonts/`.
-- Notes: The name map for the Nerd Fonts folders, whose release archives carry none. Taken from the same release as the fonts.
+- Files: `glyphnames.json` gives every icon glyph the Nerd Fonts patch in, by its name (`cod-account`, for one) with its code point, the code points of Symbols Nerd Font ([`symbols-only`](../symbols-only/)) and of every font Nerd Fonts patches.
+- Notes: The name map of [`symbols-only`](../symbols-only/), whose release archive carries none. Taken from the same release.
 - pyrandyos had: none.
 
 ## SHA-256

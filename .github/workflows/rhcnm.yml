@@ -3,17 +3,17 @@ name: RHyperCommitNerdMono
 # cspell:ignore rhcnm ttfautohint
 
 # Builds RHyperCommitNerdMono (recipe in RHyperCommitNerdMono/) from
-# commit-mono/ and atkinson-hyperlegible-mono/ and checks it, for every push
-# that changes the recipe, its sources or this workflow, and keeps the fonts as
-# an artifact. On main, a build whose release (RHyperCommitNerdMono/release.txt)
-# has no tag yet is published: the workflow makes the tag and the GitHub
-# release with the fonts.
+# text-fonts/commit-mono/ and text-fonts/atkinson-hyperlegible-mono/ and checks
+# it, for every push that changes the recipe, its sources or this workflow, and
+# keeps the fonts as an artifact. On main, a build whose release
+# (RHyperCommitNerdMono/release.txt) has no tag yet is published: the workflow
+# makes the tag and the GitHub release with the fonts.
 
 on:
   push:
     paths:
-      - commit-mono/**
-      - atkinson-hyperlegible-mono/**
+      - text-fonts/commit-mono/**
+      - text-fonts/atkinson-hyperlegible-mono/**
       - RHyperCommitNerdMono/**
       - tools/fontinfo.zig
       - .github/workflows/rhcnm.yml

@@ -76,8 +76,8 @@ declare -A borrowed=()
 for g in "${targets[@]}"; do borrowed[$g]=1; done
 
 # both notices, as the fonts of upstream give them
-notice_commit=$(value name0 "$(fontinfo "$root/commit-mono/src/fonts/fontlab/CommitMonoV143-400Regular.otf")")
-notice_atk=$(value name0 "$(fontinfo "$root/atkinson-hyperlegible-mono/fonts/otf/AtkinsonHyperlegibleMono-Regular.otf")")
+notice_commit=$(value name0 "$(fontinfo "$root/text-fonts/commit-mono/src/fonts/fontlab/CommitMonoV143-400Regular.otf")")
+notice_atk=$(value name0 "$(fontinfo "$root/text-fonts/atkinson-hyperlegible-mono/fonts/otf/AtkinsonHyperlegibleMono-Regular.otf")")
 
 for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|700|33|3"; do
   IFS='|' read -r style weight fs mac <<<"$entry"

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # For each font folder whose upstream has a newer release (tools/updates.sh),
-# opens one pull request into main from the branch <font>-updates-<version>,
-# carrying the next patch version, and starts the Check workflow on it; for a
-# release whose license changed, opens an issue for emanspeaks instead. Skips
+# opens one pull request into main from the branch <font>-updates-<version>
+# (<font> the folder name without its group), carrying the next patch version,
+# and starts the Check workflow on it; for a release whose license changed,
+# opens an issue for emanspeaks instead. Skips
 # a font and version that already has its pull request or issue, open or
 # closed. Run on a clean checkout of main, by the Updates workflow.
 # Usage: bash tools/update-prs.sh [--dry-run]   (--dry-run opens nothing)
@@ -67,8 +68,10 @@ open_issue() {
 failed=0
 while read -r st name tag; do
   ver=$(version_of "$(track "$name" | cut -d' ' -f1)" "${tag:-}")
-  branch="${name//\//-}-updates-$ver"
-  title="$name $ver: the license changed"
+  # by the folder name without its group, so a moved folder keeps its history
+  font=${name##*/}
+  branch="$font-updates-$ver"
+  title="$font $ver: the license changed"
   case $st in
     current) echo "$name: current ($tag)" ;;
     unreachable) echo "$name: upstream cannot be read; skipped" >&2 ;;
