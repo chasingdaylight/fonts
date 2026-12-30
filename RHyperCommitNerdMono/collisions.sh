@@ -14,17 +14,23 @@ here=$(cd "$(dirname "$0")" && pwd)
 font=$1 target=$2 code=$3 gap=$4 work=$5
 mkdir -p "$work"
 
-chars=(" ")
-for ((c = 33; c < 127; c++)); do chars+=("$(printf %b "\\0$(printf %03o "$c")")"); done
 char=$(printf %b "\\u${code#U+}")
-for b in "${chars[@]}"; do
-  printf '%s\n' "$char$b"
-  for a in "${chars[@]}"; do printf '%s\n' "$a$char$b" "$char$b$a"; done
-  for a in "${chars[@]}"; do for c in "${chars[@]}"; do printf '%s\n' "$a$char$b$c"; done; done
-done >"$work/texts.txt"
+# every text, written by awk, which does it far faster than a shell loop
+CHAR=$char awk 'BEGIN {
+  q = ENVIRON["CHAR"]; n = 0; chars[n++] = " "
+  for (c = 33; c < 127; c++) chars[n++] = sprintf("%c", c)
+  for (i = 0; i < n; i++) {
+    b = q chars[i]; print b
+    for (j = 0; j < n; j++) print chars[j] b "\n" b chars[j]
+    for (j = 0; j < n; j++) for (k = 0; k < n; k++) print chars[j] b chars[k]
+  }
+}' >"$work/texts.txt"
 
-hb-shape --text-file="$work/texts.txt" --no-clusters --no-positions "$font" | sed 's/^\[//; s/\]$//' >"$work/on.txt"
+# with calt on and off at once
+hb-shape --text-file="$work/texts.txt" --no-clusters --no-positions "$font" | sed 's/^\[//; s/\]$//' >"$work/on.txt" &
+on=$!
 hb-shape --text-file="$work/texts.txt" --no-clusters --no-positions --features=-calt "$font" | sed 's/^\[//; s/\]$//' >"$work/off.txt"
+wait "$on"
 # the pairs of a form of TARGET and the glyph after it, with calt on and off
 paste "$work/on.txt" "$work/off.txt" | awk -F'\t' -v t="$target" '{
   n = split($1, on, "|"); m = split($2, off, "|")

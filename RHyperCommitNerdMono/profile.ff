@@ -2,6 +2,8 @@
 # the leftmost and rightmost ink of each row: "NAME Y LEFT RIGHT", Y from
 # $3 to $4 by $5.
 Open($1)
+# a compacted encoding, since GlyphInfo looks through every slot of it
+Reencode("compacted")
 names = StrSplit(LoadStringFromFile($2), " ")
 i = 0
 while (i < SizeOf(names))
