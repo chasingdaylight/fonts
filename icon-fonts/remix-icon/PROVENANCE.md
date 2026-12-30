@@ -6,9 +6,9 @@
 - Fetched: 2026-12-22
 - License: Apache 2.0 (`License`, with the full text)
 - License files: `License`
-- Track: `tags Remix-Design/RemixIcon ^v[0-9]+\.[0-9]+\.[0-9]+$ v4.8.0`
+- Track: `tags Remix-Design/RemixIcon ^v4\.[0-8]\.[0-9]+$ v4.8.0`
 - Files: `fonts/remixicon.ttf` is the font; `fonts/remixicon.css` gives each icon's name and code point.
-- Notes: The last release under Apache 2.0. The latest, 4.9.1, and 4.9.0 are under the Remix Icon License v1.0, which this repository does not take as it is: see the readme ("Not included") and #3. `tools/updates.sh` reports them as a license change.
+- Notes: The last release under Apache 2.0. 4.9.0 and later are under the Remix Icon License v1.0, which this repository does not take (emanspeaks, 2026-12-22; #3 and the wiki page [Excluded fonts](https://github.com/chasingdaylight/fonts/wiki/Excluded-fonts)). So the `Track` line follows only 4.0 to 4.8, and `tools/updates.sh` reports no later release (#25).
 - pyrandyos had: version 2.5.0 through QtAwesome (`spyder-ide/qtawesome` at b79946412c7ba58c739082634c8d67f99773cc4b), `remixicon-2.5.0.ttf` and a map QtAwesome generated.
 
 ## SHA-256
