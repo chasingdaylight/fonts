@@ -1,7 +1,5 @@
 # Symbols Nerd Font
 
-<!-- cspell:ignore fontconfig -->
-
 - Upstream: https://github.com/ryanoasis/nerd-fonts (Nerd Fonts)
 - Release: 3.5.1 (tag and release `v3.5.1`, commit b894ea7803af6aade63d60a4381e006098ec9c4d, 2026-08-21).
 - Downloaded from: https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/NerdFontsSymbolsOnly.tar.xz (SHA-256 01172f37db8543edb102e5cb5c64101c9f4686630804d49b419aa07b23a69996, as GitHub gives it), the files at their paths in the archive.

@@ -1,7 +1,5 @@
 # fonts
 
-<!-- cspell:ignore rhcnm ttfautohint googlefonts kamalmostafa jhf -->
-
 Fonts shared by the projects of Chasing Daylight and RandyOS, kept once here instead of copied into each project. Each font is as its upstream publishes it, unchanged, with its license and a `PROVENANCE.md` that says where it came from and gives the SHA-256 of every file.
 
 Each font is under its own license, in its folder. The [LICENSE](LICENSE) of the repository (MIT) covers only its own scripts and text. Some icon sets hold brand logos, which are the trademarks of their owners; using a logo is the responsibility of each project.
