@@ -1,0 +1,166 @@
+# Applies settings of the customizer on commitmono.com to one of its fonts, as
+# the website does (src/js/download_wizard.js), names it as one style of a
+# family, and writes it as TrueType, as its hinting notes do
+# (src/txt/ttfautohint.txt).
+# Usage: fontforge -lang=ff -script settings.ff IN.otf OUT.ttf FAMILY STYLE CVS SSS
+# STYLE: Regular, Italic, Bold or Bold Italic. CVS: the alternates to bake in,
+# in the order the website takes them (cv11 first); SSS: the features to turn
+# on in calt. Comma separated; "-" for none.
+if ($argc != 7)
+  Error("usage: settings.ff IN.otf OUT.ttf FAMILY STYLE CVS SSS")
+endif
+# FontForge crashes on chained indexing (a[i][j]), so each element of an array
+# goes through a variable of its own.
+Open($1)
+lookups = GetLookups("GSUB")
+alternates = $5
+features = $6
+
+# An alternate swaps the outlines of each glyph and its substitute in the
+# lookups of the alternate, so that a character keeps its glyph and features.
+if (alternates != "-")
+  cvs = StrSplit(alternates, ",")
+  SetCharCnt(CharCnt() + 1)
+  spare = CharCnt() - 1
+  c = 0
+  while (c < SizeOf(cvs))
+    found = 0
+    l = 0
+    while (l < SizeOf(lookups))
+      info = GetLookupInfo(lookups[l])
+      tags = info[2]
+      hit = 0
+      t = 0
+      while (t < SizeOf(tags))
+        tag = tags[t]
+        if (tag[0] == cvs[c])
+          hit = 1
+        endif
+        t++
+      endloop
+      if (hit)
+        subtables = GetLookupSubtables(lookups[l])
+        s = 0
+        while (s < SizeOf(subtables))
+          pairs = ""
+          SelectAll()
+          foreach
+            subs = GetPosSub(subtables[s])
+            p = 0
+            while (p < SizeOf(subs))
+              sub = subs[p]
+              if (sub[1] == "Substitution")
+                pairs = pairs + GlyphInfo("Name") + " " + sub[2] + ";"
+              endif
+              p++
+            endloop
+          endloop
+          lines = StrSplit(pairs, ";")
+          i = 0
+          while (i < SizeOf(lines))
+            if (lines[i] != "")
+              pair = StrSplit(lines[i], " ")
+              Select(pair[0]); Copy(); Select(spare); Paste()
+              Select(pair[1]); Copy(); Select(pair[0]); Paste()
+              Select(spare); Copy(); Select(pair[1]); Paste()
+              found++
+            endif
+            i++
+          endloop
+          s++
+        endloop
+      endif
+      l++
+    endloop
+    if (found == 0)
+      Error("no substitutions for " + cvs[c])
+    endif
+    Print(cvs[c] + ": " + ToString(found) + " pairs swapped")
+    c++
+  endloop
+  Select(spare)
+  Clear()
+  DetachAndRemoveGlyphs()
+  SetCharCnt(CharCnt() - 1)
+endif
+
+# A feature adds calt to its lookups, for the same scripts and languages.
+# Found first and changed after: changing a lookup while reading its features
+# crashes FontForge.
+if (features != "-")
+  sss = StrSplit(features, ",")
+  todo = ";"
+  k = 0
+  while (k < SizeOf(sss))
+    found = 0
+    l = 0
+    while (l < SizeOf(lookups))
+      info = GetLookupInfo(lookups[l])
+      tags = info[2]
+      t = 0
+      while (t < SizeOf(tags))
+        tag = tags[t]
+        if (tag[0] == sss[k] && Strstr(todo, ";" + ToString(l) + ":") < 0)
+          todo = todo + ToString(l) + ":" + ToString(t) + ";"
+          found++
+        endif
+        t++
+      endloop
+      l++
+    endloop
+    if (found == 0)
+      Error("no lookups for " + sss[k])
+    endif
+    Print(sss[k] + ": " + ToString(found) + " lookups into calt")
+    k++
+  endloop
+  items = StrSplit(todo, ";")
+  i = 0
+  while (i < SizeOf(items))
+    if (items[i] != "")
+      at = StrSplit(items[i], ":")
+      l = Strtol(at[0])
+      info = GetLookupInfo(lookups[l])
+      tags = info[2]
+      tag = tags[Strtol(at[1])]
+      SetFeatureList(lookups[l], tags + [["calt", tag[1]]])
+    endif
+    i++
+  endloop
+endif
+
+# The names and style bits of one member of a style group of four, as the
+# website sets them, with the Regular bit set for Regular.
+family = $3
+style = $4
+compact = StrJoin(StrSplit(style, " "), "")
+psweight = "Regular"
+weight = 400
+stylemap = 0
+macstyle = 0
+if (Strstr(style, "Bold") >= 0)
+  psweight = "Bold"
+  weight = 700
+  stylemap = stylemap + 0x20
+  macstyle = macstyle + 1
+endif
+if (Strstr(style, "Italic") >= 0)
+  stylemap = stylemap + 0x01
+  macstyle = macstyle + 2
+endif
+if (stylemap == 0)
+  stylemap = 0x40
+endif
+SetFontNames(family + "-" + compact, family, family + " " + style, psweight)
+SetTTFName(0x409, 1, family)
+SetTTFName(0x409, 2, style)
+SetTTFName(0x409, 3, GetTTFName(0x409, 5) + ";" + family + "-" + compact)
+SetTTFName(0x409, 4, family + " " + style)
+SetTTFName(0x409, 6, family + "-" + compact)
+SetTTFName(0x409, 16, family)
+SetTTFName(0x409, 17, style)
+SetOS2Value("Weight", weight)
+SetOS2Value("StyleMap", stylemap)
+SetMacStyle(macstyle)
+
+Generate($2)
