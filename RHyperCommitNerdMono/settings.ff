@@ -1,4 +1,3 @@
-# cspell:ignore ttfautohint calt
 # Applies the settings of commitmono.com to one of the fonts of Commit Mono (the
 # .sfd of borrow.ff, or an .otf of upstream), as the website does
 # (src/js/download_wizard.js), names it as one style of a family, and writes it

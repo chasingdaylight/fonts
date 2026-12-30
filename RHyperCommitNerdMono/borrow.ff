@@ -1,4 +1,3 @@
-# cspell:ignore numr dnom
 # Replaces glyphs of one font of Commit Mono with those of Atkinson Hyperlegible
 # Mono, fitted to the cell, zones, slant, and stems of Commit; makes again from
 # them the small figures and fractions of small.txt and the copies that smart

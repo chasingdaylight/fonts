@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# cspell:ignore ttfautohint rhcnm
 # Builds RHyperCommitNerdMono from the fonts in text-fonts/commit-mono/ and
 # text-fonts/atkinson-hyperlegible-mono/: the glyphs of borrowed.txt taken
 # from Atkinson and fitted to Commit, and the small figures and fractions of

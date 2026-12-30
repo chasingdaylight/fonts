@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# cspell:ignore rhcnm fpgm calt
 # Checks the fonts build.sh made: TrueType with hinting, one style group of
 # four by its names and style bits, both copyright notices, monospaced, with
 # the icons of Nerd Fonts; the alternates of settings.json baked in, against
