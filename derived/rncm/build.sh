@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+# cspell:ignore ttfautohint rncm
 # Builds RNerdCommitMono from the fonts in commit-mono/ with settings.json:
-# the settings of the customizer on commitmono.com (settings.ff), the Nerd
+# the settings emanspeaks chose on commitmono.com (settings.ff), the Nerd
 # Fonts patch (Mono, every glyph set), and TrueType hinting by ttfautohint
 # with the options upstream hints its release with.
 # Usage: bash derived/rncm/build.sh OUT
@@ -16,6 +17,8 @@ out=$(cd "$1" && pwd)
 
 # Nerd Fonts 3.5.1: the image of its font-patcher 4.27.2, by digest
 patcher=nerdfonts/patcher:4.27.2@sha256:cb44537cfa8dafcc99f8f832660c5639ae3e084575d81180d9353f0c6e306924
+# its tag v3.5.1, for the license files the image leaves out
+nerd_commit=b894ea7803af6aade63d60a4381e006098ec9c4d
 family=RNerdCommitMono
 settings=$here/settings.json
 src=$root/commit-mono/src/fonts/fontlab
@@ -27,7 +30,7 @@ fail() {
 }
 
 # The settings this recipe supports: the Regular of weight 400, as the
-# customizer gives it, and the Bold of 700; no spacing or height change.
+# website gives it, and the Bold of 700; no spacing or height change.
 [ "$(jq -r .weight "$settings")" = 400 ] || fail "settings.json: only weight 400 is supported"
 [ "$(jq -r .italic "$settings")" = false ] || fail "settings.json: only italic false is supported"
 [ "$(jq -r .letterSpacing "$settings")" = 0 ] || fail "settings.json: only letterSpacing 0 is supported"
@@ -72,11 +75,18 @@ done
 
 cp "$root/commit-mono/src/txt/license.txt" "$out/fonts/OFL.txt"
 cp "$settings" "$out/fonts/settings.json"
-# the licenses of Nerd Fonts and its glyph sets, as its release carries them
+# the licenses of Nerd Fonts, from its tag, and of its glyph sets, from the image
+mkdir -p "$out/fonts/nerd-fonts"
+while read -r sum name; do
+  curl -fsSL --retry 3 -o "$out/fonts/nerd-fonts/$name" \
+    "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/$nerd_commit/$name"
+  echo "$sum  $out/fonts/nerd-fonts/$name" | sha256sum -c --quiet || fail "$name of Nerd Fonts changed"
+done <<END
+1f6ad4edae6479aaace3112ede5279a23284ae54b2a34db66357aef5f64df160 LICENSE
+c2a3f634fa1e5001912f4f19a42fa86fdef5654691b70000f936089325aa404f license-audit.md
+END
 docker run --rm --user "$(id -u):$(id -g)" -v "$out/fonts:/fonts" --entrypoint sh "$patcher" -c '
   set -e
-  mkdir -p /fonts/nerd-fonts
-  cp /nerd/LICENSE /nerd/license-audit.md /fonts/nerd-fonts/
   cd /nerd/src/glyphs
   for f in */LICENSE*; do mkdir -p "/fonts/nerd-fonts/glyphs/${f%/*}"; cp "$f" "/fonts/nerd-fonts/glyphs/$f"; done'
 sums=$(cd "$out/fonts" && find . -type f | sed 's#^\./##' | LC_ALL=C sort | xargs sha256sum)
