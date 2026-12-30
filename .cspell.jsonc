@@ -8,6 +8,8 @@
     "zig-pkg/**",
     ".zig-cache*/**",
     "zig-out/**",
+    // a release name of a derived font, which starts with its short name
+    "derived/*/release.txt",
     // the font folders hold other projects' files as they published them, of
     // these kinds; PROVENANCE.md in each is ours and checked (cspell has no
     // negated globs, so the kinds are listed)

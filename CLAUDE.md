@@ -1,5 +1,7 @@
 # Notes for coding agents
 
+<!-- cspell:ignore rncm ttfautohint -->
+
 What a coding agent working on this repository needs to know besides the [readme](README.md). Its setup follows RIPTIDE (`chasingdaylight/riptide`): when something here is missing, do it as RIPTIDE's `CLAUDE.md` says.
 
 ## What this is
@@ -19,9 +21,15 @@ The fonts that Chasing Daylight's and RandyOS's projects use, kept once here ins
 - The `Track` line of each `PROVENANCE.md` is what `tools/updates.sh` follows; a new folder gets one, and its `CURRENT` is the release the folder holds. Kind `none` marks a folder whose upstream publishes nothing that can be followed (the Entypo folders), which `tools/updates.sh` reports as untracked.
 - Each icon set keeps the map of upstream from names to code points (CSS, JSON, a code point list), so that build steps can take glyphs by name; the readme lists which file it is for each folder, and a new set adds its line there.
 
+## Derived fonts
+
+- A derived font is one this repository builds from a font folder, on emanspeaks's request (RNerdCommitMono, from `commit-mono/`; emanspeaks, 2026-12-29). The font folder it starts from holds the files of upstream unchanged, under the rules above; the recipe lives in `derived/NAME/`: the settings, the build and check scripts, a readme saying what the font is, and its licenses.
+- Its fonts are built by a workflow, never by hand and never committed: the workflow builds and checks them for every push that changes the recipe and keeps them as an artifact, and on `main` publishes them as the assets of a GitHub release, whose tag the workflow makes (`rncm-1.143-r1`: the version of upstream and the revision of the recipe, from `derived/NAME/release.txt`). A change to a derived font raises its revision.
+- Its name is its own, never a reserved font name of upstream (`PROVENANCE.md` says whether upstream reserves one). Its tools are called by its bash scripts: FontForge in its native scripting language (`fontforge -lang=ff`), ttfautohint, Docker images pinned by digest, and `tools/fontinfo.zig` for the checks.
+
 ## Git
 
-- `main` and `dev`, as RIPTIDE: work goes on a branch from `dev` and reaches `dev` through a pull request; `main` only takes releases, through a `dev` to `main` pull request opened when there is something to release (none is kept standing; emanspeaks, 2026-12-22), which emanspeaks merges or which is merged on his word. Tags are his.
+- `main` and `dev`, as RIPTIDE: work goes on a branch from `dev` and reaches `dev` through a pull request; `main` only takes releases, through a `dev` to `main` pull request opened when there is something to release (none is kept standing; emanspeaks, 2026-12-22), which emanspeaks merges or which is merged on his word. Tags are his, but for those the workflow of a derived font makes on `main`.
 - On GitHub, agents act as the GitHub App Chasing Daylight Agent, as RIPTIDE's `CLAUDE.md` says (`app-token.sh chasingdaylight`, `app-git.sh chasingdaylight`). Commits are the agent's own: one short line, the harness's AI attribution trailer, one font family per commit.
 - The owner is written `emanspeaks`; `@emanspeaks` only to ask for his input.
 
@@ -30,4 +38,4 @@ The fonts that Chasing Daylight's and RandyOS's projects use, kept once here ins
 - `.editorconfig` is authoritative for the repository's own files; it leaves the font folders' files alone, and `.gitattributes` keeps every file's bytes as committed.
 - No Python, Node or Java in the repository; scripts are bash. Comments sparse, no em dashes, American English, Markdown one line per paragraph.
 - Markdown as emanspeaks's editor checks it (markdownlint and LTeX): repository paths and file names in code spans; no possessive of "upstream" (LTeX reads the word as a verb), so "the license of upstream". LTeX has its own dictionary, the same file as cspell's: list new names in your report, never add them.
-- Before a pull request: `bash tools/check.sh`, `zig build` and `zig fmt --check build.zig build.zig.zon` with Zig 0.17.1, `npx markdownlint-cli2@VERSION "**/*.md"` (the version is in `.github/workflows/linters.sh`) and `bash .github/workflows/spelling.sh`. Spelling fails on an unknown word: give a made-up string or a name that appears once an inline `cspell:ignore`, and list any other new word in your report; never add dictionary words yourself. Say in the pull request which checks were run.
+- Before a pull request: `bash tools/check.sh`, `zig build` and `zig fmt --check build.zig build.zig.zon tools` with Zig 0.17.1, `shellcheck` on the scripts changed (`.shellcheckrc`), `npx markdownlint-cli2@VERSION "**/*.md"` (the version is in `.github/workflows/linters.sh`) and `bash .github/workflows/spelling.sh`. Spelling fails on an unknown word: give a made-up string or a name that appears once an inline `cspell:ignore`, and list any other new word in your report; never add dictionary words yourself. Say in the pull request which checks were run.
