@@ -3,10 +3,12 @@
 # Checks the fonts build.sh made: TrueType with hinting, one style group of
 # four by its names and style bits, both copyright notices, monospaced, with
 # the icons of Nerd Fonts; the alternates of settings.json baked in, against
-# the font converted without settings; and the glyphs of borrowed.txt, the only
-# ones changed from the font built without them, kept through the patch and
-# hinted, their moved copies the same shape. Lists every problem and exits 1
-# if there was one.
+# the font converted without settings; the glyphs of borrowed.txt and
+# small.txt, the only ones changed from the font built without them, kept
+# through the patch and hinted; each borrowed glyph and its moved copies the
+# same shape, their ink inside the cell (or no farther out than in Commit);
+# and each small figure changed and in the box of the glyph of Commit. Lists
+# every problem and exits 1 if there was one.
 # Usage: bash RHyperCommitNerdMono/check.sh OUT (the OUT of build.sh); ZIG
 # names the Zig to run tools/fontinfo.zig with (zig by default).
 set -euo pipefail
@@ -61,7 +63,7 @@ for cv in "${on[@]}"; do taken[${char[$cv]}]=$((${taken[${char[$cv]}]:-0} + 1));
 # depth, and its moved copies.
 targets=() variants=()
 declare -A depth_of=() copies_of=()
-while read -r target code _ _ depth _ copies; do
+while read -r target code _ _ depth _ _ copies; do
   [ "$code" = - ] && code=$target
   targets+=("$code")
   depth_of[$code]=$depth
@@ -74,6 +76,14 @@ while read -r target code _ _ depth _ copies; do
 done < <(grep -v '^#' "$here/borrowed.txt" | grep .)
 declare -A borrowed=()
 for g in "${targets[@]}"; do borrowed[$g]=1; done
+# The small figures and fractions, by their code points, and whether each is
+# a fraction.
+smalls=()
+declare -A fraction_of=()
+while read -r target code figure _; do
+  smalls+=("$code")
+  fraction_of[$code]=$([ "$figure" = - ] && echo 1 || echo)
+done < <(grep -v '^#' "$here/small.txt" | grep .)
 
 # both notices, as the fonts of upstream give them
 notice_commit=$(value name0 "$(fontinfo "$root/text-fonts/commit-mono/src/fonts/fontlab/CommitMonoV143-400Regular.otf")")
@@ -85,13 +95,13 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
   font=$out/fonts/$name.ttf
   [ -f "$font" ] || { fail "$name.ttf: not built"; continue; }
 
-  glyphs=("${targets[@]}" "${variants[@]}")
+  glyphs=("${targets[@]}" "${variants[@]}" "${smalls[@]}")
   for cv in "${on[@]}"; do glyphs+=("${char[$cv]}" "${alt[$cv]}"); done
   for cv in "${off[@]}"; do glyphs+=("${char[$cv]}"); done
   report=$(fontinfo "$font" "${glyphs[@]}")
   plain=$(fontinfo "$out/control/plain/$name.ttf" "${glyphs[@]}")
-  hybrid=$(fontinfo "$out/control/hybrid/$name.ttf" "${targets[@]}" "${variants[@]}")
-  commit=$(fontinfo "$out/control/commit/$name.ttf" "${targets[@]}" "${variants[@]}")
+  hybrid=$(fontinfo "$out/control/hybrid/$name.ttf" "${targets[@]}" "${variants[@]}" "${smalls[@]}")
+  commit=$(fontinfo "$out/control/commit/$name.ttf" "${targets[@]}" "${variants[@]}" "${smalls[@]}")
 
   for t in glyf fpgm prep cvt gasp; do
     [[ " $(value tables "$report") " == *" $t "* ]] || fail "$name: no $t table"
@@ -130,7 +140,7 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
   # the borrowed glyphs are the only ones that differ from the font built
   # without them (both before the Nerd Fonts patch)
   declare -A expected=()
-  for g in "${targets[@]}" "${variants[@]}"; do expected[$(field "$g" 1 "$hybrid")]=1; done
+  for g in "${targets[@]}" "${variants[@]}" "${smalls[@]}"; do expected[$(field "$g" 1 "$hybrid")]=1; done
   ids_hybrid=$(fontinfo "$out/control/hybrid/$name.ttf" all | grep '^id ')
   ids_commit=$(fontinfo "$out/control/commit/$name.ttf" all | grep '^id ')
   [ "$(wc -l <<<"$ids_hybrid")" = "$(wc -l <<<"$ids_commit")" ] || fail "$name: the glyph count changed with the borrowed glyphs"
@@ -139,7 +149,7 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
     changed=$((changed + 1))
     [ -n "${expected[$id]:-}" ] || fail "$name: glyph $id changed, but is not borrowed"
   done < <(diff <(echo "$ids_hybrid") <(echo "$ids_commit") | sed -n 's/^< id \([0-9]*\) .*/\1/p')
-  [ "$changed" = "${#expected[@]}" ] || fail "$name: $changed glyphs changed, not the ${#expected[@]} borrowed"
+  [ "$changed" = "${#expected[@]}" ] || fail "$name: $changed glyphs changed, not the ${#expected[@]} borrowed and made small"
   unset expected
 
   for g in "${targets[@]}"; do
@@ -154,9 +164,37 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
       [ "$(field "$v" 3 "$report")" = "$(field "$g" 3 "$report")" ] || fail "$name: $v is not $g moved"
       [ "$(field "$v" 3 "$commit")" = "$(field "$g" 3 "$commit")" ] || fail "$name: $v is not $g moved in Commit Mono"
     done
+    # the ink of the glyph and of each moved copy stays in the cell, or no
+    # farther out than the same glyph of Commit
+    for v in "$g" ${copies_of[$g]}; do
+      x0=$(field "$v" 4 "$report") x1=$(field "$v" 6 "$report") c0=$(field "$v" 4 "$commit") c1=$(field "$v" 6 "$commit")
+      lo=$((c0 < 0 ? c0 : 0)) hi=$((c1 > 600 ? c1 : 600))
+      [ "$x0" -ge "$lo" ] || fail "$name: $v begins at $x0, left of $lo"
+      [ "$x1" -le "$hi" ] || fail "$name: $v ends at $x1, right of $hi"
+      echo "  $name $v: ink from $x0 to $x1, in Commit Mono $c0 to $c1"
+    done
     echo "  $name $g: box $(field "$g" 4 "$report") $(field "$g" 5 "$report") $(field "$g" 6 "$report") $(field "$g" 7 "$report"), in Commit Mono $(field "$g" 4 "$commit") $(field "$g" 5 "$commit") $(field "$g" 6 "$commit") $(field "$g" 7 "$commit")"
   done
-  echo "$name: $(value glyphs "$report") glyphs, $(value pua "$report") private use code points, weight $weight, fsSelection $(value fs_selection "$report"), macStyle $(value mac_style "$report"), $changed glyphs borrowed"
+  # each small figure differs from that of Commit and fills its box to 2 units
+  # (across only where upright: slanted again, its box follows its shape); each
+  # fraction differs and stays within the box of Commit, which its bar sets
+  for g in "${smalls[@]}"; do
+    [ "$(hash "$g" "$report")" = "$(hash "$g" "$hybrid")" ] || fail "$name: $g lost its outline in the patch"
+    [ "$(hash "$g" "$hybrid")" != "$(hash "$g" "$commit")" ] || fail "$name: $g is the same as in Commit Mono"
+    [ "$(field "$g" 8 "$report")" -gt 0 ] || fail "$name: $g has no hinting"
+    box=() was=()
+    for n in 4 5 6 7; do box+=("$(field "$g" "$n" "$report")"); was+=("$(field "$g" "$n" "$commit")"); done
+    for n in 0 1 2 3; do
+      d=$((box[n] - was[n]))
+      if [ -n "${fraction_of[$g]}" ]; then
+        if [ "$n" -lt 2 ]; then [ "$d" -ge 0 ]; else [ "$d" -le 0 ]; fi || fail "$name: $g reaches out of its box in Commit Mono: ${box[*]}, not ${was[*]}"
+      elif [ "$n" = 1 ] || [ "$n" = 3 ] || [ "$mac" -lt 2 ]; then
+        [ "$d" -ge -2 ] && [ "$d" -le 2 ] || fail "$name: $g is not in its box in Commit Mono: ${box[*]}, not ${was[*]}"
+      fi
+    done
+    echo "  $name $g: box ${box[*]}, in Commit Mono ${was[*]}"
+  done
+  echo "$name: $(value glyphs "$report") glyphs, $(value pua "$report") private use code points, weight $weight, fsSelection $(value fs_selection "$report"), macStyle $(value mac_style "$report"), $changed glyphs borrowed or made small"
 done
 
 if [ "$errors" -gt 0 ]; then

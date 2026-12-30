@@ -1,15 +1,18 @@
 # Replaces glyphs of one font of Commit Mono with those of Atkinson Hyperlegible
-# Mono, fitted to the cell, zones, slant, and stems of Commit, rebuilds the
-# copies of each that smart kerning moves, and saves the font as FontForge's
-# own format, with TrueType outlines, for settings.ff.
-# Usage: fontforge -lang=ff -script borrow.ff COMMIT.otf ATKINSON.otf OUT.sfd ENTRIES NOTICE
-# ENTRIES: "TARGET:SOURCE:ZONE:DEPTH:ALIGN:VARIANTS" joined by ";", as
+# Mono, fitted to the cell, zones, slant, and stems of Commit; makes again from
+# them the small figures and fractions of small.txt and the copies that smart
+# kerning moves; and saves the font as FontForge's own format, with TrueType
+# outlines, for settings.ff.
+# Usage: fontforge -lang=ff -script borrow.ff COMMIT.otf ATKINSON.otf OUT.sfd ENTRIES NOTICE SMALL SCRATCH.otf
+# ENTRIES: "TARGET:SOURCE:ZONE:DEPTH:ALIGN:TAIL:VARIANTS" joined by ";", as
 # borrowed.txt gives them; "-" saves the font of Commit unchanged. NOTICE:
-# name ID 0, the copyright notices of both.
+# name ID 0, the copyright notices of both. SMALL:
+# "TARGET:FIGURE:NUMERATOR:DENOMINATOR:SPACE" joined by ";", as small.txt
+# gives them, or -. SCRATCH.otf: a copy of COMMIT.otf, worked in and not saved.
 # The outlines become TrueType here, as Generate would make them, so that the
 # moved copies are made from the TrueType outline and are moved exactly.
-if ($argc != 6)
-  Error("usage: borrow.ff COMMIT.otf ATKINSON.otf OUT.sfd ENTRIES NOTICE")
+if ($argc != 8)
+  Error("usage: borrow.ff COMMIT.otf ATKINSON.otf OUT.sfd ENTRIES NOTICE SMALL SCRATCH.otf")
 endif
 if ($4 == "-")
   Open($1)
@@ -54,10 +57,11 @@ Print("horizontal scale " + ToString(sx) + ", stem change " + ToString(weight))
 
 entries = StrSplit($4, ";")
 todo = ""
+borrowed = ";"
 e = 0
 while (e < SizeOf(entries))
   f = StrSplit(entries[e], ":")
-  target = f[0]; source = f[1]; zone = f[2]; depth = f[3]; align = f[4]; variants = f[5]
+  target = f[0]; source = f[1]; zone = f[2]; depth = f[3]; align = f[4]; tail = f[5]; variants = f[6]
   if (zone == "x")
     top = commit_x
     up = (0.0 + commit_x) / atk_x
@@ -71,7 +75,7 @@ while (e < SizeOf(entries))
   Select(target); box = GlyphInfo("BBox"); was = GlyphInfo("XProfile", mid)
   tx0 = box[0]; ty0 = box[1]; tx1 = box[2]; ty1 = box[3]
   # each variant is the target moved: its move, taken before the target changes
-  moves = ""
+  moves = ""; far_right = 0
   if (variants != "-")
     vs = StrSplit(variants, ",")
     v = 0
@@ -83,6 +87,9 @@ while (e < SizeOf(entries))
         Error(vs[v] + " is not " + target + " moved")
       endif
       moves = moves + vs[v] + " " + ToString(Round(vx0 - tx0)) + " " + ToString(Round(vy0 - ty0)) + ";"
+      if (Round(vx0 - tx0) > far_right)
+        far_right = Round(vx0 - tx0)
+      endif
       v++
     endloop
   endif
@@ -114,13 +121,163 @@ while (e < SizeOf(entries))
     Error("unknown align " + align)
   endif
   Move(dx, 0)
+  # TAIL: the tail, what lies right of the stem a quarter of the depth below
+  # the baseline, squeezed toward the stem where the glyph ends farther right
+  # than halfway between its end and that of TARGET, to end there; and no
+  # farther right than lets the copy moved farthest right stay in the cell.
+  k = 1.0
+  box = GlyphInfo("BBox"); before = box[2]; half = Int((tx1 + before) / 2); limit = half
+  if (limit > width - far_right)
+    limit = width - far_right
+  endif
+  if (tail == "squeeze" && before > limit)
+    if (slope > 0)
+      Error(target + ": squeezing the tail of a slanted glyph is not supported")
+    endif
+    runs = GlyphInfo("XProfile", Int(ty0 / 4)); s = runs[SizeOf(runs) - 1]
+    k = (limit - s) / (before - s)
+    NonLinearTransform("x>" + ToString(s) + "?" + ToString(s) + "+" + ToString(k) + "*(x-" + ToString(s) + "):x", "y")
+    RoundToInt()
+  elseif (tail != "squeeze" && tail != "-")
+    Error("unknown tail " + tail)
+  endif
   SetWidth(width)
   box = GlyphInfo("BBox"); now = GlyphInfo("XProfile", mid)
+  if (tail == "squeeze")
+    Print(target + ": ends at " + ToString(before) + ", in Commit at " + ToString(tx1) + ", halfway " + ToString(half) + ", for its copies at most " + ToString(width - far_right) + "; tail squeezed by " + ToString(k) + " to end at " + ToString(box[2]))
+  endif
   Print(target + ": up " + ToString(up) + ", down " + ToString(down) + ", moved " + ToString(dx) + "; box " + ToString(box) + ", was [" + ToString(tx0) + "," + ToString(ty0) + "," + ToString(tx1) + "," + ToString(ty1) + "]; at y " + ToString(mid) + " " + ToString(now) + ", was " + ToString(was))
 
   todo = todo + target + "|;" + moves + "#"
+  borrowed = borrowed + target + ";"
   e++
 endloop
+
+# The small figures and fractions of SMALL, made again from the borrowed
+# figures. Each borrowed part is built in SCRATCH.otf, in the slot of the glyph
+# of Commit whose box it takes, and pasted into the target.
+if ($6 != "-")
+  smalls = StrSplit($6, ";")
+  # each fraction of Commit is its bar and its two parts, so moved
+  i = 0
+  while (i < SizeOf(smalls))
+    f = StrSplit(smalls[i], ":")
+    target = f[0]; num = f[2]; den = f[3]
+    if (num != "-")
+      space = Strtol(f[4])
+      Open($1); Select("fraction"); Copy(); Open($7); Select(target); Clear(); PasteInto()
+      Open($1); Select(num); Copy(); Open($7); Select(target); PasteWithOffset(-space, 0)
+      Open($1); Select(den); Copy(); Open($7); Select(target); PasteWithOffset(space, 0)
+      RemoveOverlap(); SetWidth(width); Copy()
+      Open($1); Select(target)
+      Print(target + ": the bar, " + num + " moved by -" + ToString(space) + ", " + den + " by " + ToString(space))
+      CompareGlyphs(-1, 2, 0, 2, 0, 1)
+    endif
+    i++
+  endloop
+
+  # the stems of 0 and of its small form, upright: vertical across the middle,
+  # horizontal at the bottom (a profile repeats a crossing at a point on the
+  # line, so the first crossing past the first ends the stroke)
+  Open($7)
+  zeros = ["zero", "zero.dnom"]
+  g = 0
+  while (g < 2)
+    Select(zeros[g]); NonLinearTransform("x-" + ToString(slope) + "*y", "y"); box = GlyphInfo("BBox")
+    runs = GlyphInfo("XProfile", Int((box[1] + box[3]) / 2)); a = runs[0]; j = 1; b = runs[j]
+    while (b < a + 1)
+      j++; b = runs[j]
+    endloop
+    v = b - a
+    runs = GlyphInfo("YProfile", Int((box[0] + box[2]) / 2)); a = runs[0]; j = 1; b = runs[j]
+    while (b < a + 1)
+      j++; b = runs[j]
+    endloop
+    if (g == 0)
+      zero_v = v; zero_h = b - a
+    else
+      small_v = v; small_h = b - a
+    endif
+    g++
+  endloop
+  Print("stems of 0: " + ToString(zero_v) + " and " + ToString(zero_h) + "; of its small form: " + ToString(small_v) + " and " + ToString(small_h))
+
+  i = 0
+  while (i < SizeOf(smalls))
+    f = StrSplit(smalls[i], ":")
+    target = f[0]; figure = f[1]; num = f[2]; den = f[3]
+    # the parts: "FORM,FIGURE,MOVE", FIGURE the borrowed figure that takes the
+    # box of FORM, or - to keep FORM as it is
+    if (figure != "-")
+      parts = target + "," + figure + ",0"
+    else
+      space = f[4]
+      parts = "fraction,-,0"
+      p = StrSplit(num, "."); base = p[0]
+      if (Strstr(borrowed, ";" + base + ";") < 0)
+        base = "-"
+      endif
+      parts = parts + ";" + num + "," + base + ",-" + space
+      p = StrSplit(den, "."); base = p[0]
+      if (Strstr(borrowed, ";" + base + ";") < 0)
+        base = "-"
+      endif
+      parts = parts + ";" + den + "," + base + "," + space
+    endif
+    ps = StrSplit(parts, ";")
+    # first build the borrowed parts, while the glyphs of Commit are as they were
+    q = 0
+    while (q < SizeOf(ps))
+      part = StrSplit(ps[q], ","); form = part[0]; fig = part[1]; move = Strtol(part[2])
+      if (fig != "-")
+        # the box of FORM, upright
+        Open($1); Select(form); Copy()
+        Open($7); Select(form); Clear(); Paste()
+        NonLinearTransform("x-" + ToString(slope) + "*y", "y")
+        box = GlyphInfo("BBox"); ux0 = box[0]; uy0 = box[1]; uw = box[2] - box[0]; uh = box[3] - box[1]
+        # the borrowed figure, upright
+        Open($1); Select(fig); Copy()
+        Open($7); Select(form); Clear(); Paste()
+        NonLinearTransform("x-" + ToString(slope) + "*y", "y")
+        box = GlyphInfo("BBox"); fw = box[2] - box[0]; fh = box[3] - box[1]
+        # the stem changes that, once the figure is scaled into the box, give
+        # the stems of the small 0: a stem s grows to s + d, the box to w + d.
+        # They differ by a unit or less, so one change, their mean, does both:
+        # changing each apart in a stretched glyph leaves lumps where the
+        # strokes of 8 and 9 meet.
+        dv = (small_v * fw - zero_v * uw) / (uw - small_v)
+        dh = (small_h * fh - zero_h * uh) / (uh - small_h)
+        ChangeWeight((dv + dh) / 2)
+        box = GlyphInfo("BBox"); Move(-box[0], -box[1])
+        box = GlyphInfo("BBox"); sx_small = uw / box[2]; sy_small = uh / box[3]
+        NonLinearTransform(ToString(sx_small) + "*x", ToString(sy_small) + "*y")
+        Move(ux0 + move, uy0)
+        NonLinearTransform("x+" + ToString(slope) + "*y", "y")
+        RoundToInt()
+        Print(target + ": " + fig + " in the box of " + form + " moved by " + ToString(move) + ", stems changed by " + ToString(dv) + " and " + ToString(dh) + ", scaled by " + ToString(sx_small) + " and " + ToString(sy_small))
+      endif
+      q++
+    endloop
+    Open($1); Select(target); Clear()
+    q = 0
+    while (q < SizeOf(ps))
+      part = StrSplit(ps[q], ","); form = part[0]; fig = part[1]; move = Strtol(part[2])
+      if (fig != "-")
+        Open($7); Select(form); Copy(); Open($1); Select(target); PasteInto()
+      else
+        Open($1); Select(form); Copy(); Select(target); PasteWithOffset(move, 0)
+      endif
+      q++
+    endloop
+    if (num != "-")
+      RemoveOverlap()
+    endif
+    RoundToInt()
+    SetWidth(width)
+    box = GlyphInfo("BBox"); Print(target + ": box " + ToString(box))
+    i++
+  endloop
+endif
 
 # the moved copies, from the TrueType outline of each target
 SetFontOrder(2)
