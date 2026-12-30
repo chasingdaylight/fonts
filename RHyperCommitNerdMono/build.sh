@@ -54,9 +54,12 @@ features=$(jq -r '[.features | to_entries[] | select(.value) | .key] | join(",")
 # the lines of borrowed.txt as borrow.ff takes them
 entries=$(awk '!/^#/ && NF {
   if (NF != 8) { print "borrowed.txt: line " NR " has " NF " fields, not 8" > "/dev/stderr"; exit 1 }
-  printf "%s%s:%s:%s:%s:%s:%s:%s", sep, $1, $3, $4, $5, $6, $7, $8; sep = ";"
+  printf "%s%s:%s:%s:%s:%s:%s", sep, $1, $3, $4, $5, $6, $8; sep = ";"
 }' "$here/borrowed.txt")
 [ -n "$entries" ] || fail "borrowed.txt: no glyphs"
+# and the glyph with an APART gap, for settings.ff (one at most)
+apart=$(awk '!/^#/ && NF && $7 != "-" { printf "%s%s:%s", sep, $1, $7; sep = ";" }' "$here/borrowed.txt")
+case $apart in *";"*) fail "borrowed.txt: APART for one glyph at most" ;; "") apart=- ;; esac
 # and of small.txt
 small=$(awk '!/^#/ && NF {
   if (NF != 6) { print "small.txt: line " NR " has " NF " fields, not 6" > "/dev/stderr"; exit 1 }
@@ -90,11 +93,11 @@ for entry in "${styles[@]}"; do
   fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atk/AtkinsonHyperlegibleMono-$from.otf" \
     "$out/work/commit/$name.sfd" - - - -
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/borrowed/$name.sfd" \
-    "$out/work/settings/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}"
+    "$out/work/settings/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}" "$apart"
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/commit/$name.sfd" \
-    "$out/control/commit/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}"
+    "$out/control/commit/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}" -
   fontforge -quiet -lang=ff -script "$here/settings.ff" "$commit" \
-    "$out/control/plain/$name.ttf" "$family" "$style" - -
+    "$out/control/plain/$name.ttf" "$family" "$style" - - -
   cp "$out/work/settings/$name.ttf" "$out/control/hybrid/$name.ttf"
   # renaming off (--makegroups -1): settings.ff named the font
   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$out/work:/work" -w /work \

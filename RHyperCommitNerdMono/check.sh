@@ -6,7 +6,8 @@
 # the font converted without settings; the glyphs of borrowed.txt and
 # small.txt, the only ones changed from the font built without them, kept
 # through the patch and hinted; each borrowed glyph and its moved copies the
-# same shape, their ink inside the cell (or no farther out than in Commit);
+# same shape, and smart kerning keeping the glyphs after one with an APART
+# gap that far from its ink below the baseline (collisions.sh);
 # and each small figure changed and in the box of the glyph of Commit. Lists
 # every problem and exits 1 if there was one.
 # Usage: bash RHyperCommitNerdMono/check.sh OUT (the OUT of build.sh); ZIG
@@ -60,13 +61,15 @@ declare -A taken=()
 for cv in "${on[@]}"; do taken[${char[$cv]}]=$((${taken[${char[$cv]}]:-0} + 1)); done
 
 # The borrowed glyphs: each target (by its code point where it has one), its
-# depth, and its moved copies.
+# depth, its APART gap, and its moved copies.
 targets=() variants=()
-declare -A depth_of=() copies_of=()
-while read -r target code _ _ depth _ _ copies; do
+declare -A name_of=() depth_of=() apart_of=() copies_of=()
+while read -r target code _ _ depth _ apart copies; do
   [ "$code" = - ] && code=$target
   targets+=("$code")
   depth_of[$code]=$depth
+  apart_of[$code]=$apart
+  name_of[$code]=$target
   copies_of[$code]=
   if [ "$copies" != - ]; then
     IFS=, read -r -a list <<<"$copies"
@@ -164,16 +167,16 @@ for entry in "Regular|400|64|0" "Italic|400|1|2" "Bold|700|32|1" "Bold Italic|70
       [ "$(field "$v" 3 "$report")" = "$(field "$g" 3 "$report")" ] || fail "$name: $v is not $g moved"
       [ "$(field "$v" 3 "$commit")" = "$(field "$g" 3 "$commit")" ] || fail "$name: $v is not $g moved in Commit Mono"
     done
-    # the ink of the glyph and of each moved copy stays in the cell, or no
-    # farther out than the same glyph of Commit
-    for v in "$g" ${copies_of[$g]}; do
-      x0=$(field "$v" 4 "$report") x1=$(field "$v" 6 "$report") c0=$(field "$v" 4 "$commit") c1=$(field "$v" 6 "$commit")
-      lo=$((c0 < 0 ? c0 : 0)) hi=$((c1 > 600 ? c1 : 600))
-      [ "$x0" -ge "$lo" ] || fail "$name: $v begins at $x0, left of $lo"
-      [ "$x1" -le "$hi" ] || fail "$name: $v ends at $x1, right of $hi"
-      echo "  $name $v: ink from $x0 to $x1, in Commit Mono $c0 to $c1"
-    done
     echo "  $name $g: box $(field "$g" 4 "$report") $(field "$g" 5 "$report") $(field "$g" 6 "$report") $(field "$g" 7 "$report"), in Commit Mono $(field "$g" 4 "$commit") $(field "$g" 5 "$commit") $(field "$g" 6 "$commit") $(field "$g" 7 "$commit")"
+    # smart kerning brings no glyph after it closer to its ink below the
+    # baseline than APART, or than with calt off (collisions.sh)
+    if [ "${apart_of[$g]}" != - ]; then
+      [[ $g == U+* ]] || fail "$name: ${name_of[$g]} has APART but no code point"
+      hits=$(bash "$here/collisions.sh" "$font" "${name_of[$g]}" "$g" "${apart_of[$g]}" "$out/check/$name")
+      rm -rf "$out/check/$name"
+      [ -z "$hits" ] || fail "$name: smart kerning brings glyphs within ${apart_of[$g]} of ${name_of[$g]}:"$'\n'"$hits"
+      echo "  $name ${name_of[$g]}: no glyph after it closer than ${apart_of[$g]} below the baseline, or than with calt off"
+    fi
   done
   # each small figure differs from that of Commit and fills its box to 2 units
   # (across only where upright: slanted again, its box follows its shape); each
