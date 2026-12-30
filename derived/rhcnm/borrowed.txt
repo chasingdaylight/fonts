@@ -1,0 +1,16 @@
+# The glyphs RHyperCommitNerdMono takes from Atkinson Hyperlegible Mono, which
+# borrow.ff fits into Commit Mono; one per line, the fields:
+# TARGET    the glyph of Commit Mono replaced
+# CODE      its code point, or - where it has none (for check.sh)
+# SOURCE    the glyph of Atkinson Hyperlegible Mono put in its place
+# ZONE      the height scaled to that of Commit: x (the top of x) or figure
+#           (the top of 7)
+# DEPTH     below the baseline: glyph (scaled to the bottom of TARGET) or -
+#           (as ZONE)
+# ALIGN     left (the left side bearing of TARGET kept) or center (its middle)
+# VARIANTS  the glyphs of Commit that are TARGET moved (by smart kerning), made
+#           again from the new TARGET with the same move; comma separated, or -
+q U+0071 q x glyph left q.leftL,q.leftM,q.leftS,q.rightL,q.rightM,q.rightS
+two U+0032 two figure - center -
+eight U+0038 eight figure - center -
+nine U+0039 nine figure - center -
