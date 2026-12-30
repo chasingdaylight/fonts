@@ -1,7 +1,5 @@
 # Notes for coding agents
 
-<!-- cspell:ignore zfls -->
-
 What a coding agent working on this repository needs besides the [readme](README.md). Its setup follows RIPTIDE (`riptide-editor/riptide`): when something here is missing, do it as the `CLAUDE.md` of RIPTIDE says.
 
 ## What this is
