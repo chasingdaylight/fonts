@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# cspell:ignore calt
 # Prints where smart kerning brings the glyph after GLYPH (the glyph of the
 # character CODE, or one of its moved copies) closer to it than GAP and closer
 # than with calt off: "TEXT: A B GAP, with calt off C D GAP", once per pair.

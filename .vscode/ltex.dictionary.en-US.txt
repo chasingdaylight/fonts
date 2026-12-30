@@ -28,6 +28,7 @@ fontlab
 fpgm
 Gandy
 googlefonts
+HarfBuzz
 houzz
 Hutchings
 Hyperlegible
