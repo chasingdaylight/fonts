@@ -19,14 +19,16 @@ fail() {
   errors=$((errors + 1))
 }
 
-# The repository's own files: at the root, and in these folders.
+# The repository's own files: at the root, and in these folders (a recipe
+# folder, named for its font, holds the recipe of a font built from font
+# folders).
 is_own() {
   case "$1" in
     */*) ;;
     *) return 0 ;;
   esac
   case "$1" in
-    .github/* | tools/* | .vscode/*) return 0 ;;
+    .github/* | tools/* | .vscode/* | RHyperCommitNerdMono/*) return 0 ;;
   esac
   return 1
 }

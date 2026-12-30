@@ -1,139 +1,103 @@
 # fonts
 
-Fonts shared by Chasing Daylight's and RandyOS's projects, kept here once instead of copied into each project: each font as its upstream publishes it, unchanged, with its license and where it came from. Zig projects take it through `build.zig.zon`, pinned by hash; Python projects as a git submodule.
+Fonts shared by the projects of Chasing Daylight and RandyOS, kept once here instead of copied into each project. Each font is as its upstream publishes it, unchanged, with its license and a `PROVENANCE.md` that says where it came from and gives the SHA-256 of every file.
 
-Each font stays under its own license, which is in its folder. The repository's [LICENSE](LICENSE) (MIT) covers only its own scripts, build files and text, not the fonts.
+Each font is under its own license, in its folder. The [LICENSE](LICENSE) of the repository (MIT) covers only its own scripts and text. Some icon sets hold brand logos, which are the trademarks of their owners; using a logo is the responsibility of each project.
 
-Some fonts hold brand logos, which are their owners' trademarks: Font Awesome's brand fonts, Font Awesome 4's font, Brandico, Zocial, Entypo Social and the Social Extension of Entypo+, and glyphs the Nerd Fonts patch in. They are kept as upstream ships them, with the trademark notices upstream gives; using a logo is each project's own responsibility (emanspeaks, 2026-12-22).
+## Using it
 
-## Fonts
-
-Each folder has a `PROVENANCE.md`: the upstream, the release, where the files were downloaded from and when, the license, and the SHA-256 of every file. "pyrandyos had" is what `pyrandyos/gui/icons/assets` of `emanspeaks/pyrandyos` carried, where it differs.
-
-| Family | Folder | Version | License | Upstream | pyrandyos had |
-| --- | --- | --- | --- | --- | --- |
-| Brandico | [brandico](brandico/) | untagged, 97e82db | SIL OFL font, icons CC BY or CC BY-SA 3.0 (as stated); brand logos are trademarks | [`fontello/brandico.font`](https://github.com/fontello/brandico.font) | none |
-| Codicons | [codicons](codicons/) | 0.0.46-24 | CC BY 4.0 (code MIT) | [`microsoft/vscode-codicons`](https://github.com/microsoft/vscode-codicons) | Codicons, the font of an older VS Code |
-| Elusive Icons | [elusive-icons](elusive-icons/) | 2.0.0 (untagged, 5ddd916) | SIL OFL 1.1 (code MIT) | [`dovy/elusive-icons`](https://github.com/dovy/elusive-icons) | `ElusiveIcons`, the same font |
-| Entypo 2 | [entypo-2](entypo-2/) | 2.0 (2012; from the Internet Archive, untracked) | icons CC BY-SA 3.0 (the site once said CC BY 3.0), font SIL OFL; social logos are trademarks | [entypo.com](http://www.entypo.com) (Daniel Bruce) | none (the RAD Debugger's icons come from it) |
-| Entypo+ (SVG) | [entypo-plus](entypo-plus/) | the archive of 2016 (from the Internet Archive, untracked) | CC BY-SA 4.0; social logos are trademarks | [entypo.webflow.io](https://entypo.webflow.io) (Daniel Bruce) | none |
-| Fluent System Icons | [fluent-system-icons](fluent-system-icons/) | 1.1.348 | MIT | [`microsoft/fluentui-system-icons`](https://github.com/microsoft/fluentui-system-icons) | `FluentUI`, `FluentUI_Filled`, `FluentUI_Light`, `FluentUI_Resize` at 1.1.305 |
-| Font Awesome 4 | [font-awesome-4](font-awesome-4/) | 4.7.0 | SIL OFL 1.1 (code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | none (the RAD Debugger's icons come from it) |
-| Font Awesome 5 | [font-awesome-5](font-awesome-5/) | 5.15.4 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | `Fa5`, `Fa5_Solid`, `Fa5_Brands`: 5.15.4 through QtAwesome, changed |
-| Font Awesome 6 | [font-awesome-6](font-awesome-6/) | 6.7.2 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | `Fa6`, `Fa6_Solid`, `Fa6_Brands`: 6.7.2 through QtAwesome, changed |
-| Font Awesome 7 | [font-awesome-7](font-awesome-7/) | 7.3.1 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand icons are trademarks | [`FortAwesome/Font-Awesome`](https://github.com/FortAwesome/Font-Awesome) | none |
-| Fontelico | [fontelico](fontelico/) | untagged, 8d06593 | SIL OFL font, icons CC BY or CC BY-SA 3.0 (as stated) | [`fontello/fontelico.font`](https://github.com/fontello/fontelico.font) | none |
-| Iconic | [iconic](iconic/) | untagged, 3a11360 | CC BY-SA 3.0 US | [`somerandomdude/Iconic`](https://github.com/somerandomdude/Iconic) | none |
-| Maki (SVG) | [maki](maki/) | 8.0.1 | CC0 1.0 | [`mapbox/maki`](https://github.com/mapbox/maki) | none |
-| Material Design Icons 5 | [material-design-icons-5](material-design-icons-5/) | 5.9.55 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | `Material5`: 5.9.55 through QtAwesome, changed |
-| Material Design Icons 6 | [material-design-icons-6](material-design-icons-6/) | 6.9.96 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | `Material6`: 6.9.96 through QtAwesome, changed |
-| Material Design Icons 7 | [material-design-icons-7](material-design-icons-7/) | 7.4.47 | Apache 2.0 (Pictogrammers Free License; code MIT) | [`Templarian/MaterialDesign-Webfont`](https://github.com/Templarian/MaterialDesign-Webfont) | none |
-| MFG Labs iconset | [mfglabs-iconset](mfglabs-iconset/) | untagged, 0463005 | icons CC BY 3.0 (named CC BY-SA), font SIL OFL | [`MfgLabs/mfglabs-iconset`](https://github.com/MfgLabs/mfglabs-iconset) | none |
-| Modern Pictograms 1 | [modern-pictograms-1](modern-pictograms-1/) | 1.000 (2012; Font Squirrel's package, from the Internet Archive, untracked) | SIL OFL 1.1, reserved font name | [thedesignoffice.org](http://thedesignoffice.org/project/modern-pictograms/) (John Caserta) | none (the RAD Debugger's Find and Grid icons come from it) |
-| Phosphor | [phosphor](phosphor/) | 2.1.2 | MIT | [`phosphor-icons/web`](https://github.com/phosphor-icons/web) | Phosphor: 1.3.0, one font for every weight, through QtAwesome |
-| Remix Icon | [remix-icon](remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | [`Remix-Design/RemixIcon`](https://github.com/Remix-Design/RemixIcon) | `RemixIcon`: 2.5.0 through QtAwesome |
-| Typicons | [typicons](typicons/) | 2.1.2 | SIL OFL 1.1 (artwork CC BY-SA 4.0) | [`stephenhutchings/typicons.font`](https://github.com/stephenhutchings/typicons.font) | none |
-| Typicons 1 | [typicons-1](typicons-1/) | 1.0 (2012; from the Internet Archive, untracked) | CC BY-SA 3.0 | [typicons.com](http://typicons.com/) (Stephen Hutchings) | none |
-| Web Symbols | [web-symbols](web-symbols/) | 1.000 (2011; from the Internet Archive, untracked) | SIL OFL 1.1, reserved font name | [justbenicestudio.com](http://www.justbenicestudio.com/studio/websymbols/) (Just Be Nice studio) | none |
-| Zocial | [zocial](zocial/) | 1.4.0 | MIT; brand logos are trademarks | [`smcllns/css-social-buttons`](https://github.com/smcllns/css-social-buttons) | none |
-| Arimo | [arimo](arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 | [`googlefonts/Arimo`](https://github.com/googlefonts/Arimo) | none (RandyOS's site uses its WOFF2) |
-| IBM Plex Mono | [ibm-plex-mono](ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
-| IBM Plex Sans | [ibm-plex-sans](ibm-plex-sans/) | 2.0.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
-| IBM Plex Serif | [ibm-plex-serif](ibm-plex-serif/) | 2.0.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none (RandyOS's site uses its WOFF2) |
-| JetBrains Mono Nerd Font (Mono, Regular) | [`nerd-fonts/JetBrainsMono`](nerd-fonts/JetBrainsMono/) | Nerd Fonts 3.5.1 (JetBrains Mono 2.304) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Arimo Nerd Font (Regular) | [`nerd-fonts/Arimo`](nerd-fonts/Arimo/) | Nerd Fonts 3.5.1 (Arimo 1.33) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Atkinson Hyperlegible Mono Nerd Font, named Atkynson Mono (Mono, Regular) | [`nerd-fonts/AtkinsonHyperlegibleMono`](nerd-fonts/AtkinsonHyperlegibleMono/) | Nerd Fonts 3.5.1 (Atkinson Hyperlegible Mono 2.001) | SIL OFL 1.1, reserved font names | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Commit Mono Nerd Font (Mono, Regular) | [`nerd-fonts/CommitMono`](nerd-fonts/CommitMono/) | Nerd Fonts 3.5.1 (Commit Mono 1.143) | SIL OFL 1.1 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Ubuntu Nerd Font (Regular) | [`nerd-fonts/Ubuntu`](nerd-fonts/Ubuntu/) | Nerd Fonts 3.5.1 (Ubuntu 0.83) | Ubuntu Font Licence 1.0 | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none (rgui and rstd name it) |
-| Nerd Fonts glyph names (no font) | [`nerd-fonts/glyphnames`](nerd-fonts/glyphnames/) | 3.5.1 | MIT | [`ryanoasis/nerd-fonts`](https://github.com/ryanoasis/nerd-fonts) | none |
-
-Two folders hold SVG images, not fonts, as their upstreams publish no font: [entypo-plus](entypo-plus/) and [maki](maki/). A project that wants a font of them builds its own from the SVG files.
-
-### Finding a glyph by name
-
-Each icon set has the map of upstream from names to code points (or, for the SVG sets, one file per name), so that a build step can take glyphs by name:
-
-| Folder | Map |
-| --- | --- |
-| [brandico](brandico/), [fontelico](fontelico/) | `config.yml` (`css` is the name, `code` the code point) |
-| [codicons](codicons/) | `dist/codicon.css`, `dist/codicon.csv` |
-| [elusive-icons](elusive-icons/) | `css/elusive-icons.css` |
-| [entypo-2](entypo-2/) | `Entypo/Glyph guide.rtf` |
-| [entypo-plus](entypo-plus/), [maki](maki/) | the SVG files' names |
-| [fluent-system-icons](fluent-system-icons/) | the `.json` beside each font in `fonts/` |
-| [font-awesome-4](font-awesome-4/), [font-awesome-5](font-awesome-5/), [font-awesome-6](font-awesome-6/), [font-awesome-7](font-awesome-7/) | the stylesheets in `css/` |
-| [iconic](iconic/) | `iconic_fill.json` and `iconic_stroke.json` (and their CSS) beside each font in `font/` |
-| [material-design-icons-5](material-design-icons-5/), [material-design-icons-6](material-design-icons-6/), [material-design-icons-7](material-design-icons-7/) | `css/materialdesignicons.css` |
-| [mfglabs-iconset](mfglabs-iconset/) | `css/mfglabs_iconset.css` |
-| [modern-pictograms-1](modern-pictograms-1/) | none of upstream (each pictogram is on an ASCII character); `fontello/modernpics.font`'s `config.yml` names them, `from` being the code point here |
-| [phosphor](phosphor/) | `style.css` beside each weight's font in `src/` |
-| [remix-icon](remix-icon/) | `fonts/remixicon.css` |
-| [typicons](typicons/) | `src/font/typicons.json`, `src/font/typicons.css` |
-| [typicons-1](typicons-1/) | `typicons_kit/css/typicons.css` (each name on an ASCII character) |
-| [web-symbols](web-symbols/) | none of upstream (each symbol is on an ASCII character, named on its page); `fontello/websymbols-uni.font`'s `config.yml` names them, `from` being the code point here |
-| [zocial](zocial/) | `css/zocial.css` |
-| the folders under `nerd-fonts/` | [`nerd-fonts/glyphnames/glyphnames.json`](nerd-fonts/glyphnames/glyphnames.json) |
-
-## Not included
-
-The conclusions on these, with those on the questions that are settled, are on the wiki page [Excluded fonts](https://github.com/chasingdaylight/fonts/wiki/Excluded-fonts).
-
-| Font | Why |
-| --- | --- |
-| Remix Icon 4.9.0 and later | Since 4.9.0 (2026-01) under the Remix Icon License v1.0, which is none of those; [remix-icon](remix-icon/) is 4.8.0, the last release under Apache 2.0. |
-| Entypo+ from others (the npm package `entypo` of `hypermodules/entypo`, `@icon/entypo`, Fontello's `fontello/entypo`) | Repackaged copies, not the author's files: [entypo-plus](entypo-plus/) and [entypo-2](entypo-2/) hold the archives the author's own site served, taken from the Internet Archive as the site's download links are dead. `danielbruce/entypo`, untagged since 2012, says not to use it yet and holds a font changed from the original 2.0. |
-| The RAD Debugger's `icons.ttf` | A Fontello build with no notice of its sources' licenses; emanspeaks decided it is not kept or redistributed. Its icons come from Font Awesome 4 and Entypo. |
-| Meteocons (Alessio Atzeni) | One release (2012-05), whose download is unchanged since (the archive's copies of 2013 and today's are the same bytes). Its `License.txt` and the font's names table say "You must not resell any icons or distribute them in any other way", and the site and its launch post (captures from 2012-10 on) "Do not redistribute o sell". Fontello's "SIL" has no source found: its request for the set (`fontello/fontello#90`) quotes no word of the author. |
-| Modern Pictograms 2 and later (John Caserta) | Modern Pictograms Pro (2013, modernpictograms.com) is sold, and its license forbids redistributing the font; version 1, under the SIL OFL, is [modern-pictograms-1](modern-pictograms-1/). |
-| Linecons (Designmodo) | One release (2013-02), made for Smashing Magazine. The `readme.txt` in its download says "You may not redistribute or sell these icon set on any other website or source"; the pages of Designmodo and Smashing Magazine (2013 to 2023) allow use in any project and name no license. Fontello's "CC BY" has no source found. |
-| Phosphor 1 | An older major version than the one taken, 2.1.2 (pyrandyos had 1.3.0). Added when a project asks. |
-| The other files of the Nerd Fonts archives | Only the files that rgui and rstd name are kept (one style of each family, 2 to 3 MB each); the rest of each archive is added from the same release when a project asks. |
-| The other IBM Plex families | Sans Condensed, Sans Arabic, Sans Devanagari, Sans Hebrew, Sans Thai, Sans Thai Looped, Sans JP, Sans KR, Sans SC, Sans TC, Math, and the variable fonts: added from the same repository when a project asks. The CJK families are large (the release archive of Sans SC alone is 499 MB). |
-
-## Using it from Zig
-
-Add the repository to `build.zig.zon` at a tag or commit; `zig fetch` writes the hash:
+From Zig, add the repository to `build.zig.zon` at a tag or commit (`zig fetch` writes the hash), and take a file by its path:
 
 ```sh
 zig fetch --save=fonts git+https://github.com/chasingdaylight/fonts#<tag or commit>
 ```
 
-Then in `build.zig`, take a file by its path in this repository:
-
 ```zig
 const fonts = b.dependency("fonts", .{});
-const codicon = fonts.path("codicons/dist/codicon.ttf");
-// install it, or embed it: mod.addAnonymousImport("codicon.ttf", .{ .root_source_file = codicon });
-b.getInstallStep().dependOn(&b.addInstallFileWithDir(codicon, .{ .custom = "fonts" }, "codicon.ttf").step);
+const codicon = fonts.path("icon-fonts/codicons/dist/codicon.ttf");
 ```
 
-Ship the font's license files (named in its `PROVENANCE.md`) with whatever carries the font.
-
-## Using it from Python
-
-Add it as a submodule and read the files from there:
+For one family, take its archive from a release instead. Each release, `vVERSION` with the version of `build.zig.zon`, has every font folder as an archive of its own, `NAME.tar.gz` with the folder name: it holds the folder at the same path, its license and `PROVENANCE.md` included, and a `build.zig.zon` that names the package as the folder, with underscores for hyphens (`ibm_plex_mono`). Moving from the repository to an archive changes only the URL and the hash. `SHA256SUMS` in the release gives the SHA-256 of each archive, and `zig-hashes.txt` the hash of each package.
 
 ```sh
-git submodule add https://github.com/chasingdaylight/fonts.git fonts
+zig fetch --save https://github.com/chasingdaylight/fonts/releases/download/v<version>/arimo.tar.gz
 ```
 
-## Adding a font
+```zig
+const arimo = b.dependency("arimo", .{});
+const regular = arimo.path("text-fonts/arimo/fonts/ttf/Arimo-Regular.ttf");
+```
 
-A font not yet in the repository is added by a pull request into `dev`:
+From Python, add it as a git submodule. Ship the license files of a font (named in its `PROVENANCE.md`) with whatever carries it. For Nerd Fonts icons beside a text font, use Symbols Nerd Font as a fallback font.
 
-1. Find the font's real upstream (the project's own repository or release page, not a mirror; where its download is gone, the Internet Archive's copy of that very file) and check its license: SIL OFL 1.1, CC BY, CC BY-SA, CC0, MIT, Apache 2.0, ISC and the Ubuntu Font Licence 1.0 are taken as they are; anything else, or a license upstream does not state clearly, goes to "Not included" for emanspeaks to decide.
-2. Download the latest tagged release's files from the upstream into a scratch folder, and put them in the font's folder unchanged, at the paths upstream gives them: the `.ttf` or `.otf`, the code point map or CSS of upstream where it has one, and its license. Where upstream names a license without its text, add the license's text from its steward beside it.
-3. Write the folder's `PROVENANCE.md` as the others are, with its `Track` line (below); `bash tools/sums.sh FOLDER` prints its SHA-256 block.
-4. Add the folder's row in the table above, run `bash tools/check.sh`, and commit that family alone.
+## Icon fonts
 
-## Updates
+In `icon-fonts/`. The name map is the file of upstream that gives each glyph name its code point.
 
-Each folder's `PROVENANCE.md` has a line `` - Track: `KIND SOURCE SELECTOR CURRENT` `` that says which releases of upstream it follows and which it holds: `tags` (the newest git tag of the GitHub repository SOURCE matching the regular expression SELECTOR, which keeps a folder to its major version), `npm` (the npm package's dist-tag), `release` (the latest GitHub release, from which the archive SELECTOR is taken), `commit` (the tip of a branch, or the last commit of a branch changing one path, `BRANCH:PATH`, where upstream tags nothing) or `none` (untracked, where upstream publishes nothing that can be followed, as for the two Entypo folders).
+| Family | Folder | Version | License | Name map |
+| --- | --- | --- | --- | --- |
+| [Brandico](https://github.com/fontello/brandico.font) | [brandico](icon-fonts/brandico/) | untagged, 97e82db | SIL OFL font, icons CC BY or CC BY-SA 3.0; brand logos | `config.yml` |
+| [Codicons](https://github.com/microsoft/vscode-codicons) | [codicons](icon-fonts/codicons/) | 0.0.46-24 | CC BY 4.0 (code MIT) | `dist/codicon.css`, `dist/codicon.csv` |
+| [Elusive Icons](https://github.com/dovy/elusive-icons) | [elusive-icons](icon-fonts/elusive-icons/) | 2.0.0 (untagged, 5ddd916) | SIL OFL 1.1 (code MIT) | `css/elusive-icons.css` |
+| [Entypo 2](http://www.entypo.com) | [entypo-2](icon-fonts/entypo-2/) | 2.0 (2012, from the Internet Archive) | icons CC BY-SA 3.0, font SIL OFL; brand logos | `Entypo/Glyph guide.rtf` |
+| [Entypo+](https://entypo.webflow.io) (SVG) | [entypo-plus](icon-fonts/entypo-plus/) | the archive of 2016 (from the Internet Archive) | CC BY-SA 4.0; brand logos | the SVG file names |
+| [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) | [fluent-system-icons](icon-fonts/fluent-system-icons/) | 1.1.348 | MIT | the `.json` beside each font in `fonts/` |
+| [Font Awesome 4](https://github.com/FortAwesome/Font-Awesome) | [font-awesome-4](icon-fonts/font-awesome-4/) | 4.7.0 | SIL OFL 1.1 (code MIT); brand logos | `css/` |
+| [Font Awesome 5](https://github.com/FortAwesome/Font-Awesome) | [font-awesome-5](icon-fonts/font-awesome-5/) | 5.15.4 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand logos | `css/` |
+| [Font Awesome 6](https://github.com/FortAwesome/Font-Awesome) | [font-awesome-6](icon-fonts/font-awesome-6/) | 6.7.2 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand logos | `css/` |
+| [Font Awesome 7](https://github.com/FortAwesome/Font-Awesome) | [font-awesome-7](icon-fonts/font-awesome-7/) | 7.3.1 | SIL OFL 1.1 (icons CC BY 4.0, code MIT); brand logos | `css/` |
+| [Fontelico](https://github.com/fontello/fontelico.font) | [fontelico](icon-fonts/fontelico/) | untagged, 8d06593 | SIL OFL font, icons CC BY or CC BY-SA 3.0 | `config.yml` |
+| [Iconic](https://github.com/somerandomdude/Iconic) | [iconic](icon-fonts/iconic/) | untagged, 3a11360 | CC BY-SA 3.0 US | the `.json` beside each font in `font/` |
+| [Maki](https://github.com/mapbox/maki) (SVG) | [maki](icon-fonts/maki/) | 8.0.1 | CC0 1.0 | the SVG file names |
+| [Material Design Icons 5](https://github.com/Templarian/MaterialDesign-Webfont) | [material-design-icons-5](icon-fonts/material-design-icons-5/) | 5.9.55 | Apache 2.0 (code MIT) | `css/materialdesignicons.css` |
+| [Material Design Icons 6](https://github.com/Templarian/MaterialDesign-Webfont) | [material-design-icons-6](icon-fonts/material-design-icons-6/) | 6.9.96 | Apache 2.0 (code MIT) | `css/materialdesignicons.css` |
+| [Material Design Icons 7](https://github.com/Templarian/MaterialDesign-Webfont) | [material-design-icons-7](icon-fonts/material-design-icons-7/) | 7.4.47 | Apache 2.0 (code MIT) | `css/materialdesignicons.css` |
+| [MFG Labs iconset](https://github.com/MfgLabs/mfglabs-iconset) | [mfglabs-iconset](icon-fonts/mfglabs-iconset/) | untagged, 0463005 | icons CC BY 3.0, font SIL OFL | `css/mfglabs_iconset.css` |
+| [Modern Pictograms 1](http://thedesignoffice.org/project/modern-pictograms/) | [modern-pictograms-1](icon-fonts/modern-pictograms-1/) | 1.000 (2012, from the Internet Archive) | SIL OFL 1.1, reserved font name | none (each on an ASCII character; [`fontello/modernpics.font`](https://github.com/fontello/modernpics.font) names them in `config.yml`) |
+| [Phosphor](https://github.com/phosphor-icons/web) | [phosphor](icon-fonts/phosphor/) | 2.1.2 | MIT | `style.css` beside each font in `src/` |
+| [Remix Icon](https://github.com/Remix-Design/RemixIcon) | [remix-icon](icon-fonts/remix-icon/) | 4.8.0 (the last under Apache 2.0) | Apache 2.0 | `fonts/remixicon.css` |
+| [Typicons](https://github.com/stephenhutchings/typicons.font) | [typicons](icon-fonts/typicons/) | 2.1.2 | SIL OFL 1.1 (artwork CC BY-SA 4.0) | `src/font/typicons.json` |
+| [Typicons 1](http://typicons.com/) | [typicons-1](icon-fonts/typicons-1/) | 1.0 (2012, from the Internet Archive) | CC BY-SA 3.0 | `typicons_kit/css/typicons.css` |
+| [Web Symbols](http://www.justbenicestudio.com/studio/websymbols/) | [web-symbols](icon-fonts/web-symbols/) | 1.000 (2011, from the Internet Archive) | SIL OFL 1.1, reserved font name | none (each on an ASCII character; [`fontello/websymbols-uni.font`](https://github.com/fontello/websymbols-uni.font) names them in `config.yml`) |
+| [Zocial](https://github.com/smcllns/css-social-buttons) | [zocial](icon-fonts/zocial/) | 1.4.0 | MIT; brand logos | `css/zocial.css` |
 
-- `bash tools/updates.sh` reports, for every folder, whether upstream has a newer release on that line, and whether that release changes a license file beyond its years (as Remix Icon's 4.9 does), or cannot be read.
-- `bash tools/updates.sh --apply NAME` brings the folder NAME to the newer release: the same files, at their paths, each checked against the hash upstream gives it, and its `PROVENANCE.md` and its row in the table above rewritten. Where a license file changed, it changes nothing and says so.
-- The Updates workflow (`.github/workflows/updates.yml`) runs every Monday and by hand (with `dry_run` to only report). For each folder with a newer release it opens one pull request into `main` from the branch `<font>-updates-<version>`, carrying the next patch version of the package, so that merging it is a release; where a license changed, it opens an issue for emanspeaks instead (`tools/update-prs.sh`). A pull request or issue opened once for a font and version is never opened again.
+Entypo+ and Maki publish SVG images and no font; a project that wants a font of them builds its own.
 
-## Checks
+## Text fonts
 
-`bash tools/check.sh` checks every font folder: its `PROVENANCE.md`, its license files, and every file's SHA-256. CI (`.github/workflows/check.yml`) runs it for every pull request and every push to `main`, with `zig build` (Zig 0.17.1), markdownlint and cspell, which fails on a word that is neither in its dictionaries nor in `.vscode/ltex.dictionary.en-US.txt`. A made-up string or a name that appears once gets an inline `cspell:ignore`; a new word goes to emanspeaks. Pull requests opened by the Updates workflow start no workflow, as GitHub has it for its token; that workflow starts the Check workflow on their branch itself.
+In `text-fonts/`.
+
+| Family | Folder | Version | License |
+| --- | --- | --- | --- |
+| [Arimo](https://github.com/googlefonts/Arimo) | [arimo](text-fonts/arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 |
+| [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) | [atkinson-hyperlegible-mono](text-fonts/atkinson-hyperlegible-mono/) | 2.001 (untagged, 154d503) | SIL OFL 1.1 |
+| [Commit Mono](https://github.com/eigilnikolajsen/commit-mono) | [commit-mono](text-fonts/commit-mono/) | 1.143 (FontLab exports, ecd81cd) | SIL OFL 1.1 |
+| [Droid Sans Fallback](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/fonts/) | [droid-sans-fallback](text-fonts/droid-sans-fallback/) | 2.55b (untagged, 1099b17) | Apache 2.0 |
+| [Hershey Fonts](https://github.com/kamalmostafa/hershey-fonts) (stroke fonts, `.jhf`) | [hershey](text-fonts/hershey/) | untagged, 3cb4789 | Hershey Font License (acknowledgments distributed with the data) |
+| [IBM Plex Mono](https://github.com/IBM/plex) | [ibm-plex-mono](text-fonts/ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name |
+| [IBM Plex Sans](https://github.com/IBM/plex) | [ibm-plex-sans](text-fonts/ibm-plex-sans/) | 2.0.0 | SIL OFL 1.1, reserved font name |
+| [IBM Plex Serif](https://github.com/IBM/plex) | [ibm-plex-serif](text-fonts/ibm-plex-serif/) | 2.0.0 | SIL OFL 1.1, reserved font name |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | [jetbrains-mono](text-fonts/jetbrains-mono/) | 2.304 | SIL OFL 1.1 |
+| [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) (`COLR` version 1) | [noto-color-emoji](text-fonts/noto-color-emoji/) | 2.057, Emoji 18.0 (1ffdd21) | SIL OFL 1.1 |
+| [Ubuntu](https://design.ubuntu.com/font) | [ubuntu](text-fonts/ubuntu/) | 0.83 | Ubuntu Font Licence 1.0 |
+
+The Hershey Fonts are stroke fonts: each glyph is a list of points, in the `.jhf` format, that a project draws itself. Ship `hershey-fonts/hershey.txt` with them; it holds the acknowledgments their license requires.
+
+## Nerd Fonts
+
+In `nerd-fonts/`, from [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts). Symbols Nerd Font holds the icons of Nerd Fonts and no letters, to be used as a fallback font beside any text font.
+
+| Family | Folder | Version | License |
+| --- | --- | --- | --- |
+| Symbols Nerd Font, Symbols Nerd Font Mono | [symbols-only](nerd-fonts/symbols-only/) | 3.5.1 | MIT; the icons under the licenses of their sets; brand logos |
+| Glyph names (no font; the name map of Symbols Nerd Font) | [glyphnames](nerd-fonts/glyphnames/) | 3.5.1 | MIT |
+
+## Derived fonts
+
+Built by this repository from the fonts above, by a workflow, and published as the assets of a GitHub release; never committed.
+
+| Font | Recipe | Built from | License | Releases |
+| --- | --- | --- | --- | --- |
+| RHyperCommitNerdMono (Regular, Italic, Bold, Bold Italic; TrueType, hinted) | [RHyperCommitNerdMono](RHyperCommitNerdMono/) | Commit Mono 1.143 with the settings emanspeaks chose on its website, `q`, `2`, `8`, and `9` from Atkinson Hyperlegible Mono 2.001, the Nerd Fonts 3.5.1 patch, ttfautohint | SIL OFL 1.1; the Nerd Fonts glyphs under the licenses of their sets | `rhcnm-1.143-r1` and later |
+
+Fonts left out, and why, are on the wiki page [Excluded fonts](https://github.com/chasingdaylight/fonts/wiki/Excluded-fonts).

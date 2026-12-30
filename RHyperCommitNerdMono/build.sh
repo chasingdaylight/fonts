@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Builds RHyperCommitNerdMono from the fonts in text-fonts/commit-mono/ and
+# text-fonts/atkinson-hyperlegible-mono/: the glyphs of borrowed.txt taken
+# from Atkinson and fitted to Commit, and the small figures and fractions of
+# small.txt made again from them (borrow.ff), the settings emanspeaks chose on
+# commitmono.com (settings.json, applied by settings.ff), the Nerd Fonts patch
+# (Mono, every glyph set), and TrueType hinting by ttfautohint with the
+# options upstream hints its release with.
+# Usage: bash RHyperCommitNerdMono/build.sh OUT
+# OUT/fonts gets the release: the four fonts, the licenses, the settings and
+# SHA256SUMS. OUT/control gets, for check.sh, each style before the Nerd Fonts
+# patch: as built (hybrid), without the borrowed glyphs (commit), and without
+# settings or borrowed glyphs (plain). Needs fontforge (with native scripting),
+# ttfautohint, jq, docker, and Zig (ZIG names it; zig by default) for
+# tools/fontinfo.zig.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$here/.." && pwd)
+[ $# -eq 1 ] || { echo "usage: bash RHyperCommitNerdMono/build.sh OUT" >&2; exit 2; }
+mkdir -p "$1"
+out=$(cd "$1" && pwd)
+
+# Nerd Fonts 3.5.1: the image of its font-patcher 4.27.2, by digest
+patcher=nerdfonts/patcher:4.27.2@sha256:cb44537cfa8dafcc99f8f832660c5639ae3e084575d81180d9353f0c6e306924
+# its tag v3.5.1, for the license files the image leaves out
+nerd_commit=b894ea7803af6aade63d60a4381e006098ec9c4d
+family=RHyperCommitNerdMono
+settings=$here/settings.json
+src=$root/text-fonts/commit-mono/src/fonts/fontlab
+atk=$root/text-fonts/atkinson-hyperlegible-mono/fonts/otf
+release=$(cat "$here/release.txt")
+zig=${ZIG:-zig}
+
+fail() {
+  echo "error: $*" >&2
+  exit 1
+}
+
+# notice FONT: name ID 0 of FONT, its copyright notice
+notice() {
+  "$zig" run "$root/tools/fontinfo.zig" -- "$1" | sed -n 's/^name0 //p'
+}
+
+# The settings this recipe supports: the Regular of weight 400, as the
+# website gives it, and the Bold of 700; no spacing or height change.
+[ "$(jq -r .weight "$settings")" = 400 ] || fail "settings.json: only weight 400 is supported"
+[ "$(jq -r .italic "$settings")" = false ] || fail "settings.json: only italic false is supported"
+[ "$(jq -r .letterSpacing "$settings")" = 0 ] || fail "settings.json: only letterSpacing 0 is supported"
+[ "$(jq -r .lineHeight "$settings")" = 1 ] || fail "settings.json: only lineHeight 1 is supported"
+# the website takes the alternates last first (download_wizard.js)
+alternates=$(jq -r '[.alternates | to_entries[] | select(.value) | .key] | reverse | join(",")' "$settings")
+features=$(jq -r '[.features | to_entries[] | select(.value) | .key] | join(",")' "$settings")
+# the lines of borrowed.txt as borrow.ff takes them
+entries=$(awk '!/^#/ && NF {
+  if (NF != 8) { print "borrowed.txt: line " NR " has " NF " fields, not 8" > "/dev/stderr"; exit 1 }
+  printf "%s%s:%s:%s:%s:%s:%s", sep, $1, $3, $4, $5, $6, $8; sep = ";"
+}' "$here/borrowed.txt")
+[ -n "$entries" ] || fail "borrowed.txt: no glyphs"
+# and the glyph with an APART gap, for settings.ff (one at most)
+apart=$(awk '!/^#/ && NF && $7 != "-" { printf "%s%s:%s", sep, $1, $7; sep = ";" }' "$here/borrowed.txt")
+case $apart in *";"*) fail "borrowed.txt: APART for one glyph at most" ;; "") apart=- ;; esac
+# and of small.txt
+small=$(awk '!/^#/ && NF {
+  if (NF != 6) { print "small.txt: line " NR " has " NF " fields, not 6" > "/dev/stderr"; exit 1 }
+  printf "%s%s:%s:%s:%s:%s", sep, $1, $3, $4, $5, $6; sep = ";"
+}' "$here/small.txt")
+[ -n "$small" ] || small=-
+
+fontforge -version 2>&1 | grep -i version | head -2
+ttfautohint --version | head -1
+docker pull -q "$patcher"
+nerd=$(docker run --rm --entrypoint fontforge "$patcher" -quiet -script /nerd/font-patcher --version)
+echo "$nerd"
+case $nerd in *"(3.5.1)"*) ;; *) fail "the patcher image is not Nerd Fonts 3.5.1" ;; esac
+
+rm -rf "$out/work" "$out/fonts" "$out/control"
+mkdir -p "$out/work/borrowed" "$out/work/commit" "$out/work/settings" "$out/work/patched" "$out/fonts" \
+  "$out/control/hybrid" "$out/control/commit" "$out/control/plain"
+# the font of Commit, the font of Atkinson whose stems are closest once
+# fitted, and the style
+styles=("400Regular|Regular|Regular" "400Italic|Italic|Italic"
+  "700Regular|SemiBold|Bold" "700Italic|SemiBoldItalic|Bold Italic")
+for entry in "${styles[@]}"; do
+  IFS='|' read -r file from style <<<"$entry"
+  name=$family-${style// /}
+  commit=$src/CommitMonoV143-$file.otf
+  echo "== $name: Commit Mono $file, Atkinson Hyperlegible Mono $from"
+  cp "$commit" "$out/work/scratch.otf"
+  fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atk/AtkinsonHyperlegibleMono-$from.otf" \
+    "$out/work/borrowed/$name.sfd" "$entries" "$(notice "$commit"); $(notice "$atk/AtkinsonHyperlegibleMono-$from.otf")" \
+    "$small" "$out/work/scratch.otf"
+  fontforge -quiet -lang=ff -script "$here/borrow.ff" "$commit" "$atk/AtkinsonHyperlegibleMono-$from.otf" \
+    "$out/work/commit/$name.sfd" - - - -
+  fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/borrowed/$name.sfd" \
+    "$out/work/settings/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}" "$apart"
+  fontforge -quiet -lang=ff -script "$here/settings.ff" "$out/work/commit/$name.sfd" \
+    "$out/control/commit/$name.ttf" "$family" "$style" "${alternates:--}" "${features:--}" -
+  fontforge -quiet -lang=ff -script "$here/settings.ff" "$commit" \
+    "$out/control/plain/$name.ttf" "$family" "$style" - - -
+  cp "$out/work/settings/$name.ttf" "$out/control/hybrid/$name.ttf"
+  # renaming off (--makegroups -1): settings.ff named the font
+  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$out/work:/work" -w /work \
+    --entrypoint fontforge "$patcher" -quiet -script /nerd/font-patcher \
+    --mono --complete --makegroups -1 --quiet --no-progressbars \
+    --outputdir /work/patched "/work/settings/$name.ttf"
+  [ -f "$out/work/patched/$name.ttf" ] || fail "the patcher wrote no $name.ttf"
+done
+
+# as upstream: the Regular is the reference of every style (src/txt/ttfautohint.txt)
+for entry in "${styles[@]}"; do
+  IFS='|' read -r file from style <<<"$entry"
+  name=$family-${style// /}
+  ttfautohint -R "$out/work/patched/$family-Regular.ttf" -a sss \
+    "$out/work/patched/$name.ttf" "$out/fonts/$name.ttf"
+done
+
+cp "$root/text-fonts/commit-mono/src/txt/license.txt" "$out/fonts/OFL.txt"
+cp "$root/text-fonts/atkinson-hyperlegible-mono/OFL.txt" "$out/fonts/OFL-AtkinsonHyperlegibleMono.txt"
+cp "$settings" "$out/fonts/settings.json"
+cp "$here/borrowed.txt" "$here/small.txt" "$out/fonts/"
+# the licenses of Nerd Fonts, from its tag, and of its glyph sets, from the image
+mkdir -p "$out/fonts/nerd-fonts"
+while read -r sum name; do
+  curl -fsSL --retry 3 -o "$out/fonts/nerd-fonts/$name" \
+    "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/$nerd_commit/$name"
+  echo "$sum  $out/fonts/nerd-fonts/$name" | sha256sum -c --quiet || fail "$name of Nerd Fonts changed"
+done <<END
+1f6ad4edae6479aaace3112ede5279a23284ae54b2a34db66357aef5f64df160 LICENSE
+c2a3f634fa1e5001912f4f19a42fa86fdef5654691b70000f936089325aa404f license-audit.md
+END
+docker run --rm --user "$(id -u):$(id -g)" -v "$out/fonts:/fonts" --entrypoint sh "$patcher" -c '
+  set -e
+  cd /nerd/src/glyphs
+  for f in */LICENSE*; do mkdir -p "/fonts/nerd-fonts/glyphs/${f%/*}"; cp "$f" "/fonts/nerd-fonts/glyphs/$f"; done'
+sums=$(cd "$out/fonts" && find . -type f | sed 's#^\./##' | LC_ALL=C sort | xargs sha256sum)
+echo "$sums" >"$out/fonts/SHA256SUMS"
+rm -rf "$out/work"
+echo "built $release in $out/fonts"

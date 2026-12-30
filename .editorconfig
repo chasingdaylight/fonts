@@ -24,7 +24,7 @@ indent_style = unset
 indent_size = unset
 charset = unset
 
-[{.github,tools,.vscode}/**]
+[{.github,tools,.vscode,RHyperCommitNerdMono}/**]
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true

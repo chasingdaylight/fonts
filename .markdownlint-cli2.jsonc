@@ -1,7 +1,7 @@
 {
   "ignores": [
     // upstream's own Markdown in the font folders, as published
-    "*/**/README.md",
+    "!(RHyperCommitNerdMono)/**/README.md",
     "*/**/LICENCE.md",
     "zig-pkg/**",
     ".zig-cache/**",

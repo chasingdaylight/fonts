@@ -1,0 +1,21 @@
+# Prints, for each glyph named in the file $2 (space separated) of the font $1,
+# the leftmost and rightmost ink of each row: "NAME Y LEFT RIGHT", Y from
+# $3 to $4 by $5.
+Open($1)
+names = StrSplit(LoadStringFromFile($2), " ")
+i = 0
+while (i < SizeOf(names))
+  if (names[i] != "")
+    Select(names[i])
+    y = Strtol($3)
+    while (y <= Strtol($4))
+      runs = GlyphInfo("XProfile", y)
+      if (SizeOf(runs) > 0)
+        a = runs[0]; b = runs[SizeOf(runs) - 1]
+        Print(names[i] + " " + ToString(y) + " " + ToString(a) + " " + ToString(b))
+      endif
+      y = y + Strtol($5)
+    endloop
+  endif
+  i++
+endloop

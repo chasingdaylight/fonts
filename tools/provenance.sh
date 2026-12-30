@@ -34,10 +34,11 @@ upstream_files() {
 }
 
 # version_of KIND TAG: the version a tag names (v4.7.0 and @ibm/plex-mono@2.5.0
-# name 4.7.0 and 2.5.0); a commit's first seven digits stand for its version
+# name 4.7.0 and 2.5.0); the first seven digits of a commit, or of a
+# file followed by its blob hash, stand for its version
 version_of() {
   local t=${2##*@}
-  if [ "$1" = commit ]; then echo "${2:0:7}"; else echo "${t#v}"; fi
+  if [ "$1" = commit ] || [ "$1" = blob ]; then echo "${2:0:7}"; else echo "${t#v}"; fi
 }
 
 # rewrite FOLDER NEW LINES [FETCHED]: after an update to NEW, its Release,

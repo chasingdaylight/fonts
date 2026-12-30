@@ -1,0 +1,93 @@
+name: RHyperCommitNerdMono
+
+# cspell:ignore rhcnm ttfautohint
+
+# Builds RHyperCommitNerdMono (recipe in RHyperCommitNerdMono/) from
+# text-fonts/commit-mono/ and text-fonts/atkinson-hyperlegible-mono/ and checks
+# it, for every push that changes the recipe, its sources or this workflow, and
+# keeps the fonts as an artifact. On main, a build whose release
+# (RHyperCommitNerdMono/release.txt) has no tag yet is published: the workflow
+# makes the tag and the GitHub release with the fonts.
+
+on:
+  push:
+    paths:
+      - text-fonts/commit-mono/**
+      - text-fonts/atkinson-hyperlegible-mono/**
+      - RHyperCommitNerdMono/**
+      - tools/fontinfo.zig
+      - .github/workflows/rhcnm.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  ZIG_VERSION: 0.17.1
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends fontforge-nox ttfautohint libharfbuzz-bin
+          dpkg-query -W fontforge-nox ttfautohint libharfbuzz-bin jq
+
+      - uses: randyos-org/setup-zig@bd9719185e5350e25dfaed832f37f7e869f47469  # node24: v2.2.1 on Node.js 24, until upstream releases it
+        with:
+          version: ${{ env.ZIG_VERSION }}
+
+      - name: Build
+        run: bash RHyperCommitNerdMono/build.sh "$RUNNER_TEMP/rhcnm"
+
+      - name: Check
+        run: bash RHyperCommitNerdMono/check.sh "$RUNNER_TEMP/rhcnm"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rhcnm
+          path: ${{ runner.temp }}/rhcnm/fonts
+          if-no-files-found: error
+
+  release:
+    name: Release
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rhcnm
+          path: ${{ runner.temp }}/rhcnm
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(cat RHyperCommitNerdMono/release.txt)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is released already; raise the revision in RHyperCommitNerdMono/release.txt for a new release"
+            exit 0
+          fi
+          cd "$RUNNER_TEMP/rhcnm"
+          zip -q -r "$tag.zip" .
+          notes="RHyperCommitNerdMono: Commit Mono ${tag#rhcnm-} with the settings of RHyperCommitNerdMono/settings.json, q, 2, 8, and 9 from Atkinson Hyperlegible Mono 2.001 (RHyperCommitNerdMono/borrowed.txt) with the small figures of RHyperCommitNerdMono/small.txt made from them, the Nerd Fonts 3.5.1 glyphs (Mono), and TrueType hinting by ttfautohint. Built from $GITHUB_SHA; see RHyperCommitNerdMono/README.md."
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" --notes "$notes" ./*.ttf "$tag.zip" SHA256SUMS

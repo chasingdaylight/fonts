@@ -1,0 +1,272 @@
+# Applies the settings of commitmono.com to one of the fonts of Commit Mono (the
+# .sfd of borrow.ff, or an .otf of upstream), as the website does
+# (src/js/download_wizard.js), names it as one style of a family, and writes it
+# as TrueType, as its hinting notes do (src/txt/ttfautohint.txt).
+# Usage: fontforge -lang=ff -script settings.ff IN OUT.ttf FAMILY STYLE CVS SSS APART
+# STYLE: Regular, Italic, Bold or Bold Italic. CVS: the alternates to bake in,
+# in the order the website takes them (cv11 first); SSS: the features to turn
+# on in calt. Comma separated; "-" for none. APART: "TARGET:GAP" (below), or -.
+if ($argc != 8)
+  Error("usage: settings.ff IN OUT.ttf FAMILY STYLE CVS SSS APART")
+endif
+# FontForge crashes on chained indexing (a[i][j]), so each element of an array
+# goes through a variable of its own.
+Open($1)
+lookups = GetLookups("GSUB")
+alternates = $5
+features = $6
+
+# An alternate swaps the outlines of each glyph and its substitute in the
+# lookups of the alternate, so that a character keeps its glyph and features.
+if (alternates != "-")
+  cvs = StrSplit(alternates, ",")
+  SetCharCnt(CharCnt() + 1)
+  spare = CharCnt() - 1
+  c = 0
+  while (c < SizeOf(cvs))
+    found = 0
+    l = 0
+    while (l < SizeOf(lookups))
+      info = GetLookupInfo(lookups[l])
+      tags = info[2]
+      hit = 0
+      t = 0
+      while (t < SizeOf(tags))
+        tag = tags[t]
+        if (tag[0] == cvs[c])
+          hit = 1
+        endif
+        t++
+      endloop
+      if (hit)
+        subtables = GetLookupSubtables(lookups[l])
+        s = 0
+        while (s < SizeOf(subtables))
+          pairs = ""
+          SelectAll()
+          foreach
+            subs = GetPosSub(subtables[s])
+            p = 0
+            while (p < SizeOf(subs))
+              sub = subs[p]
+              if (sub[1] == "Substitution")
+                pairs = pairs + GlyphInfo("Name") + " " + sub[2] + ";"
+              endif
+              p++
+            endloop
+          endloop
+          lines = StrSplit(pairs, ";")
+          i = 0
+          while (i < SizeOf(lines))
+            if (lines[i] != "")
+              pair = StrSplit(lines[i], " ")
+              Select(pair[0]); Copy(); Select(spare); Paste()
+              Select(pair[1]); Copy(); Select(pair[0]); Paste()
+              Select(spare); Copy(); Select(pair[1]); Paste()
+              found++
+            endif
+            i++
+          endloop
+          s++
+        endloop
+      endif
+      l++
+    endloop
+    if (found == 0)
+      Error("no substitutions for " + cvs[c])
+    endif
+    Print(cvs[c] + ": " + ToString(found) + " pairs swapped")
+    c++
+  endloop
+  Select(spare)
+  Clear()
+  DetachAndRemoveGlyphs()
+  SetCharCnt(CharCnt() - 1)
+endif
+
+# A feature adds calt to its lookups, for the same scripts and languages.
+# Found first and changed after: changing a lookup while reading its features
+# crashes FontForge.
+if (features != "-")
+  sss = StrSplit(features, ",")
+  todo = ";"
+  k = 0
+  while (k < SizeOf(sss))
+    found = 0
+    l = 0
+    while (l < SizeOf(lookups))
+      info = GetLookupInfo(lookups[l])
+      tags = info[2]
+      t = 0
+      while (t < SizeOf(tags))
+        tag = tags[t]
+        if (tag[0] == sss[k] && Strstr(todo, ";" + ToString(l) + ":") < 0)
+          todo = todo + ToString(l) + ":" + ToString(t) + ";"
+          found++
+        endif
+        t++
+      endloop
+      l++
+    endloop
+    if (found == 0)
+      Error("no lookups for " + sss[k])
+    endif
+    Print(sss[k] + ": " + ToString(found) + " lookups into calt")
+    k++
+  endloop
+  items = StrSplit(todo, ";")
+  i = 0
+  while (i < SizeOf(items))
+    if (items[i] != "")
+      at = StrSplit(items[i], ":")
+      l = Strtol(at[0])
+      info = GetLookupInfo(lookups[l])
+      tags = info[2]
+      tag = tags[Strtol(at[1])]
+      SetFeatureList(lookups[l], tags + [["calt", tag[1]]])
+    endif
+    i++
+  endloop
+endif
+
+# APART "TARGET:GAP": smart kerning keeps a glyph that reaches under the tail
+# of TARGET apart from it. Such a glyph has ink below the baseline that could
+# come within GAP of TARGET when both move toward each other as far as their
+# copies go. Before such a glyph, TARGET moved right goes back to TARGET; after
+# TARGET, such a glyph moved left goes back to itself. Added to calt after the
+# lookups of Commit.
+if ($7 != "-")
+  ap = StrSplit($7, ":"); target = ap[0]; gap = Strtol(ap[1])
+  sides = [".leftL", ".leftM", ".leftS", ".rightL", ".rightM", ".rightS"]
+  Select(target); box = GlyphInfo("BBox"); tx0 = box[0]; bottom = Int(box[1]); cell = GlyphInfo("Width")
+  # the right ink of TARGET in each row below the baseline
+  step = 4
+  rows = (2 - bottom) / step
+  right = Array(rows)
+  r = 0
+  while (r < rows)
+    runs = GlyphInfo("XProfile", bottom + 2 + r * step); right[r] = -100000
+    if (SizeOf(runs) > 0)
+      right[r] = runs[SizeOf(runs) - 1]
+    endif
+    r++
+  endloop
+  # its copies, and how far right they move it
+  all = target; back = ""; reach = 0
+  s = 0
+  while (s < SizeOf(sides))
+    if (InFont(target + sides[s]))
+      all = all + " " + target + sides[s]
+      Select(target + sides[s]); box = GlyphInfo("BBox")
+      if (s >= 3)
+        back = back + " " + target + sides[s]
+        if (box[0] - tx0 > reach)
+          reach = box[0] - tx0
+        endif
+      endif
+    endif
+    s++
+  endloop
+  # every glyph that is no copy, with its least gap to TARGET at rest
+  found = ""
+  SelectAll()
+  foreach
+    name = GlyphInfo("Name")
+    if (name != target && Strstr(name, ".") != 0 && Strstr(name, ".left") < 0 && Strstr(name, ".right") < 0 && GlyphInfo("Width") == cell)
+      least = 100000
+      r = 0
+      while (r < rows)
+        runs = GlyphInfo("XProfile", bottom + 2 + r * step)
+        if (SizeOf(runs) > 0 && right[r] > -100000)
+          if (cell + runs[0] - right[r] < least)
+            least = cell + runs[0] - right[r]
+          endif
+        endif
+        r++
+      endloop
+      if (least < 100000)
+        found = found + name + ":" + ToString(least) + ";"
+      endif
+    endif
+  endloop
+  # those whose copies could still bring them within GAP
+  near = ""; from = ""; to = ""; log = ""
+  items = StrSplit(found, ";")
+  i = 0
+  while (i < SizeOf(items))
+    if (items[i] != "")
+      it = StrSplit(items[i], ":"); name = it[0]; least = Strtol(it[1])
+      Select(name); box = GlyphInfo("BBox"); nx0 = box[0]; pull = 0; moved = ""; same = ""
+      s = 0
+      while (s < 3)
+        if (InFont(name + sides[s]))
+          moved = moved + " " + name + sides[s]; same = same + " " + name
+          Select(name + sides[s]); box = GlyphInfo("BBox")
+          if (nx0 - box[0] > pull)
+            pull = nx0 - box[0]
+          endif
+        endif
+        s++
+      endloop
+      others = ""
+      while (s < SizeOf(sides))
+        if (InFont(name + sides[s]))
+          others = others + " " + name + sides[s]
+        endif
+        s++
+      endloop
+      if (least - reach - pull < gap)
+        near = near + " " + name + moved + others
+        log = log + " " + name + " " + ToString(least)
+        from = from + moved; to = to + same
+      endif
+    endif
+    i++
+  endloop
+  Print(target + " apart by " + ToString(gap) + ", its copies moving it right by " + ToString(reach) + " at most; the glyphs under its tail, with their gaps to it at rest:" + log)
+  fea = "languagesystem DFLT dflt; lookup apartTarget { sub [" + back + "] by " + target + "; } apartTarget;"
+  rules = "sub [" + back + "]' lookup apartTarget [" + near + "];"
+  if (from != "")
+    fea = fea + " lookup apartNeighbor { sub [" + from + "] by [" + to + "]; } apartNeighbor;"
+    rules = rules + " sub [" + all + "] [" + from + "]' lookup apartNeighbor;"
+  endif
+  fea = fea + " lookup apart { " + rules + " } apart; feature calt { lookup apart; } calt;"
+  WriteStringToFile(fea, $2 + ".fea")
+  MergeFeature($2 + ".fea")
+endif
+
+# The names and style bits of one member of a style group of four, as the
+# website sets them, with the Regular bit set for Regular.
+family = $3
+style = $4
+compact = StrJoin(StrSplit(style, " "), "")
+ps_weight = "Regular"
+weight = 400
+stylemap = 0
+macstyle = 0
+if (Strstr(style, "Bold") >= 0)
+  ps_weight = "Bold"
+  weight = 700
+  stylemap = stylemap + 0x20
+  macstyle = macstyle + 1
+endif
+if (Strstr(style, "Italic") >= 0)
+  stylemap = stylemap + 0x01
+  macstyle = macstyle + 2
+endif
+if (stylemap == 0)
+  stylemap = 0x40
+endif
+SetFontNames(family + "-" + compact, family, family + " " + style, ps_weight)
+SetTTFName(0x409, 1, family)
+SetTTFName(0x409, 2, style)
+SetTTFName(0x409, 3, GetTTFName(0x409, 5) + ";" + family + "-" + compact)
+SetTTFName(0x409, 4, family + " " + style)
+SetTTFName(0x409, 6, family + "-" + compact)
+SetTTFName(0x409, 16, family)
+SetTTFName(0x409, 17, style)
+SetOS2Value("Weight", weight)
+SetOS2Value("StyleMap", stylemap)
+SetMacStyle(macstyle)
+
+Generate($2)
