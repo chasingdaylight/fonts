@@ -37,6 +37,7 @@ Each folder has a `PROVENANCE.md`: the upstream, the release, where the files we
 | Web Symbols | [web-symbols](web-symbols/) | 1.000 (2011; from the Internet Archive, untracked) | SIL OFL 1.1, reserved font name | [justbenicestudio.com](http://www.justbenicestudio.com/studio/websymbols/) (Just Be Nice studio) | none |
 | Zocial | [zocial](zocial/) | 1.4.0 | MIT; brand logos are trademarks | [`smcllns/css-social-buttons`](https://github.com/smcllns/css-social-buttons) | none |
 | Arimo | [arimo](arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 | [`googlefonts/Arimo`](https://github.com/googlefonts/Arimo) | none (RandyOS's site uses its WOFF2) |
+| Commit Mono | [commit-mono](commit-mono/) | 1.143 (the FontLab exports of the release, ecd81cd) | SIL OFL 1.1 | [`eigilnikolajsen/commit-mono`](https://github.com/eigilnikolajsen/commit-mono) | none (RNerdCommitMono is built from it) |
 | Droid Sans Fallback | [droid-sans-fallback](droid-sans-fallback/) | 2.55b (untagged, 1099b17) | Apache 2.0 | [`platform/frameworks/base`](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/fonts/) of Android | none (RIPTIDE's fallback for Chinese, Japanese and Korean) |
 | IBM Plex Mono | [ibm-plex-mono](ibm-plex-mono/) | 2.5.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
 | IBM Plex Sans | [ibm-plex-sans](ibm-plex-sans/) | 2.0.0 | SIL OFL 1.1, reserved font name | [`IBM/plex`](https://github.com/IBM/plex) | none |
