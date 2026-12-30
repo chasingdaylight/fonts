@@ -1,3 +1,4 @@
+# cspell:ignore numr dnom
 # Replaces glyphs of one font of Commit Mono with those of Atkinson Hyperlegible
 # Mono, fitted to the cell, zones, slant, and stems of Commit; makes again from
 # them the small figures and fractions of small.txt and the copies that smart
@@ -242,7 +243,7 @@ if ($6 != "-")
         box = GlyphInfo("BBox"); fw = box[2] - box[0]; fh = box[3] - box[1]
         # the stem changes that, once the figure is scaled into the box, give
         # the stems of the small 0: a stem s grows to s + d, the box to w + d.
-        # They differ by a unit or less, so one change, their mean, does both:
+        # They differ by 2 units or less, so one change, their mean, does both:
         # changing each apart in a stretched glyph leaves lumps where the
         # strokes of 8 and 9 meet.
         dv = (small_v * fw - zero_v * uw) / (uw - small_v)
