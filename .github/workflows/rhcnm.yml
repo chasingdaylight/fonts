@@ -1,7 +1,5 @@
 name: RHyperCommitNerdMono
 
-# cspell:ignore rhcnm rhcm ttfautohint
-
 # Builds RHyperCommitNerdMono and RHyperCommitMono, the same font without the
 # Nerd Fonts glyphs (recipe in RHyperCommitNerdMono/), from
 # text-fonts/commit-mono/ and text-fonts/atkinson-hyperlegible-mono/ and checks

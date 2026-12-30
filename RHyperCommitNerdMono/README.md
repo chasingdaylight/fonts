@@ -1,6 +1,6 @@
 # RHyperCommitNerdMono and RHyperCommitMono
 
-<!-- cspell:ignore immi aefgy rhcm -->
+<!-- cspell:ignore immi aefgy -->
 
 RHyperCommitNerdMono (rhcnm) is Commit Mono with the settings emanspeaks chose on [commitmono.com](https://commitmono.com) baked in, the glyphs `q`, `2`, `8`, and `9` of Atkinson Hyperlegible Mono fitted in (with the superscripts, subscripts, and fractions that draw a 2, 8, or 9 made again from them), and the Nerd Fonts glyphs patched in, as TrueType with TrueType hinting (emanspeaks, 2026-12-29). It is a derived font: the fonts are built by the [RHyperCommitNerdMono workflow](../.github/workflows/rhcnm.yml) from the files of [`text-fonts/commit-mono/`](../text-fonts/commit-mono/) and [`text-fonts/atkinson-hyperlegible-mono/`](../text-fonts/atkinson-hyperlegible-mono/), never committed, and published as the assets of a GitHub release of this repository. It is a hybrid, and its name says so: "Hyper" is a word of its own here, not the name Atkinson Hyperlegible, and neither "Atkinson" nor "Hyperlegible" is in it.
 
