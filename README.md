@@ -1,5 +1,7 @@
 # fonts
 
+<!-- cspell:ignore Archivo -->
+
 Fonts shared by the projects of Chasing Daylight and RandyOS, kept once here instead of copied into each project. Each font is as its upstream publishes it, unchanged, with its license and a `PROVENANCE.md` that says where it came from and gives the SHA-256 of every file.
 
 Each font is under its own license, in its folder. The [LICENSE](LICENSE) of the repository (MIT) covers only its own scripts and text. Some icon sets hold brand logos, which are the trademarks of their owners; using a logo is the responsibility of each project.
@@ -69,6 +71,7 @@ In `text-fonts/`.
 
 | Family | Folder | Version | License |
 | --- | --- | --- | --- |
+| [Archivo](https://github.com/Omnibus-Type/Archivo) (variable fonts, upright and italic) | [archivo](text-fonts/archivo/) | 2.001 (untagged, 555fa4a) | SIL OFL 1.1 |
 | [Arimo](https://github.com/googlefonts/Arimo) | [arimo](text-fonts/arimo/) | 1.33 (untagged, 4a6255f) | SIL OFL 1.1 |
 | [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono) | [atkinson-hyperlegible-mono](text-fonts/atkinson-hyperlegible-mono/) | 2.001 (untagged, 154d503) | SIL OFL 1.1 |
 | [Commit Mono](https://github.com/eigilnikolajsen/commit-mono) | [commit-mono](text-fonts/commit-mono/) | 1.143 (FontLab exports, ecd81cd) | SIL OFL 1.1 |
