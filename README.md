@@ -19,6 +19,17 @@ const fonts = b.dependency("fonts", .{});
 const codicon = fonts.path("icon-fonts/codicons/dist/codicon.ttf");
 ```
 
+For one family, take its archive from a release instead. Each release, `vVERSION` with the version of `build.zig.zon`, has every font folder as an archive of its own, `NAME.tar.gz` with the folder name: it holds the folder at the same path, its license and `PROVENANCE.md` included, and a `build.zig.zon` that names the package as the folder, with underscores for hyphens (`ibm_plex_mono`). Moving from the repository to an archive changes only the URL and the hash. `SHA256SUMS` in the release gives the SHA-256 of each archive, and `zig-hashes.txt` the hash of each package.
+
+```sh
+zig fetch --save https://github.com/chasingdaylight/fonts/releases/download/v<version>/arimo.tar.gz
+```
+
+```zig
+const arimo = b.dependency("arimo", .{});
+const regular = arimo.path("text-fonts/arimo/fonts/ttf/Arimo-Regular.ttf");
+```
+
 From Python, add it as a git submodule. Ship the license files of a font (named in its `PROVENANCE.md`) with whatever carries it. For Nerd Fonts icons beside a text font, use Symbols Nerd Font as a fallback font.
 
 ## Icon fonts
