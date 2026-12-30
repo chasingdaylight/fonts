@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # cspell:ignore ttfautohint rhcnm
-# Builds RHyperCommitNerdMono from the fonts in commit-mono/ and
-# atkinson-hyperlegible-mono/: the glyphs of borrowed.txt taken from Atkinson
-# and fitted to Commit (borrow.ff), the settings emanspeaks chose on
-# commitmono.com (settings.json, applied by settings.ff), the Nerd Fonts patch
-# (Mono, every glyph set), and TrueType hinting by ttfautohint with the options
-# upstream hints its release with.
+# Builds RHyperCommitNerdMono from the fonts in text-fonts/commit-mono/ and
+# text-fonts/atkinson-hyperlegible-mono/: the glyphs of borrowed.txt taken
+# from Atkinson and fitted to Commit (borrow.ff), the settings emanspeaks
+# chose on commitmono.com (settings.json, applied by settings.ff), the Nerd
+# Fonts patch (Mono, every glyph set), and TrueType hinting by ttfautohint with
+# the options upstream hints its release with.
 # Usage: bash RHyperCommitNerdMono/build.sh OUT
 # OUT/fonts gets the release: the four fonts, the licenses, the settings and
 # SHA256SUMS. OUT/control gets, for check.sh, each style before the Nerd Fonts
@@ -26,8 +26,8 @@ patcher=nerdfonts/patcher:4.27.2@sha256:cb44537cfa8dafcc99f8f832660c5639ae3e0845
 nerd_commit=b894ea7803af6aade63d60a4381e006098ec9c4d
 family=RHyperCommitNerdMono
 settings=$here/settings.json
-src=$root/commit-mono/src/fonts/fontlab
-atk=$root/atkinson-hyperlegible-mono/fonts/otf
+src=$root/text-fonts/commit-mono/src/fonts/fontlab
+atk=$root/text-fonts/atkinson-hyperlegible-mono/fonts/otf
 release=$(cat "$here/release.txt")
 zig=${ZIG:-zig}
 
@@ -103,8 +103,8 @@ for entry in "${styles[@]}"; do
     "$out/work/patched/$name.ttf" "$out/fonts/$name.ttf"
 done
 
-cp "$root/commit-mono/src/txt/license.txt" "$out/fonts/OFL.txt"
-cp "$root/atkinson-hyperlegible-mono/OFL.txt" "$out/fonts/OFL-AtkinsonHyperlegibleMono.txt"
+cp "$root/text-fonts/commit-mono/src/txt/license.txt" "$out/fonts/OFL.txt"
+cp "$root/text-fonts/atkinson-hyperlegible-mono/OFL.txt" "$out/fonts/OFL-AtkinsonHyperlegibleMono.txt"
 cp "$settings" "$out/fonts/settings.json"
 cp "$here/borrowed.txt" "$out/fonts/borrowed.txt"
 # the licenses of Nerd Fonts, from its tag, and of its glyph sets, from the image
